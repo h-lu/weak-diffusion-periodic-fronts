@@ -1,0 +1,30 @@
+\begin{figure}
+\centering
+% Parametric curves, q = arctanh(y)/log(3).
+% The two abscissas are q and q+y, with y=(1-9^(-q))/(1+9^(-q)).
+\begin{tikzpicture}[x=35mm,y=42mm,>=Stealth,
+   guide/.style={black!60,densely dotted,line width=.55pt},
+   declare function={level(\q)=(1-exp(-ln(9)*\q))/(1+exp(-ln(9)*\q));}]
+ \draw[->] (0,0) -- (3.14,0) node[right] {$X/|d|$};
+ \draw[->] (0,0) -- (0,1.105) node[above] {$y$};
+ \draw[guide] (0,1) node[left,black] {$1$} -- (2.98,1);
+ \draw[guide] (0,.8) node[left,black] {$z_{\rm l}$} -- (1,.8);
+ \draw[guide] (0,.5) node[left,black] {$z_s$} -- (1,.5);
+ \draw[black!55,line width=.55pt] (1,0) -- (1,1);
+ \foreach \i in {1,2,3} {\draw (\i,0) -- +(0,-.022) node[below] {$\i$};}
+ \begin{scope}
+  \clip (0,0) rectangle (3,1);
+  \draw[slowarc,line width=1.2pt,line cap=round]
+   plot[domain=0:3,samples=121,variable=\q] (\q,{level(\q)});
+  \draw[layer,line width=1.2pt,dash pattern=on 4pt off 2.5pt]
+   plot[domain=0:2.1,samples=106,variable=\q] ({\q+level(\q)},{level(\q)});
+ \end{scope}
+ \node[slowarc] at (.414,.674) {$X_{\rm l}$};
+ \node[layer] at (1.68,.556) {$X_s$};
+ \fill (1,.8) circle[radius=1.9pt] (1,.5) circle[radius=1.9pt];
+ \draw[-{Stealth[length=2.2mm,width=1.65mm]},line width=.8pt] (1,.772) -- (1,.56);
+\end{tikzpicture}
+\caption{A frozen shape. Adding $|d|y$ to the solid inverse profile
+moves the crossing of $X=|d|$ from $z_{\rm l}=4/5$ to $z_s=1/2$.}
+\label{fig:observation}
+\end{figure}

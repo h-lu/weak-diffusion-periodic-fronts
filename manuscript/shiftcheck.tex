@@ -1,0 +1,1079 @@
+\section{Dissipation for the cubic at displaced mass}\label{sec:shiftcheck}
+
+We prove \prop{prop:massform}. The difficulty in
+\eqref{eq:schurmass} is that the pressures at which we must
+estimate the change of shifts range over the entire profile.
+Also, the pressure $c$ defined by the two integrals need not
+occur in the interior $[0,z]$. We estimate the interior response
+as a function of $pB(y)D$. In the exterior the same dependence
+gives a comparison of the two tail lengths $W,W_*$. We then
+estimate $|p_0-c|$ by the exterior gradient, separately on the
+two sides of the interior range. The resulting scalar estimates
+can be verified uniformly in \eqref{eq:massrange}.
+
+\subsection{Observation positions and trial profiles}
+We retain the scaled variables of \secant{sub:allmasses}.
+At $s=\slo+t\Delta s$ write $x_t=D_s/D$,
+$\xi_s=\operatorname{arctanh} z_s$. First we give bounds
+on $x_t,\xi_s$ which use only $a,z$ and $t$. Define
+\begin{equation}\label{eq:massshiftbounds}
+ \begin{aligned}
+ L(t)&=\tfrac12\left(A_t+\sqrt{A_t^2+4ta/z}\right),
+     & A_t&=t+a(z-1/z),\\
+ U(t)&=\tfrac12\left(t+2a+\sqrt{t^2+4at}\right),
+     & D_0&=L(1),\quad D_1=U(1).
+ \end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{eq:masspositions}
+ \begin{gathered}
+ L(t)\le D_s\le U(t),\qquad D_0\le D\le D_1<1.79,\\
+ \max\{t,L(t)/D_1\}\le x_t\le
+ \min\left\{1-\frac{1-t}{D_1},\frac{t}{B(z)D_0},\frac{U(t)}{D_0}\right\},\\
+ \frac{a}{a/z+Dx_t}\le z_s,\qquad
+ \xi_s\le\min\left\{X,\tfrac12\operatorname{arsinh}(2a/t),
+                    \operatorname{arcosh}\sqrt{Dx_t/t}\right\}.
+ \end{gathered}
+\end{equation}
+At $t=0$ use just $X$ on the right of the last bound.
+Indeed for an upward shift $q$ denote the crossing by $\zeta(q)$.
+Since $\int_0^y v\le ay/z$ for $y\le z$, we have
+\[
+ \frac{a}{a/z+q}\le\zeta(q)\le\min\{z,a/q\},\qquad
+ t=D_s-\int_0^{D_s}\zeta(q)^2\dd q .
+\]
+The last equality follows from \eqref{eq:potentialobs}.
+Integration of the lower bound on $\zeta^2$ gives $L$, increasing
+in $a,z,t$. For $D_s\ge a$ use the integral of $\min(1,a/q)^2$
+to get $D_s\le t+2a-a^2/D_s$. For $D_s<a$ we already have
+$D_s<U(t)$ at $t>0$. The function $t\mapsto D_s$ is concave,
+with derivative decreasing from $1/B(z)$ to $1/B(z_h)\ge1$.
+This proves the bounds on $x_t$ and gives $t\le D_s B(z_s)$.
+The remaining bound follows as in \eqref{eq:crossdist}, with
+$a$ in place of $0.45$. In particular
+\begin{equation}\label{eq:atomdist}
+ 0\le \xi_s-\xi_h\le a(1-t)/t=:d_t\le0.72
+             \qquad(t\ge0.387).
+\end{equation}
+
+\paragraph{Dependence on pressure.}
+The expectation in \eqref{eq:Vtest} is with respect to the
+probability having density proportional to $\widehat w(t)$
+in $x=x_t$. With $v_0=V(y,p)/D$, put
+\begin{equation}\label{eq:dimensionless}
+ \begin{aligned}
+ \ell&=\log(1+1/v_0),&
+ g&=pB(y)D=\mathbb E_{\mathbf D}\frac1{v_0+x},\\
+ \phi(x)&=\frac{v_0(1-x)}{v_0+x},&
+ A&=\mathbb E_{\mathbf D}\phi=v_0(1+v_0)g-v_0 .
+ \end{aligned}
+\end{equation}
+Thus $\phi(x_t)=(q_s-q_h)/(q_l-q_h)$ in \eqref{eq:Vtest}.
+For a uniform distribution in $x$, the expectations are $\ell$
+and $A_0=v_0(1+v_0)\ell-v_0$ respectively.
+
+We use $m_w,n_\pm,V_\pm$ of \secant{sub:avdissipation}.
+By \eqref{eq:splitW} the unnormalized density in $x$ is the sum
+of the constant $m_w$, contributions $n_-(t)\dd t$ on
+$[0,x_t]$ and contributions $n_+(t)\dd t$ on $[x_t,1]$.
+The first two give means of decreasing functions at least as
+large as their uniform means. The last has total mass at most
+$\int n_+(1-t)\le0.023$ by \eqref{eq:dissspeed}.
+In particular, writing $a_0=0.525/(0.525+0.023)>0.958$, we have
+\begin{equation}\label{eq:pressurerange}
+ \begin{gathered}
+ \mathbb E_{\mathbf D}D_s\le
+   D\left(\tfrac12+\frac{0.023}{2m_w}\right)\le0.525D=:M_D,
+ \qquad M_D<0.95,\\
+ A\ge a_0 A_0,\qquad a_0\ell\le g\le
+  \ell+0.2\max_{0\le x\le1}\{\log(1+x/v_0)-x\ell\}=:g_H(\ell).
+ \end{gathered}
+\end{equation}
+For the upper bound on $g$, integrate the excess of
+$(v_0+x)^{-1}$ over $\ell$ from zero to $x_t$ and use
+$V_-/m_w\le0.2$. The maximum is attained at $x=1/\ell-v_0$.
+At fixed $x$ the excess integral increases with $\ell$. Its
+value and first derivative vanish at $\ell=0$ and its second
+derivative is $u(1-u)$ with $u=xe^\ell/(1-x+xe^\ell)$.
+Consequently a second increasing upper bound for $g$ is
+\begin{equation}\label{eq:pressurealternative}
+ \widetilde g_H(\ell)=\ell+0.2\min\{\ell,\ell^2/8\}.
+\end{equation}
+
+For a fixed shift distribution, $b(g)=pB(y)V(y,p)$ is
+nonincreasing. Indeed
+\begin{equation}\label{eq:responsederivatives}
+ \frac{V}p\le -V_p=\frac{B}{\mathbb E_{\mathbf D}q_s^2}
+        \le\frac1{Bp^2},
+\end{equation}
+where the first inequality follows from $Vq_s^2\le q_s$.
+By Jensen's inequality and \eqref{eq:pressurerange}--%
+\eqref{eq:pressurealternative},
+\begin{equation}\label{eq:productbounds}
+ \begin{gathered}
+ \max\left\{1-0.525g,\frac{g}{e^{g/a_0}-1}\right\}
+ \le b(g)\le \min\left\{1,\frac{g}{e^{u(g)}-1}\right\},\\
+ u(g)=\max\left\{g/1.2,\frac{2g}{1+\sqrt{1+0.1g}}\right\}.
+ \end{gathered}
+\end{equation}
+We set $b(0)=1$. In particular
+\begin{equation}\label{eq:massproduct}
+ \begin{aligned}
+ \frac{g_0(Y)}p-M_DY^2\le\mathcal M(p,Y)&\le\frac{g_0(Y)}p,\\
+ p\big(\mathcal M(p,Y)-Y^2 V(1-Y,p)\big)&\le
+ g_0(Y)-\frac{Y}{2-Y}\le\frac Y2
+ \qquad(0\le Y\le1).
+ \end{aligned}
+\end{equation}
+For the second line, integrate the difference
+$V(1-U,p)-V(1-Y,p)$ using \eqref{eq:responsederivatives}
+in the variable $pB$. The derivative of
+$g_0(Y)-Y/(2-Y)-Y/2$ is $-Y^2/(2(2-Y)^2)$.
+
+\subsection{The norm and sign of the interior response}
+We need one-sided bounds in \eqref{eq:rankaverage} and
+\eqref{eq:rankinterface}. The two atoms in \eqref{eq:lowresponse}
+play different roles. The low atom multiplies $f(z)=0$,
+and the high atom has positive sign. Separating the part
+of the continuous measure close to the high atom gives
+an estimate involving the small distance \eqref{eq:atomdist}.
+
+Write $m_D=\int_0^1\widehat w(t)(-\dd\phi(x_t))$, where the
+minus sign refers to the decrease of $\phi(x_t)$. Then
+\begin{equation}\label{eq:denresponse}
+ m_D=m_w+\int_0^1 n_-(t)(1-\phi(x_t))\dd t
+            +\int_0^1 n_+(t)\phi(x_t)\dd t .
+\end{equation}
+At a fixed $p,y$ abbreviate $\mathcal R=\mathcal R_{p,y}$.
+Write $e_s$ for evaluation at $z_s$ in integrals over $t$, and
+$e_h$ for evaluation at $z_h$. In \eqref{eq:lowresponse},
+$T a_p=(q_l-q_h)m_D$ in scaled units. Thus
+\[
+ m_D\mathcal R=w_h A e_h+
+        \int_0^1(n_+-n_-)(\phi(x_t)-A)e_s\dd t .
+\]
+Separating $w_h=m_w+V_+$ gives
+\begin{equation}\label{eq:massresponse}
+ \begin{aligned}
+ \mathcal R&=\int e_s\dd P-\int e_s\dd N+
+             \frac A{m_D}\int_0^1 n_+(t)(e_h-e_s)\dd t,\\
+ P&=\beta_0\delta_1+
+     \big(n_+\phi(x_t)+n_-(A-\phi(x_t))_+\big)\dd t/m_D,\qquad
+ \beta_0=m_w A/m_D,\\
+ N&=n_-(\phi(x_t)-A)_+\dd t/m_D .
+ \end{aligned}
+\end{equation}
+The measures $P,N$ here are positive measures on $[0,1]$.
+
+\paragraph{Green function.}
+Let $\mathcal G$ be the Green function for
+$-\p_\xi^2+\sech^2\xi$ on $[0,X']$ with Neumann condition at zero
+and Dirichlet condition at $X'$, using the extension
+specified before \eqref{eq:rankupper}.
+With $P_0,Q_0$ solving $u''=\sech^2\xi\,u$,
+\begin{equation}\label{eq:greenmass}
+ \begin{gathered}
+ P_0(0)=1,\quad P_0'(0)=0,\qquad
+ Q_0(X')=0,\quad Q_0'(X')=-1/P_0(X'),\\
+ \mathcal G(x,y)=P_0(\min(x,y))Q_0(\max(x,y)).
+ \end{gathered}
+\end{equation}
+We allow $X'=X$. The kernel in \eqref{eq:greenmass} is the
+dual pairing of evaluations in the $\xi$ coordinate. It is
+nonnegative, and $P_0$ increases while $Q_0$ decreases.
+Since $P_0'Q_0-P_0 Q_0'=1$, the diagonal is Lipschitz with
+constant one. So are $s\mapsto\mathcal G(s,y)$ and
+$s\mapsto\mathcal G(s,y)-\mathcal G(s,x)$. Indeed each
+one-sided derivative of a single column at $s$ lies in
+$[P_0(s)Q_0'(s),P_0'(s)Q_0(s)]$.
+For evaluations $e,e'$ at $x,y$ in this coordinate,
+\begin{equation}\label{eq:greendistance}
+ \|e-e'\|^2=\mathcal G(x,x)+\mathcal G(y,y)-2\mathcal G(x,y)
+ \le |x-y|
+\end{equation}
+by integrating the derivative of the test function.
+
+Put $G_s=\mathcal G(\xi_s,\xi_s)$ and
+$G_{hs}=\mathcal G(\xi_h,\xi_s)$. For a measure $P$ in
+\eqref{eq:massresponse} write
+\[
+ P_m=\int\dd P,\qquad P_g=\int\sqrt{G_s}\dd P,\qquad
+ P_r=\int P_0(\xi_s)\dd P ,
+\]
+and similarly for $N$. The last term of \eqref{eq:massresponse}
+has norm at most $B_1$ and pairing with any evaluation or
+difference of evaluations of absolute value at most $B_2$, for
+\[
+ B_1=\frac A{m_D}\int n_+\sqrt{d_t}\dd t,\qquad
+ B_2=\frac A{m_D}\int n_+d_t\dd t .
+\]
+The integrals are over the support of $n_+$. Two upper bounds
+for the norm $J=\|\mathcal R\|$ are
+\begin{equation}\label{eq:greenupper}
+ \begin{aligned}
+ J&\le\sqrt{P_g^2+N_g^2}+B_1,\\
+ J^2&\le P_g^2+B_1^2+2(P_m+N_m)B_2+
+     \int(N_m G_s-2\beta_0 G_{hs})_+\dd N .
+ \end{aligned}
+\end{equation}
+Indeed the cross term between the measures is nonpositive
+in the square. For the second inequality retain the high atom
+in this cross term and use
+$\|\int e_s\dd N\|^2\le N_m\int G_s\dd N$.
+
+To control the possible negative pairing put
+$u=N_r/P_0(\xi_h)-\beta_0$. Then for any $x\in[0,z]$,
+\begin{equation}\label{eq:greensign}
+ -\langle \mathcal R,e_x\rangle\le
+ \min\{u_+G_h+B_2,(u+1.5B_2)_+ G_h\}.
+\end{equation}
+In fact $\mathcal G(\xi_s,\cdot)\le
+ P_0(\xi_s)\mathcal G(\xi_h,\cdot)/P_0(\xi_h)$ since
+$\xi_s\ge\xi_h$. The second bound in \eqref{eq:greensign}
+uses $P_0'/P_0\le1$ and $e^{d_t}-1\le1.5d_t$ on the support
+of $n_+$. For $\xi=\operatorname{arctanh}y$ in the interior,
+$G_\xi=\mathcal G(\xi,\xi)$, we have
+\begin{equation}\label{eq:greenpositive}
+ \langle\mathcal R_{p,y},e_y\rangle\le
+ \min\{J\sqrt{G_\xi}, P_mG_\xi+B_2,P_r Q_0(\xi)+B_2\}.
+\end{equation}
+Here each kernel column has its maximum on the diagonal.
+The estimates with $P_r,N_r$ use only upper bounds on the
+values of $P_0$ at observation positions and a lower bound at
+$\xi_h$.
+
+
+\subsection{Comparison of the two exterior lengths}
+We estimate \eqref{eq:tailcoefficient} with $p=h(1-Y)$ varying
+in the integral. A bound using $W,W_*\le\rho$ alone would
+give a divergent integral at zero. The comparison below involves
+only integrals of the trial pressure at a single fixed value
+of $p$.
+
+Let $P_c$ solve $\mathcal M(P_c,\rho)=\delta$. Choose $k>0$
+with $\mathcal M(k/\rho,\rho)\le\delta$, so $P_c\le k/\rho$.
+Let $Q$ be a positive nonincreasing minorant on $[0,1]$ of
+\begin{equation}\label{eq:minorant}
+ \frac{k}{\rho}\,2\rho t V(1-\rho t,k/\rho)
+     =\frac{b(kDt(2-\rho t))}{1-\rho t/2}.
+\end{equation}
+Write $t=Y/\rho$ temporarily. For $0\le e\le1$ put
+$L(e)=\int_{1-e}^1 Q$. For each $t$ take $e_-(t),e_+(t)$ to
+be the largest $e$ satisfying the respective inequalities
+\begin{equation}\label{eq:twoexcesses}
+ \begin{aligned}
+ L(e)&\le
+ \left[k\min\left\{\frac{C g_0(\rho t)}{\rho^2}-t^2,
+                              \frac a{1-\rho}\right\}
+              -\int_0^t Q\right]_+,\\
+ L(e)&\le t/2 .
+ \end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{eq:exteriordistance}
+ -e_-(t)\le (W-W_*)/\rho\le e_+(t).
+\end{equation}
+
+\begin{proof}
+If $W<W_*$, replace $p$ by $\min(p,P_c)$ in both lengths
+with $G$ fixed. For $p>P_c$ this keeps $W_*=\rho$ and can
+only decrease $W$. Denote the new pressure by $p'$ and the
+corresponding lengths by $W',W_*'$. Then
+\[
+ \mathcal M(p',W_*')-\mathcal M(p',W')
+ \le \delta_Y-\mathcal M(p',Y).
+\]
+We have $\delta_Y\le\min\{\delta,Cg_0(Y)-Y^2\}$ by
+\eqref{eq:massceil}. Multiplying by $k/\rho^2$, we can
+bound the integrals from below by those of $Q$ in the scaled
+variable since $p'\le k/\rho$. Among intervals of a given
+length the rightmost has least integral. This proves the
+first bound in \eqref{eq:exteriordistance}.
+
+If $W>W_*$ then $p<P_c$ and $\mathcal M(p,W_*)=\delta$.
+Since $pV(y,p)$ is nonincreasing, we now have
+\[
+ \begin{aligned}
+ L((W-W_*)/\rho)
+ &\le (p/\rho)(\mathcal M(p,W)-\mathcal M(p,W_*))\\
+ &\le (p/\rho)(\mathcal M(p,Y)-\delta_Y)\le t/2 .
+ \end{aligned}
+\]
+Indeed $\delta_Y\ge Y^2 v(1-Y)=Y^2 V(1-Y,p)$ and
+\eqref{eq:massproduct} applies.
+\end{proof}
+
+When $W\le W_*$ the maximum of
+$\sqrt W(W_*-W)$ subject to the bounds just obtained is
+at most $\rho^{3/2}e\sqrt{1-e}$ with
+$e=\min\{e_-(t),2/3\}$. For $W\ge W_*$ the corresponding
+upper bound is $\rho^{3/2} e_+(t)$. Using $Y^2/\sqrt W\le Y^{3/2}$
+gives
+\begin{equation}\label{eq:tailboundT}
+ 4\mathcal T^2\le\rho^2\int_0^{r/\rho}
+ \frac{(\max\{e\sqrt{1-e},e_+(t)\}+t^{3/2})^2}
+      {(2-\rho t)t^2}\dd t .
+\end{equation}
+Both functions in \eqref{eq:twoexcesses} are $O(t)$ at zero
+at each fixed mass.
+
+\subsection{Pressure outside the interior range}
+We next prove the estimates for $\alpha$ in \eqref{eq:alphabound}.
+The actual exterior length is $r=1-z$. We vary the pressure $p$ at
+fixed shifts $\mathbf D$ and choose $r(p)$ to keep the interior
+integral equal to $a$. We list its constraint alongside the two
+exterior constraints from \eqref{eq:trialmass}--\eqref{eq:capped}.
+\begin{equation}\label{eq:trialradius}
+ \begin{gathered}
+ \begin{array}{lcl}
+ \text{Trial length }u & \text{Defining constraint} & \text{Cap}\\ \midrule
+ 1-Z^*(p) & \mathcal M(p,u)=\delta & W_*(p)=\min\{\rho,u\}\\
+ W_{\rm raw} & \mathcal M(p,u)-\mathcal M(p,Y)=\delta-\delta_Y
+     & W=\min\{\rho,u\}\\
+ r(p) & \int_0^{1-u} V(y,p)\dd y=a & \text{none}
+ \end{array}\\
+ \mathfrak m(p)=\mathcal M(p,r(p)),\qquad
+ r_c=r(c)=1-Z^*(c),\qquad \mathfrak m(c)=\delta .
+ \end{gathered}
+\end{equation}
+The positive function $r(p)$ is well defined
+in $(0,1)$ by \eqref{eq:Vbounds}. By \eqref{eq:responsederivatives},
+\[
+ -r'(p)V(1-r(p),p)\ge a/p,\quad
+ -r'(p)\ge a r(p)(2-r(p)),\quad
+ -p \mathfrak m'(p)\ge \mathfrak m(p)+2ar(p).
+\]
+In the case $p_0<c$ we have $h\le p_0$ in the interior and thus
+$r\ge r(p_0)\ge r_c$. If $p_0>c$ we have $h\ge p_0$ and
+$r\le r(p_0)\le r_c$. Hence $r(p)\le\rho$ between $p_0$ and $c$.
+Since $p \mathfrak m(p)\le r(p)/(1-r(p)/2)$ by \eqref{eq:massproduct},
+on this interval
+\begin{equation}\label{eq:pressuregrowth}
+ -(\log r(p))'\ge\gamma,\qquad
+ -(\log \mathfrak m(p))'\ge 1/p+\gamma,\qquad \gamma=a(2-\rho).
+\end{equation}
+
+We use the following local notation in both cases,
+\begin{equation}\label{eq:pressuregap}
+ \begin{gathered}
+ p=p_0,\quad t=\frac{|p-c|}{p},\quad \sigma=\frac{N_o}p,\quad
+ j=1-r/2,\quad b_1=\gamma p,\quad q=\frac{\delta p j}r,\\
+ F_1=\mathcal M(p,r)\frac{p j}r,\quad U_1=\frac{j g_0(r)}r,\qquad
+ U_1-M_D p j r\le F_1\le U_1\le1 .
+ \end{gathered}
+\end{equation}
+There are also bounds on $h_l$, from $a/z\le v(z)\le\delta/r^2$
+and \eqref{eq:productbounds},
+\begin{equation}\label{eq:edgepressure}
+ p_-:=\max\left\{\frac1C,\frac{r}{(2-r)(\delta+M_Dr^2)}\right\}
+ \le h_l\le\frac{z}{ar(2-r)} .
+\end{equation}
+In both cases
+$W_*(p')\ge\min(\rho,2(1-\exp(-p'\delta/2)))$
+for any $p'>0$ by \eqref{eq:massproduct}.
+
+\paragraph{A local bound for $W$.}
+For $P>0$ we need an upper bound $W_m(P)$ for the lengths
+$W(y,h(y))$ wherever $h(y)\le P$. Put
+\[
+ m=M_D P-1/4,\qquad d_1=P\delta+r/2 .
+\]
+We may always take $\rho$. If $4m d_1<1$ and $2mr<1$, use
+\begin{equation}\label{eq:Wmaximum}
+ W_m(P)=\min\{\rho,2d_1/(1+\sqrt{1-4m d_1})\},\qquad
+ k_P^2=\frac{W_m(P)}{r(2-r)} .
+\end{equation}
+We use the same definition of $k_P$ when $W_m(P)=\rho$.
+Indeed for $Y\le u\le W$, $p'=h(1-Y)\le P$,
+\[
+ \begin{aligned}
+ u-mu^2&\le p'\mathcal M(p',u)
+ \le p'\big(\delta-\delta_Y+\mathcal M(p',Y)\big)\le d_1 .
+ \end{aligned}
+\]
+Here $g_0(u)\ge u+u^2/4$ and the last bound follows from
+\eqref{eq:massproduct}. If $m>0$ then $Y\le r<1/(2m)$ under
+the additional conditions, so the whole interval is on the
+side of the smaller root.
+
+\paragraph{Case 1. The maximum is below $c$.}
+Suppose $p=p_0<c$. By \eqref{eq:pressuregrowth},
+\begin{equation}\label{eq:lowergap}
+ r\ge r_c e^{b_1t},\qquad
+ H:=F_1-q\ge q\big((1+t)e^{b_1t}-1\big)>0 .
+\end{equation}
+For $s=Y/r$ write $w(s)=(h(1-rs)/p-1)_+$, so $w(1)=0$.
+By integrating \eqref{eq:responsederivatives} from $p$ to
+$h(1-rs)$ on the positive set of $w$,
+\[
+ H\le\int_0^1\frac{w}{1+w}\dd s .
+\]
+In fact the factor $j/(1-rs/2)$ before the integrand is at
+most one. With $k_\rho^*=\sqrt{\rho/(r(2-r))}$, integration by
+parts and \eqref{eq:splitgradient} give
+\[
+ \int_0^1 w=-\int_0^1 s w'\le k_\rho^*\sigma,\qquad
+ \int_0^1\min(w,1)\le k_{2p}\sigma .
+\]
+For the second inequality the derivative is supported where
+$h\le2p$, and there
+$\int s^2(w')^2\le k_{2p}^2\sigma^2$ with the same restriction
+on the integral. Jensen's inequality and the bound by $\min(w,1)$
+give
+\begin{equation}\label{eq:alphalow}
+ H<1,\qquad \frac{t}{\sigma}\le
+       \min\{k_\rho^*(1-H),k_{2p}\}\,\frac tH .
+\end{equation}
+
+\paragraph{Case 2. The minimum is above $c$.}
+Suppose $p=p_0>c$. We have $pa\le X$ by integrating the
+upper bound on $V(y,p)$ in the interior. Now
+\begin{equation}\label{eq:uppergap}
+ r\le r_c e^{-b_1t},\qquad
+ H:=q-F_1\ge q\big(1-(1-t)e^{-b_1t}\big)>0,\quad 0<t<1 .
+\end{equation}
+Let $w(s)=(1-h(1-rs)/p)_+$ and $g_*=Cp-1$. Then
+\begin{equation}\label{eq:costcap}
+ H\le\int_0^1 Q_*(w(s))\dd s,\qquad
+ Q_*(w)=\min\{g_*,w/(1-w)\}.
+\end{equation}
+The rational bound follows as in Case~1. For the constant bound
+use $v\le C/B-1$ and $V(y,p)\ge1/(pB)-M_D$ with $M_D<1$.
+On $w>0$ put $W=W(1-rs,h(1-rs))$. We have
+\begin{equation}\label{eq:gradientcost}
+ \int_{\{w>0\}}\frac{r(2-r)}{W}\,s^2(w')^2\dd s
+   \le\sigma^2 .
+\end{equation}
+Since $\int w^2=-2\int s w w'\le2\|w\|_2\|s w'\|_2$
+and $Q_*(w)\le w+(1+g_*)w^2$, this gives
+\begin{equation}\label{eq:highhardy}
+ H\le k_p\sigma+4Cp\, k_p^2\sigma^2 .
+\end{equation}
+
+For a sharper inequality choose $\lambda>0$ and a continuous
+piecewise affine function $Z(w)$ on $[0,1]$ such that
+\begin{equation}\label{eq:affinecost}
+ Z(w)-\frac{Z'(w)^2}{4\lambda}\,k_{p(1-w)}^2\ge Q_*(w)
+\end{equation}
+on each open piece. At the right endpoint take $Q_*(1)=g_*$.
+Completing the square in $(sZ(w(s)))'$ using
+\eqref{eq:gradientcost} proves
+\begin{equation}\label{eq:highpolygon}
+ H\le Z(0)+\lambda\sigma^2 .
+\end{equation}
+Indeed $w(1)=0$, and
+$Z+s Z'w'+\lambda s^2(w')^2 r(2-r)/W\ge Q_*(w)$ on $w>0$.
+The integrated inequality also holds on $w=0$.
+
+Here is a finite test for \eqref{eq:affinecost}. Take
+$\bar w\in[g_*/(1+g_*),1)$ and set $Z=\bar w/(1-\bar w)$
+on $[\bar w,1]$. From right to left on a mesh of $[0,\bar w]$,
+choose the height $Z(x)$ for each adjacent pair $x<y$
+with $Z(y)$ already fixed. For $L=\lambda(y-x)^2/k_{p(1-x)}^2$
+it suffices to have
+\begin{equation}\label{eq:polygoncheck}
+ (Z(y)-Z(x))^2\le4L\min\{Z(x)-x/(1-x),Z(y)-y/(1-y)\}.
+\end{equation}
+Here \eqref{eq:Wmaximum} at $p(1-x)$ bounds the length on
+the entire piece. The rational function is convex, so
+\eqref{eq:polygoncheck} suffices between the endpoints.
+Writing $a'=Z(y)-x/(1-x)$, $b'=Z(y)-y/(1-y)$, one can decrease
+the height by up to
+$\min\{2\sqrt{Lb'},2a'/(1+\sqrt{1+a'/L})\}$.
+This construction will be used to test $t\le\alpha\sigma$
+on intervals of $t$.
+
+
+\subsection{Nonincreasing bounds in the pressure variable}
+We describe the common one-dimensional computation used at
+both ends of the mass range. For each interval of $a,z$,
+\eqref{eq:masspositions} gives intervals for $D,x_t,\xi_s$.
+In particular the location of each observation is bounded
+independently of $p$. For fixed shifts both $\phi$ and $A$
+decrease as $\ell$ increases, by \eqref{eq:dimensionless}.
+
+Take an increasing mesh $\ell_i$ from zero to $\ell_n$, followed
+by $+\infty$. On $[\ell_i,\ell_{i+1}]$ use the upper bound on
+$A$ at $\ell_i$ from \eqref{eq:dimensionless} with $g_H$ or
+$\widetilde g_H$ in place of $g$, and the lower bound
+$a_0 A_0$ at $\ell_{i+1}$. At zero these bounds are $0.525$
+and $a_0/2$, by \eqref{eq:pressurealternative} and $A_0(0)=1/2$
+by continuity. At infinity the
+lower bound is zero. For $\phi$ use the same endpoints and
+the monotonicity in $x$. On each side of the minimum of
+$\widehat w$ we divide $t$ into intervals. The mass of $n_\pm$
+on an interval on its side is the absolute difference of the
+values of $\widehat w$ at the endpoints. If the location of the
+minimum is enclosed in a small interval we include that whole
+interval in the last cell on each side, and bound the final
+mass using the minimum as endpoint. Thus all integrals in
+\eqref{eq:denresponse}--\eqref{eq:greenpositive} are bounded
+by weighted sums of enclosures. For example, with superscripts
+$-,+$ denoting lower and upper endpoints, we can use
+\begin{equation}\label{eq:mdinterval}
+ \begin{aligned}
+ m_D&\ge 0.525+\int n_-(1-\phi^+)+\int n_+\phi^-,\\
+ m_D&\le 0.526+0.105+\int n_+\phi^+ .
+ \end{aligned}
+\end{equation}
+A lower bound on $\beta_0$ in \eqref{eq:greenupper} and
+\eqref{eq:greensign} uses the upper bound on $m_D$.
+
+To obtain an upper bound nonincreasing in $g$, let $G_i$ be
+increasing upper endpoints of $g_H(\ell_i)$, or of
+$\widetilde g_H(\ell_i)$, with $G_0=0$. Let $U_i$ be the bound
+on $[\ell_i,\ell_{i+1}]$, where $\ell_{n+1}=+\infty$.
+For $G_i<g\le G_{i+1}$ we know $\ell\ge\ell_i$, so we include
+row $i$ in the maximum. The height on this interval and the
+area up to $G_n$ are respectively
+\[
+ M_i=\max_{i\le j\le n}U_j,\qquad
+ \sum_{i=0}^{n-1}(G_{i+1}-G_i)M_i .
+\]
+Use $M_0$ at zero and $M_n$ beyond $G_n$. This procedure
+also applies to sums of the upper bounds for the separate
+terms of \eqref{eq:rankaverage}.
+
+\paragraph{A bound independent of $X$.}
+For the smallest $\delta$ we use nonincreasing functions
+$J_*(g),H_*(g)$ bounding $\|\mathcal R_{p,y}\|$ and
+$\langle\mathcal R_{p,y},e_y-e_x\rangle$, respectively.
+The second bound is required only for $0\le x,y\le z$.
+For $\delta\le e^{-32}$, $a\in[0.448,0.45]$, $z\ge0.999$
+and $D\ge1.33$ we can take
+\begin{equation}\label{eq:halfenvelope}
+ \begin{aligned}
+ \sup J_*&\le0.8, &\quad \int_0^\infty J_*&\le1.8,\\
+ \sup H_*&\le1.1, &\quad \int_0^\infty H_*&\le3.2 .
+ \end{aligned}
+\end{equation}
+We give the bounds at zero and infinity needed for this
+calculation.
+
+Extend a test function by zero on the half-line. Subtracting
+its average for $\sech^2\xi\dd\xi$ from its value at $x$ gives
+the integral of $f'$ against $\tanh \xi$ below $x$ and
+$\tanh \xi-1$ above it. By Cauchy--Schwarz,
+\begin{equation}\label{eq:diagonalhalf}
+ \mathcal G(x,x)\le
+ 1+\int_0^x\tanh^2\xi\dd\xi+\int_x^\infty(1-\tanh\xi)^2\dd\xi
+ =x+2\log(1+e^{-2x}).
+\end{equation}
+The right side is convex. For $G_s$ use its values at zero
+and $\operatorname{arsinh}(0.9/t)/2$, and for $G_h$ use
+$1.387$. We take the first bound in \eqref{eq:greenupper}
+for $J$ and $\int G_s\dd(P+N)+B_2$ for the pairing, using
+nonnegativity of the kernel. On the first $t$ interval $[0,u]$
+we have $G_s\le1.4+\tfrac12\log(2/t)$ and
+$\int_0^t n_-\le0.37\sqrt t$ by the estimate preceding
+\lem{lem:dissipation}. Integration by parts gives
+\[
+ \int_0^u G_s n_-(t)\dd t\le
+     0.37\sqrt u\big(2.4+\tfrac12\log(2/u)\big).
+\]
+For the integral of $\sqrt{G_s}$ use Cauchy--Schwarz.
+
+For the dyadic calculation we enclose $\delta$ in $[0,2^{-46}]$,
+take $a=(K-\delta)/4$ and enclose $r$ in $[0,2^{-10}]$.
+These intervals suffice by \eqref{eq:openrange}, which follows
+from the geometric estimates alone. Both meshes in
+Section~\ref{sub:masscover} use $\ell_n=48$ and give $56<G_n<58$.
+Both yield the following bounds on $[0,G_n]$ before extension.
+The dyadic sums in the last column use upward rounding at each step.
+\begin{equation}\label{eq:finiteenvelope}
+ \begin{array}{cccc}
+    & \text{maximum} & \text{integral} & \text{dyadic upper sum}\\ \midrule
+ J_* & <0.75 & <1.75 & 3909535562932583\cdot 2^{-51}\\
+ H_* & <1 & <3.125 & 1712200414635555\cdot 2^{-49}
+ \end{array}
+\end{equation}
+For $g\ge G_n$, $v_0\le2e^{-g/1.2}$, whence
+\[
+ A\le4g e^{-g/1.2}\le e^{-g/4.8},\qquad
+ \phi(x_t)\le(v_0/t)^{1/4}\le2t^{-1/4}e^{-g/4.8}.
+\]
+Both $\sqrt{G_s}$ and $G_s$ are at most $2+\tfrac12\log(2/t)$
+by \eqref{eq:diagonalhalf}. The integral of
+$t^{-1/4}(2+\tfrac12\log(2/t))$ against $n_-+n_+$ is less
+than five. Indeed the contribution of $n_-$ is at most the
+integral against $0.37\dd\sqrt t$, and for $n_+$ use $t\ge0.387$
+and $V_+\le0.239$. By the signed expression preceding
+\eqref{eq:massresponse} and $w_h<0.77$, both bounds can thus
+be taken to be $40e^{-g/5}$ for $g>G_n$.
+Taking the maximum with $40e^{-56/5}$ on $[0,G_n]$ costs,
+including the new tail, at most
+$63\cdot40e^{-56/5}<0.035$ in either integral.
+This proves \eqref{eq:halfenvelope}.
+
+\subsection{The open end of the mass interval}
+We verify \eqref{eq:schurmass} first for $L=\log(1/\delta)\ge32$.
+The following estimates use only \eqref{eq:massrange}--%
+\eqref{eq:massceil} and \eqref{eq:masspositions},
+\begin{equation}\label{eq:openrange}
+ \begin{gathered}
+ 0.448<a<0.449,\quad C<2.54,\quad D>1.33,\quad
+ \delta/(C+\delta/2)\le r\le\rho<1.7\cdot10^{-7},\\
+ X\le (L+1.65)/2,\qquad \gamma>0.89 .
+ \end{gathered}
+\end{equation}
+Here $g_0(r)\le r/(1-r/2)$ gives the lower bound on $r$.
+
+\paragraph{The reference pressure.}
+We claim
+\begin{equation}\label{eq:openreference}
+ p_l:=\frac{L-2\log L-2.1}{0.9}<c<p_h:=1.12L,\qquad
+ 0.99c\delta\le r_c\le1.01c\delta .
+\end{equation}
+For $p_l\le p\le p_h$, \eqref{eq:massproduct} at the two
+lengths $0.99p\delta,1.01p\delta$ gives
+$0.99p\delta\le 1-Z^*(p)\le1.01p\delta$. Indeed
+$1.01p_h\delta<5\cdot10^{-13}$ and
+$1.01p_h^2\delta<2\cdot10^{-11}$.
+The upper integral estimate gives
+\[
+ 2p_h\mathfrak d(p_h)\le L+\log(2/(0.99p_h))<2p_h a .
+\]
+For $p=p_l\ge25.5$ integrate $1/(pB)-0.95$ from
+$y_0=\sqrt{1-1/(0.95p)}$ to $Z^*(p)$. We obtain
+\[
+ 2p\mathfrak d(p)\ge L-2\log p+
+ \log\frac{1.99}{1.01\cdot3.8}-\frac2{1+y_0}
+ >L-2\log L-2.1>2pa .
+\]
+This proves \eqref{eq:openreference}.
+
+\paragraph{Cost of the pressure difference.}
+We can use $\alpha=4$ in \eqref{eq:alphabound} and
+$\min(c,p_0)D\ge L$. In fact $(p_l-1)1.33\ge L$ for $L\ge32$.
+For $p=p_0<c$, \eqref{eq:edgepressure} gives
+$\delta\ge r/(2p)-0.95r^2$, hence $r\le2.01p\delta$
+by \eqref{eq:openrange} and $p\le p_h$. By \eqref{eq:lowergap},
+\[
+ 0.99c\delta e^{\gamma(c-p)}\le r\le2.01p\delta ,
+ \qquad c-p<1 .
+\]
+The inequality used for \eqref{eq:Wmaximum}, with $W\le\rho$,
+gives $W_m(2p)\le2.1p\delta+0.51r$, so $k_{2p}<1.16$.
+Now $q>0.49$ in \eqref{eq:pressuregap} and
+\eqref{eq:alphalow} gives $t/\sigma\le1.16/(q(1+\gamma p))<1$.
+
+For $p=p_0>c$ set $u=p-c$ and $v_1=r/(p\delta)$.
+By \eqref{eq:uppergap} and \eqref{eq:openrange}--%
+\eqref{eq:openreference},
+\[
+ v_1\le1.01,\quad u\le\log(2.6c)/0.89,\quad p\le1.3L .
+\]
+Thus $W_m(p)\le1.01p\delta+0.51r$ and $v_1k_p^2<0.77$.
+If $N_o\le u/4$, multiplying \eqref{eq:highhardy} by $v_1$
+gives
+\begin{equation}\label{eq:openhardy}
+ j(1-e^{-0.89u})\le (0.23u+0.49u^2)/p .
+\end{equation}
+For $0<u\le1$ the left side exceeds $0.58u$.
+For $u\ge1$ the right side is less than $0.48$, as follows
+by replacing $u$ by its upper bound and $p$ by $c\ge25.5$.
+The resulting expression decreases with $c$. Both cases
+contradict \eqref{eq:openhardy}.
+
+\paragraph{Cost of the two lengths.}
+In \eqref{eq:minorant} we may take $k=1.5$. Indeed the integral
+on $[0,1]$ of the right side of \eqref{eq:minorant} is at most
+\[
+ \frac{1.44\pi^2}{6(1-\rho/2) kD(2-\rho)}
+ <0.6<\frac{k a}{1-\rho} .
+\]
+Use $b(g)\le g/(e^{g/1.2}-1)$, $g\ge kD(2-\rho)t$,
+and $\int_0^\infty x/(e^x-1)\dd x=\pi^2/6$ by termwise
+integration. Since $g\le5.37$, the lower bound in
+\eqref{eq:productbounds} gives $Q=1/64$.
+Hence $e_\pm\le\min(1,245t/\rho)$ by \eqref{eq:twoexcesses}.
+Squaring the two summands in \eqref{eq:tailboundT} separately
+with a factor two and splitting at $t=\rho/245$ gives
+$4\mathcal T^2\le \rho^2(980/\rho+1)$, so $\mathcal T\le0.01$.
+
+\paragraph{The quadratic form.}
+For a nonincreasing majorant in \eqref{eq:halfenvelope}
+with supremum $j_0$ and integral $M$ bounded as there,
+its average in \eqref{eq:rankaverage} is at most
+$\min\{j_0,M/(LB)\}$. Indeed averaging from zero to $p_0$
+is an upper bound since $h(y)>0$ and $p_0 D\ge L$.
+The integral of this bound over $0\le y<1$ is at most
+\[
+ I(j_0,M)=\frac M L\left(\frac12\log(4Lj_0/M)+0.52\right).
+\]
+To see this, split at $z_1=\sqrt{1-M/(Lj_0)}$ and use
+$1/(1+z_1)\le0.52$. With $X'=X$, \eqref{eq:greendistance}
+and \eqref{eq:halfenvelope} give
+\[
+ \mathcal A\le\sqrt X I(0.8,1.8)+I(1.1,3.2)<0.83 .
+\]
+After substituting $X\le(L+1.65)/2$, the bound decreases for
+$L\ge32$. We can take $J_0=0.8$, $g_m=\sqrt X$ and
+$\mathcal B\le2g_m J_0\rho<10^{-5}$ by
+$\rho\le e^{-L/2}/\sqrt{0.448}$.
+Also $\mathcal J\le1.8/L$ since $B\ge1-y$ and every $p$
+between $p_0$ and $c$ satisfies $pD\ge L$.
+As $E_o<10^{-6}$, these bounds give \eqref{eq:schurmass}.
+
+
+\subsection{Enclosure over the bounded mass interval}\label{sub:masscover}
+We finish the proof of \prop{prop:massform} on
+$2^{-47}\le\delta\le5/3$. Since $47\log2>32$, this overlaps
+the preceding range. We give the reductions to interval tests,
+the meshes and the arithmetic conventions for two computations.
+Each computation covers the entire stated interval.
+
+\paragraph{The two constraints.}
+For each $\delta$ interval take upper and lower endpoints for
+$a,C,\rho$ from \eqref{eq:massrange} and \eqref{eq:masscap}.
+The admissible interval for $r$ is contained in
+$[\delta/(C+\delta/2),\rho]$ by \eqref{eq:massceil}. The
+lower endpoint can be increased to any value $r_1$ for which
+$C g_0(r_1)-r_1^2<\delta$, since this left side is increasing.
+We compute enclosures $[c_-,c_+]$ and $[r_c^-,r_c^+]$
+before subdivision in $r$. The trial integrals at $p>0$,
+$0<Y\le1$, are
+\begin{equation}\label{eq:trialaverages}
+ \begin{aligned}
+ p\int_0^{1-Y} V(y,p)\dd y
+   &=\int_0^{\operatorname{arctanh}(1-Y)}
+             b(pD\sech^2\xi)\dd\xi,\\
+ \frac pY\mathcal M(p,Y)
+   &=\int_0^1\frac{b(pYD t(2-Yt))}{1-Yt/2}\dd t .
+ \end{aligned}
+\end{equation}
+If the two right sides are at least $pa,p\delta/Y$, respectively,
+then $p\le c$. If both are at most these targets, then $p\ge c$.
+Indeed in the first case $r(p)\ge Y$ in \eqref{eq:trialradius},
+so $\mathfrak m(p)\ge\delta$, and the second case is reversed.
+The second integral alone at $c_-,c_+$ bounds $r_c$ using
+monotonicity of $\mathcal M$ in both arguments.
+
+We take rectangle sums, bounding separately the numerator
+and denominator in the second integral. For $b$ we use
+\eqref{eq:productbounds} at mesh points, with the values for
+the left and right endpoints giving upper and lower bounds
+on the cell by monotonicity of $b$. Beyond the last point we
+retain its upper bound and use zero below. In the binary
+calculation we first bound $Y$ from the second integral and
+then use the first. If $\mathcal M(p,1)\le\delta$ then $p\ge c$
+already. In the dyadic calculation we first bound the interior
+mass on a mesh in $\xi$ and then test the exterior integral.
+Only a successful pair of inequalities is used in tightening
+a pressure interval.
+
+\paragraph{The exterior gradient.}
+The test for $k$ in \eqref{eq:minorant} is that the second
+integral of \eqref{eq:trialaverages} at $Y=\rho$, $p=k/\rho$
+is at most $ka/(1-\rho)$. We subdivide $[D_0,D_1]$ and choose
+$k$ separately on each subinterval. A nonincreasing $Q$ is
+obtained by taking on each cell the minimum of the lower
+bounds for \eqref{eq:minorant} up through that cell. We use
+lower sums from both ends, with linear interpolation inside
+each cell, to invert \eqref{eq:twoexcesses}. For an upper bound
+on $e_\pm$ we need a lower bound on $L(e)$ and an upper bound
+on the right side. In the latter, both arguments of the
+minimum are nondecreasing in $t$ and we subtract the integral
+up to the left endpoint. One may also use
+$g_0(\rho t)\le\rho t/(1-\rho t/2)$.
+
+On the first interval $[0,t_0]$,
+\[
+ e_\pm(t)\le \frac t{Q(1)}
+   \max\left\{\tfrac12,\frac{k C}{\rho(1-\rho t_0/2)}\right\}.
+\]
+On each subsequent interval we integrate $1/t^2$ exactly
+in \eqref{eq:tailboundT}, taking an upper bound for the
+other factors. The dyadic calculation retains $t^{3/2}$ in
+the numerator and integrates the resulting three powers.
+The maximum over shift intervals is taken only after summation
+to an upper endpoint for $r/\rho$.
+
+\paragraph{The interior gradient.}
+We round the upper bound on $X$ up to a mesh point $X'$
+and use \eqref{eq:greenmass}. For a step of size $h$ from
+either end, take the derivative positive in the direction of
+the step. If $k$ bounds $\sech^2\xi$ from above on the step,
+positive initial data for $u,u'$ give componentwise upper
+bounds at its end by multiplication by
+\[
+ \begin{pmatrix}
+ \cosh(h\sqrt k)&\sinh(h\sqrt k)/\sqrt k\\
+ \sqrt k\sinh(h\sqrt k)&\cosh(h\sqrt k)
+ \end{pmatrix}.
+\]
+This follows by iteration of the integral equation and applies
+also to lower bounds. With $t=h^2 k\le 1/512$ the remainders
+after $1+t/2$ and $1+t/6$ in $\cosh\sqrt t$ and
+$\sinh(\sqrt t)/\sqrt t$ are in $[0,t^2/16]$, $[0,t^2/64]$,
+respectively. The alternative calculation uses convexity.
+For $k_-\le\sech^2\xi\le k_+$, write $u_0,u_1$ for the two
+endpoint values and $v_0,v_1$ for the directed derivatives.
+The integral equation gives
+\[
+ \begin{aligned}
+ u_0+h v_0+\tfrac12 h^2 k_-u_0&\le u_1
+       \le (u_0+h v_0)/(1-h^2 k_+/2),\\
+ h k_-(u_0+h v_0/2)&\le v_1-v_0\le h k_+(u_0+u_1)/2 .
+ \end{aligned}
+\]
+Here the initial tangent and the chord bound the integral
+of $u$.
+
+On an interval $I_i$ of the resulting mesh or a union of
+successive intervals let $G_i^*$ bound the diagonal. We may
+use the maximum at mesh points plus $h/2$ by the Lipschitz
+bound, or the product of the maxima of $P_0,Q_0$ on each step.
+For each $I_i$ we use an upper bound $d_i$ on
+$\|e_y-e_x\|$ for $\operatorname{arctanh}y\in I_i$ and
+$0\le x\le z$. By \eqref{eq:greendistance} it suffices to take
+\[
+ d_i^2\ge\max_j\min\left\{
+   \sup_{u\in I_i,v\in I_j}|u-v|,\,
+   G_i^*+G_j^*-2\inf_{u\in I_i,v\in I_j}\mathcal G(u,v)
+ \right\}.
+\]
+The partition indexed by $j$ may be different from that indexed
+by $i$. To bound the infimum below, use the smaller of the two
+left endpoints for $P_0$ and the larger of the two right
+endpoints for $Q_0$.
+
+Let $N$ here denote the nonnegative upper bound in
+\eqref{eq:greensign}, using either estimate or their minimum.
+For $\xi=\operatorname{arctanh} y\in I_i$ the integrand of
+\eqref{eq:rankaverage} is at most the pressure average of
+\begin{equation}\label{eq:rankcell}
+ d_i J+N+
+ \min\{J\sqrt{G_i^*},\,P_m G_i^*+B_2,\,
+                          P_r\sup_{I_i} Q_0+B_2\}.
+\end{equation}
+This follows by the triangle inequality for the averaged
+functional and \eqref{eq:greenpositive}. We use nonincreasing
+majorants in $g$ as above, with $B$ replaced by its lower
+endpoint in $g=pDB$. The binary calculation bounds each
+term separately and takes the minimum after averaging.
+For the first two terms together it can also use
+$d_i$ times a majorant of $J+N/d_*$ where
+$0<d_*\le\min_i d_i$. The dyadic calculation uses a majorant
+of the whole expression \eqref{eq:rankcell}.
+
+The average of a nonincreasing function over an interval
+decreases with either endpoint. For $p_0\le c$ the two sorted
+endpoints in the variable $pD$ are bounded below by $D/C$
+and $p_0D$, since $h\ge1/C$. This includes $p_0=c$ when
+$h(y)$ can be on either side. For $p_0>c$ both endpoints
+are at least $p_0D$. We thus obtain a common interval or point
+of evaluation for the upper bounds over the whole interior.
+We use upper lengths in $y$ and may include the extension to
+$X'$, since \eqref{eq:rankcell} is nonnegative. The binary
+calculation integrates the step functions in pressure. The
+dyadic one first sums in $y$, then uses left sums in $pD$.
+On a mesh of $pD$ we may always round a lower bound down
+for these evaluations.
+
+\paragraph{The two remaining terms.}
+In \eqref{eq:rankinterface} we use global maxima for $J_0$,
+$N_0$ and $g_m$, reducing $N_0$ to $g_m J_0$ if smaller.
+If $p_0<c$ then $h_l\le p_0<c$ and $W_*\le r_c\le r$
+throughout the pressure integral. We use the lower bound on
+$W_*$ following \eqref{eq:edgepressure}, at $p_-$.
+If $p_0>c$ then $W_*\ge r_c\ge r$. The expression on the
+left of \eqref{eq:rankinterface} is convex in $W_*$ on
+$[r,\rho]$ by \eqref{eq:weightdifference}. We test the two
+endpoints. If $p_0=c$ we use the maximum of both bounds, with
+$\min(c_-,p_-)$ in place of $p_-$.
+
+For $\mathcal J$ in \eqref{eq:alphabound} we use a nonincreasing
+majorant of $J$ and the same lower bound for $W_*(p)$, denoted
+by $W_0(p)$. The resulting upper bound on the integral decreases
+in $p$. We use the smaller endpoint $p_0$ for $p_0<c$, and a
+left sum on $[c,p_0]$ for $p_0>c$. In the binary calculation
+we bound the weight by one up to a mesh point near $1-W_0$,
+and by $Y/W_0$ afterwards. The dyadic calculation bounds the
+unweighted integral first and multiplies by $1-W_0/2$. This
+is valid because the weight and the majorant of $J(pDB)$
+are oppositely ordered in $y$.
+
+
+\paragraph{Pressure tests.}
+First we test \eqref{eq:schurmass} directly for $p_0=c$.
+For $p=p_0<c$ we need only $p_-\le p\le c_+$ and $r\ge r_c^-$.
+For $p=p_0>c$ it suffices to take
+$c_-\le p\le\min\{X/a,z/(ar(2-r))\}$ and $r\le r_c^+$.
+These restrictions follow from \eqref{eq:edgepressure}
+and the ordering of $p,h_l$. On each resulting pressure
+interval we bound $t=|p-c|/p$ using the intervals for $c,p$
+and the bounds for $r$ in \eqref{eq:lowergap} or
+\eqref{eq:uppergap}. Ranges that contradict these bounds or
+the bounds on $F_1$ in \eqref{eq:pressuregap} are discarded.
+
+In Case~1 let $[l,u]$ enclose $t$. Let $Q,b'$ be positive
+lower bounds on $q,b_1$, and let $L$ be a nonnegative lower
+bound on $(U_1-M_D p j r-q)_+$. Then
+\[
+ H\ge\max\{L,F(t)\},\qquad
+ F(t)=Q\big((1+t)e^{b't}-1\big).
+\]
+The function $F(t)/t$ increases for $t>0$. The maximum of
+$t/\max\{L,F(t)\}$ is at $F(t)=L$ or at the nearest endpoint
+of $[l,u]$. We can use both $u/L$ for $L>0$ and
+\[
+ \frac1{Q(1+b'(1+x)(1+b'x/2))},\qquad
+ x=\max\{l,\log(1+L/Q)/(1+b')\}
+\]
+as upper bounds on $t/H$. In fact $F(t)\le Q(e^{(1+b')t}-1)$,
+and at and above the crossing we may bound $e^{b't}$ below
+by its quadratic Taylor polynomial. The dyadic calculation
+instead replaces $e^{b't}$ in $F$ by the cubic lower polynomial
+throughout and bisects for a lower bound on the crossing.
+With $H\ge\max\{L,F(l)\}$, \eqref{eq:alphalow} now gives
+$\alpha$ for the direct test of \eqref{eq:schurmass}.
+
+In Case~2 we choose a positive $\alpha$ satisfying
+\eqref{eq:schurmass} with the computed upper bounds. Failure
+to find one on a possible interval would leave that interval
+unverified. Suppose $\sigma\le t/\alpha$. With $Q,b'$ as
+above let $L$ now bound $(q-U_1)_+$ from below. Then
+\begin{equation}\label{eq:contradictupper}
+ H\ge\max\{L,F(t)\},\qquad
+ F(t)=Q\big(1-(1-t)e^{-b't}\big),\qquad 0<t\le1 .
+\end{equation}
+If at one positive $t$ the right side of \eqref{eq:contradictupper}
+exceeds the upper bound \eqref{eq:highhardy} with $\sigma=t/\alpha$,
+the contradiction holds for all smaller positive $t$.
+Indeed the lower bound divided by $t$ is nonincreasing by
+concavity of $F$, whereas the corresponding upper bound is
+increasing. For an interval $[u,v]$ left over after this test,
+we use \eqref{eq:highpolygon} and check
+\[
+ F(t)>Z(0)+\lambda(t/\alpha)^2
+ \quad\text{at }t=u,v,\qquad\text{or}\qquad
+ L>Z(0)+\lambda(v/\alpha)^2 .
+\]
+Either test suffices on the whole interval by concavity.
+For endpoint tests one may bound $e^{-b't}$ above by the
+reciprocal of any lower Taylor polynomial for $e^{b't}$.
+We use the concavity of the exact $F$. Different intervals
+can use different $\lambda,Z$. A valid endpoint at the
+lower end of a tested interval is reused as upper endpoint
+for the next test. Thus bisection to find such endpoints
+requires no assumption on the variation of $Z(0)$ with $\lambda$.
+
+\paragraph{Mesh sizes and arithmetic.}
+Table~\ref{tab:shiftcover} gives the counts for the two
+enclosures. The first two columns of numbers count mass intervals
+and pairs of intervals in $\delta,r$. The test with $p_0=c$
+is performed on every such pair. The next two count the pressure
+intervals in Cases~1 and~2, including any subsequently excluded.
+The last column counts the Case~2 intervals requiring
+\eqref{eq:polygoncheck}. Each computation gives
+\eqref{eq:schurmass} with no undecided interval.
+\begin{table}
+\caption{Interval counts for the displaced cubic.}
+\label{tab:shiftcover}
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Arithmetic & $\delta$ & $(\delta,r)$ & $p_0<c$ & $p_0>c$ & Polygon \\
+\midrule
+Binary & 381 & 30678 & 140295 & 429393 & 160195 \\
+Dyadic & 392 & 33237 & 115584 & 381511 & 168428 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are details for reproducing the bounds. We use the eight
+mass intervals determined by
+\[
+ 2^{-47},\,2^{-29},\,2^{-17},\,2^{-10},\,2^{-6},\,
+               1/8,\,1/2,\,1,\,5/3.
+\]
+Each coordinate is subdivided geometrically, upwards in
+the binary calculation and downwards in the dyadic one,
+reusing each represented endpoint and including both ends.
+In each row below the triples are the nominal ratios for
+$\delta,r,p$ on intervals 1--2, 3, 4 and 5--8 respectively,
+\[
+ \begin{array}{c|cc}
+ &1\text{--}2&3\\ \hline
+ \text{Binary}&(1.24,1.16,1.19)&(1.12,1.12,1.12)\\
+ \text{Dyadic}&(1.1875,1.125,1.15625)&(1.09375,1.09375,1.09375)\\
+ \hline
+ &4&5\text{--}8\\ \hline
+ \text{Binary}&(1.06,1.055,1.08)&(1.025,1.025,1.035)\\
+ \text{Dyadic}&(1.046875,1.046875,1.0625)&(1.03125,1.03125,1.03125)
+ \end{array}
+\]
+When the current $r$ exceeds $0.65$, halve the excess of its
+ratio over one. For the Green functions one can group intervals
+by rounding $X$ up in steps of $1/16,1/8,1/4,1/2$ with
+transitions at $3,5,9$ or $3.5,6,10$, and using the range of
+two such steps below the rounded value. We verify inclusion
+before using an estimate over a group.
+
+The following pairs specify the binary and dyadic choices
+in that order. The steps for the Green function are $2^{-11}$
+and $2^{-10}$. We group adjacent steps in blocks of
+$\max(1,\lfloor n/m\rfloor)$ steps, for $n$ steps in all
+and $m=200,168$ for $y$ and $448,384$ for $x$. The mesh for
+$\ell$ has $32,36$ steps per unit up to $20,18$, with a
+last interval to infinity. For the two sides of the minimum
+of $\widehat w$ we use $96,112$ cells per side, with fourth
+or third powers of a uniform mesh from zero and squares from
+one. We enclose the minimum by bisection of the derivative,
+using the cubic equation in \secant{sub:avcubic}. For
+\eqref{eq:finiteenvelope} we use $96,224$ cells per side
+and $32,48$ steps per unit up to $\ell=48$. We use $g_H$
+in the binary calculation and $\widetilde g_H$ in the dyadic
+one, which also permits replacing $a_0$ by $0.957$ in lower
+bounds.
+
+The steps for $b$ are $2^{-11},2^{-12}$ up to $24,20$.
+For \eqref{eq:trialaverages} we take $192,256$ exterior
+intervals, with $192$ interior intervals or a step $2^{-8}$
+in $\xi$. For $Q$ we use $512$ cells and $6,7$ shift intervals.
+In \eqref{eq:tailboundT} we start at the lower endpoint of
+$\rho$ divided by $8192,2048$, and use geometric ratios
+$1.025,1.03125$. For \eqref{eq:rankcell} we include zero
+and take $pD$ from $1/8$ in ratios $1.025,1.026$, retaining
+the last bound beyond the last point. For $\mathcal J$ we
+use $256,128$ equal intervals in $y$ and $4,6$ pressure
+intervals in Case~2. In \eqref{eq:polygoncheck} the cutoff
+$\bar w$ is rounded up to a multiple of $2^{-32},2^{-20}$.
+The $64$ intervals are uniform or have endpoints
+$\bar w(1-(i/64)^2)$. We try $\lambda$ equal to an upper
+bound on $k_p^2$ times successive terms of a geometric progression
+from $1/8,0.32$ with ratios $1.35,1.55$ up to $2^{26},10^6$.
+We check \eqref{eq:polygoncheck} directly at the chosen heights,
+keeping a constant piece if the proposed decrease fails.
+
+The binary bounds use binary64 arithmetic with rounding to
+nearest, no contraction of operations and outward expansion
+of basic results $x$ by $2^{-50}|x|+2^{-200}$. The relative error of
+a normal result is at most $2^{-53}$, so the first term
+covers rounding in the operation and the expansion. The
+second also covers subnormal results.
+We reduce the argument of $e^x-1$ by halving to $|x|\le1/2$,
+use the polynomial through degree 18 and undo each reduction
+by $u\mapsto u(2+u)$. The omitted series divided by $x$ is
+bounded in absolute value by $2^{-65}$. For the logarithm
+we extract powers of two, writing the rest as
+$2r\sum_{j\ge0}r^{2j}/(2j+1)$ with $|r|<0.34$. The tail
+of the sum after twenty terms is below $2^{-64}$.
+
+The dyadic computation rounds integer significands outwards
+to 53 bits after each operation using products and shifted
+dividends of at most 128 bits. It verifies square roots by
+integer squaring. For $n=2^{34}$ and $|x/n|\le1/2$ it uses
+\[
+ (1+x/n)^n\le e^x\le(1-x/n)^{-n}
+\]
+by repeated squaring, and for the small fixed spatial steps
+the alternating series through degrees 11 and 12.
+After reduction to $1\le x\le2$ it uses
+$\log x=\sum_{j\ge1} u^j/j$ with $u=1-1/x$, bounding the
+tail by $u^{43}/16$ after 42 terms. Both computations
+also use the positive series for $g_0(r)/r$ near zero,
+bounding the remainder by a geometric series.
+All comparisons deciding \eqref{eq:schurmass} are inequalities
+on intervals. This completes the proof of \prop{prop:massform}.

@@ -1,0 +1,259 @@
+\section{Complete trajectories in the limit set}\label{sec:compact}
+
+Our first reduction concerns data with no initial shape constraint.
+We compare a solution with a monotone front transported by the same
+time-dependent drift $A(t)$. The comparison front supplies bounds
+on the observation and tightness of the tails. Strict $L^1$
+contraction will then identify the two profiles on the limit set.
+
+\subsection{Evolution in the physical variables}\label{sub:evolution}
+A mild solution is one satisfying the heat integral equation for
+$n-N$ and the integral equation for $E$, continuously in the metric
+of $\cD_d$. For $h=n-N$ the flux is
+\[
+ N(1-N)+(1-2N)h-h^2.
+\]
+For data in $\cX_d$ this is a smooth map from $H^2\cap L^1$ to itself. The derivative of the
+heat semigroup has operator norm at most $C(\eps t)^{-1/2}$ there.
+Writing the heat integral equation, with the additional source $\eps N''$,
+and the integral equation for $E$ gives a contraction on a sufficiently
+short interval. This proof also gives smooth dependence on initial data
+using the polynomial flux in an open neighbourhood.
+The maximum principle gives $0<n<1$ for positive times for physical data.
+The $L^1$ bound on finite intervals follows by convolution with
+$C(1+t^{-1/2})$, using boundedness of $h$. The same argument in $H^2$
+uses $\|h^2\|_{H^2}\le C\|h\|_\infty\|h\|_{H^2}$.
+Consequently bounded $E,s$ suffice for continuation. The mild formula
+gives conservation of $\int h$. Sobolev embedding gives the limits $0,1$
+of $n$ and zero limits of $n_x$.
+For $t>0$, integration over the left half-line gives
+\begin{equation}\label{eq:sphysical}
+ \dot s=4F(E)n(t,0)(1-n(t,0))+4\eps n_x(t,0).
+\end{equation}
+
+On intervals of fixed positive length with bounded $F$ and $n$, all spatial derivatives
+of $n$ are bounded away from the initial time, with constants depending
+on $\eps$. Indeed, differentiating the equation in nondivergence form
+once under the heat integral gives a convolution with
+$C(t-s)^{-1/2}$ against $\|n_x(s)\|_\infty$, with initial contribution
+$Ct^{-1/2}$. Iteration on successive shorter intervals gives the assertion
+for higher derivatives. The same proofs work for differences in $L^1$
+or $H^j$, including weights $W$ with
+$W(x)/W(y)\le C\exp(C|x-y|)$, by integrating the absolute Gaussian
+derivative against this exponential. For
+$h_t=\eps h_{xx}-(ch)_x+f$ with bounded spatial derivatives of $c$,
+the homogeneous propagator on $0<t-s\le L$ satisfies
+\begin{equation}\label{eq:smooth}
+ \|W h(t)\|_p\le C_L(t-s)^{-(1/q-1/p)/2}\|W h(s)\|_q,
+ \qquad 1\le q\le p\le\infty .
+\end{equation}
+The heat kernel gives the indicated power, and the divergence term adds
+an integrable convolution in the target norm. On a subinterval the same
+argument in nondivergence form gains one spatial derivative at cost
+$C_L(t-s)^{-1/2}$, by placing one derivative on the heat kernel.
+Iteration gives any fixed number of derivatives away from $s$.
+Localized smooth sources are included by variation of constants.
+For bounded drift and $n$, the $L^1$ to $L^\infty$ estimate
+requires only bounded $c$, by the same first convolution argument.
+
+For $\cD_d$ data approximate in $L^1$ by smooth physical data.
+One may use convolution by even mollifiers, which preserves
+the excess. The flux difference has the form
+\[
+ F(E_1)(1-n_1-n_2)(n_1-n_2)+7(E_1-E_2)n_2(1-n_2),
+ \qquad \|n_2(1-n_2)\|_1\le\|n_2-H_0\|_1.
+\]
+Hence on bounded intervals with bounded $E,s$, the preceding
+$L^1$ estimate and $|s_1-s_2|\le4\|n_1-n_2\|_1$ give a
+Lipschitz estimate for the coupled flow in $L^1\times\R$.
+The bounds hold first on a common short interval by the same
+integral inequalities with $|E|+\|n-H_0\|_1$ stopped at twice
+its initial bound plus one. They give a unique limit, and
+\eqref{eq:smooth} followed by spatial differentiation gives
+continuous dependence into $\cX_d$ at every positive time.
+Indeed $n-N$ is then in $L^2$ by boundedness and integrability,
+and one gains successive derivatives on shorter subintervals.
+These arguments apply up to any time with bounded $E,s$.
+
+When we prescribe the same continuous drift for both densities,
+their difference $w$ satisfies
+\begin{equation}\label{eq:positive}
+ w_t=\eps w_{xx}-\p_x\big[A(t)(1-n_1-n_2)w\big].
+\end{equation}
+The kernel is positive for positive elapsed time and preserves the integral
+in the terminal variable. These properties follow from the strong maximum
+principle and integration of the mild equation, or from the Gaussian
+bounds for divergence form equations
+\cite[Theorems~7 and 10(ii)]{aronsonoriginal},
+\cite[(1)--(2)]{aronson}. If the positive
+and negative parts of $w$ both have positive mass, their evolutions
+overlap and the $L^1$ norm strictly decreases.
+This strict form of scalar comparison will be used even when
+the drift is taken from only one of the two solutions.
+
+\subsection{The inverse equation and comparison bounds}
+Let $n_c$ solve the scalar equation with the drift of $n$,
+starting from $N(x-d)$. For $n_c$ and, more generally, for
+smooth increasing data with the properties
+\begin{equation}\label{eq:rigid}
+ n(t,d-x)=1-n(t,d+x),\qquad n_x(t,x)>0,\qquad
+ n_{xx}(t,d+x)\le0\quad(x>0),
+\end{equation}
+these properties persist. Indeed the reflected complement solves
+the same equation, and \eqref{eq:positive} with $n_1=n_2$ applies
+to the derivative. On $x>0$, $m(t,x)=2n(t,d+x)-1$ satisfies
+$m_t=\eps m_{xx}+A m m_x$ and
+\[
+ (m_{xx})_t=\eps (m_{xx})_{xx}+A m(m_{xx})_x+3A m_x m_{xx},
+ \qquad m_{xx}(t,0)=0,
+\]
+so the maximum principle preserves concavity.
+
+In the rest of this subsection use $s,r$ for the integrals of
+whichever profile satisfies \eqref{eq:rigid}. Let $X(t,y)$ solve
+$m(t,X(t,y))=y$, $0\le y<1$, and put
+\begin{equation}\label{eq:coordinates}
+ \begin{gathered}
+ B=1-y^2,\qquad\omega=1-y,\qquad v=X_y,\qquad p=1/v,\\
+ r=4\int_0^\infty(1-n(t,d+x))\dd x
+   =2\int_0^1 X\dd y=2\int_0^1\omega v\dd y .
+ \end{gathered}
+\end{equation}
+In particular $v$ is nondecreasing. At $z=m(t,|d|)$, Fubini's
+theorem gives
+\begin{equation}\label{eq:observe}
+ \begin{aligned}
+ s-S&=2\int_0^1(X-|d|)_+\dd y=2\int_z^1\omega v\dd y,
+      & X(t,z)&=|d|,\\
+ s-S&\le r\le s-S+2|d|. &&
+ \end{aligned}
+\end{equation}
+Differentiating the inverse relation as in
+\cite[Proposition~4.1]{bbh} and using \eqref{eq:sphysical} yields
+\begin{equation}\label{eq:inverse}
+ \begin{aligned}
+ X_t&=yF-\eps p_y,& v_t&=F-\eps p_{yy},\\
+ \dot r&=F+2\eps p(t,0),&
+ \dot s&=B(z)F+2\eps p(t,z).
+ \end{aligned}
+\end{equation}
+Here $X(t,0)=p_y(t,0)=0$ and $p(t,1)=0$ by the decay of $n_x$.
+Transport disappears from the equation for $u=v-r$,
+\begin{equation}\label{eq:shape}
+ \int_0^1\omega u\dd y=0,\quad
+ u_t=\eps\cL_r(u),\qquad
+ \cL_r(u)=-\p_{yy}\frac1{u+r}-\frac2{u(0)+r}.
+\end{equation}
+
+We need estimates that do not require an upper bound on $p(t,0)$.
+For $L=t_2-t_1$,
+\begin{align}
+ F\le K,\quad K\ge0
+ &\quad\Longrightarrow\quad
+ s(t_2)-s(t_1)\le 2KL+C\sqrt{\eps L},\label{eq:heat}\\
+ F\le-k<0
+ &\quad\Longrightarrow\quad
+ s(t_2)-s(t_1)\le 4\eps(\log 2)/k .\label{eq:compress}
+\end{align}
+For $x\ge0$ let $q(t,x)=1-n(t,d+|d|+x)$. Then
+$0\le q\le1/2$, $q_x\le0$ and
+\[
+ s=S+4\int_0^\infty q\dd x,\qquad
+ q_t=\eps q_{xx}-F(1-2q)q_x .
+\]
+Under the first hypothesis $q_t\le\eps q_{xx}-Kq_x$.
+On $x>K(t-t_1)$ use the moving coordinate $x-K(t-t_1)$. The heat
+evolution of the initial data extended by zero plus
+$\tfrac12\operatorname{erfc}((x-K(t-t_1))/\sqrt{4\eps(t-t_1)})$
+dominates the solution in this coordinate. The omitted interval
+contributes at most $KL/2$ to the integral.
+
+Under the second hypothesis $q_t\le\eps q_{xx}+k(q-q^2)_x$.
+The stationary solution $q_k=(1+\exp(kx/\eps))^{-1}$ has boundary
+value $1/2$. The integral of $(q-q_k)_+$ cannot increase, by positive
+part comparison with zero incoming boundary difference. Indeed this
+positive part is dominated by the solution of the linear divergence
+equation for the difference with absorbing boundary and initial value
+$(q(t_1)-q_k)_+$. Its integral strictly decreases over every positive
+time if initially positive, by positivity and the boundary point lemma.
+Integrating $q_k$ gives \eqref{eq:compress}.
+
+If $r\le r^*$, then for $C>4r^*$ we also have
+\begin{equation}\label{eq:upper}
+                      v(t,y)\le r(t)+C/B(y)
+\end{equation}
+provided the bound holds initially. Indeed, on $0\le y<l<1$
+compare with $\bar v=r+C/(l^2-y^2)$. For $\bar p=1/\bar v$,
+$\bar p_{yy}\ge-2/C-8r^*/C^2$ and $p(t,0)\ge1/r^*$.
+Thus $\bar v_t>F-\eps\bar p_{yy}$. At a first contact
+$p_{yy}\ge\bar p_{yy}$, which is impossible by \eqref{eq:inverse}.
+Even reflection covers $y=0$. We let $l\uparrow1$.
+The same bound holds without initial conditions on a compact
+invariant set with \eqref{eq:rigid}. In this case one decreases
+$C$ from a large value at fixed $l$ and takes the time derivative
+at contact on a complete trajectory. Uniform bounds on compact
+$y$ intervals follow from compactness, strict positivity of $n_x$
+and smoothing from one unit earlier.
+
+\subsection{Tightness and asymptotic symmetry}
+To bound $s$ for general data we apply
+\eqref{eq:heat}--\eqref{eq:compress} to $s_c$, the observation of
+$n_c$. Fix intermediate levels
+\begin{equation}\label{eq:cross}
+       \eL<a_-<0<a_+<\eR,\qquad
+       k_0=\min\{-7a_-,7a_+\}>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:compact}
+Every solution from $\cD_d$ is global, and the orbit after time
+one is precompact in $\cX_d$. Its limit set $\Lambda$ is compact
+and connected. Each of its points lies on a complete trajectory
+in $\Lambda$ satisfying \eqref{eq:rigid}.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:positive},
+\[
+ |s(t)-s_c(t)|\le4\|n(t)-n_c(t)\|_1
+             \le4\|n(0)-N(\cdot-d)\|_1=:D .
+\]
+Since $s\ge0$, the field is bounded above. On any excursion
+$s>\shi+1$ we have $\dot E\le-\beta/\eta$ until $E\le a_-$,
+and it cannot cross back. In the first part of length at most
+$C\eta$, \eqref{eq:heat} bounds the increase of $s_c$.
+In the remaining part use \eqref{eq:compress} with $k=k_0$.
+This bounds $s$ even on an initial excursion. The field is now
+bounded below by its equation, giving global existence.
+
+By \eqref{eq:observe} the corresponding $r_c$ is bounded.
+Since initially $v_c=1/B$, \eqref{eq:upper} gives
+$X_c\le C\operatorname{arctanh}y$ and hence uniform exponential
+tails for $n_c$.
+To obtain tightness for $n$, approximate
+its initial datum in $L^1$ by functions agreeing with $N(x-d)$
+outside a compact interval and bounded away from $0,1$ inside it.
+Use the actual drift for all these evolutions. They are trapped
+between two spatial translates of $n_c$ depending on the approximation.
+The $L^1$ comparison gives uniform tightness for $n-H_0$.
+Local compactness and the uniform spatial derivative bounds after
+positive time now give precompactness in $\cX_d$. For example,
+tightness in $H^2$ for $n-N$ follows by integration by parts with
+a smooth cutoff on a tail, using bounded derivatives through order
+four and the small $L^1$ tail, also on the cutoff strip.
+The same proof applies to $n_c$.
+
+The nonincreasing distance $\|n-n_c\|_1$ must tend to zero.
+Otherwise a limit pair along a sequence of late times has a nonzero
+zero-mass difference. The two evolutions over the next unit of time
+converge to solutions with the same prescribed drift by continuous
+dependence of the coupled solution and its scalar companion.
+Strict decrease in \eqref{eq:positive} contradicts convergence of the
+distance. Precompactness gives convergence in $H^2$ as well.
+The intersection of the nested compact connected closures of
+the orbits after times $j\ge1$ is $\Lambda$.
+Every point of $\Lambda$ lies on a complete
+trajectory in $\Lambda$, by taking limits from successively earlier
+integer times and using a diagonal subsequence. The density on each
+such trajectory has \eqref{eq:rigid}, by the convergence to $n_c$
+and strict positivity applied to the derivative equation over the
+preceding unit of time.
+\end{proof}

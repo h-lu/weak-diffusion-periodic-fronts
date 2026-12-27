@@ -1,0 +1,26 @@
+Dyadic half-line check (A.38). No bounded mass intervals executed.
+C++ SHA-256 cbf1d630c3a5aab7d98c2dc158d93c75dc246cb886d70085064427e2624da26a
+Integers SHA-256 6771fc4f1d99b59527d0477cf7d1ee59af26ea7ddac868a28421fa74e77e1a16
+2305 rows, 2304 positive widths, cutoff 8106479329266893/140737488355328 in (56,58)
+Every G_i dominates (A.6) on the represented grid from ell=0 to 48.
+J all 2304 charges dominate their cells on the 2^-67 grid
+J maximum 792105162009345/1125899906842624 < 3/4
+J strict height losses with old indexing 2106 of 2304
+J shifted exact 1116307936427661248736099222919167/649037107316853453566312041152512, shifted directed 7745942334961223/4503599627370496 (superseded)
+J corrected exact 563423452941271391690312655806111/324518553658426726783156020576256
+J corrected directed 3909535562932583/2251799813685248 < 7/4, slack 31114111016601/2251799813685248
+J directed hex 0x1.bc7675cee42cep+0, all 2304 partial sums match
+H all 2304 charges dominate their cells on the 2^-67 grid
+H maximum 8958750091529517/9007199254740992 < 1
+H strict height losses with old indexing 2186 of 2304
+H shifted exact 7835433582155229592017513483719505/2596148429267413814265248164610048, shifted directed 6796155289710933/2251799813685248 (superseded)
+H corrected exact 7896130712920276643182385292300399/2596148429267413814265248164610048
+H corrected directed 1712200414635555/562949953421312 < 25/8, slack 47018189806045/562949953421312
+H directed hex 0x1.854f2e5fe988cp+1, all 2304 partial sums match
+The two directed endpoints are exactly the last column of (A.38).
+Old first line reconstructed with unchanged suffix. Original SHA-256 matches.
+R1 first line norm 0.7035307 1.7361826 pairing 0.9946211 3.0414789 edge 57.6000000
+Dyadic input box from (7.8)-(7.11) and (A.1)-(A.2):
+delta < 2^-46, 0.448 < a < 0.449, r < 17/10^8 < 2^-10, D > 133/100.
+63*40 exp(-56/5) < 7/200. The (A.38) caps imply both pairs in (A.36).
+With the other bounds of A.6, (7.33) costs at most 88429816999/99999900000 < 31/32.

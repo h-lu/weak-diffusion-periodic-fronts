@@ -1,0 +1,718 @@
+\section{Dissipation near the mass threshold}\label{sec:entropy}
+
+We prove \prop{prop:limits} for $0<\delta\le5/3$. In this
+range $d<0$ and $|d|/\Delta s<0.45$. The observation point in
+inverse coordinates can approach $y=1$, where point evaluation
+is costly in the natural energy. For stationary comparisons we
+first exhibit a positive integral kernel. Its invariant density
+also controls linear variations. For the nonlinear equation we
+will integrate separately on the two sides of the moving point.
+
+\subsection{An invariant density and the stationary comparison}
+\label{sub:avdissipation}
+Recall the definitions of $m_w,n_\pm,V_\pm,w_l,w_h$ in
+Section~\ref{sub:avcubic}. Set $\overline q=B\overline P$.
+For $|g|\le C B^{-5/4}$ as in \eqref{eq:gclass}, the derivative
+\eqref{eq:resetdisplaced} has a useful form in terms of
+\eqref{eq:Kg},
+\begin{equation}\label{eq:Kgderivative}
+ \begin{split}
+ \mathcal B_{M_1} h(y)
+    &=\frac{2a(y)}{B(y)}
+        \left(\int_0^1 Q(y,x)g(x)\dd x-g(y)\right),\\
+ Q(y,x)&=\frac1{Ta(y)}
+        \int(q_s(y)-\overline q(y)) K_{z_s}(x)\dd\omega_1(s).
+ \end{split}
+\end{equation}
+Indeed $g=h-\mathcal L_0 h/(2B)$, and the terms
+multiplying $h$ in \eqref{eq:resetdisplaced} cancel after this
+substitution. The rows of $Q$ have integral one, since
+$\int(q_s-\overline q)\dd\omega_1=\int w j q_s^2\dd s=Ta$.
+
+In fact $c(1-x)\le Q(y,x)\le C(1-x)$ uniformly. For the upper
+bound use $|q_s-\overline q|\le CB^2$, $a\asymp B^2$ and
+the compact range of $z_s$. To see positivity put $t=(s-\slo)/\Delta s$.
+For $0<t\le1$ and $0\le x<1$,
+\begin{equation}\label{eq:kernelratios}
+ \frac{K_{z_s}(x)}{K_{z_l}(x)}
+ \le\frac{1+z_l}{1+z_s}\le2,\qquad
+ \frac{K_{z_s}(x)}{K_{z_h}(x)}
+ \le\frac{B(z_h)}{B(z_s)}
+ \le\frac{1+2|d|/\Delta s}{t}.
+\end{equation}
+Indeed $j(s)\le(r_h^0-r_l^0)/(s-\slo)$ by decrease of $j$,
+and $r_h^0-r_l^0\le\Delta s+2|d|$. Since $q_s$ decreases,
+the negative terms from $(\widehat w')_-$ are bounded in
+magnitude by $2\int(\widehat w')_-$ times
+$(q_l-\overline q)K_{z_l}$. The corresponding subtraction for $(\widehat w')_+$ is at most
+\[
+ (1+2|d|/\Delta s)\left(V_++0.023/0.387\right)
+                  (\overline q-q_h)K_{z_h},
+\]
+using $1/t=1+(1-t)/t$ on the increasing part. By
+\eqref{eq:dissspeed} the two coefficients are strictly smaller
+than $w_l,w_h$, respectively.
+The endpoint contributions therefore leave at least
+$c(1-x)(q_l-q_h)$ before division by $Ta$. This suffices
+since $q_l-q_h=(r_h^0-r_l^0)q_l q_h\ge c B^2$.
+For two stationary shapes use $g$ equal to the difference
+of their $u$ values, which has zero moment and is $O(B^{-1})$.
+Integrating \eqref{eq:Kgderivative} along the segment retains
+its form, with $a$ averaged and $Q$ averaged with weights
+proportional to $a$. For two stationary limits the left side
+after integration is a spatial constant. The same is true
+for a stationary solution of \eqref{eq:pastdis} at one limit.
+In either case
+\[
+ g(y)=\int_0^1 Q(y,x)g(x)\dd x+\lambda_0 B(y)/a(y)
+\]
+for a real constant $\lambda_0$. The integral is bounded by
+$Q(y,x)\le C(1-x)$ and the growth bound on $g$. If $\lambda_0>0$, $g$ tends to infinity at $1$ and
+attains a minimum, impossible by the equation. The maximum
+excludes $\lambda_0<0$. With $\lambda_0=0$ the bounded $g$
+is constant, since the common lower bound on $Q$ strictly
+contracts oscillation. Its moment gives $g=0$. This also
+applies separately to real and imaginary parts.
+
+Next we treat time-dependent linear variations at this unique
+stationary limit. We will use \eqref{eq:dissspeed}, including
+the estimate $\int_0^t n_-\le0.37\sqrt t$ obtained from the
+bound on $\widehat w(0)-\widehat w(t)$ up to the minimum in
+Section~\ref{sub:avcubic} and constancy of the integral thereafter.
+
+\begin{lemma}\label{lem:dissipation}
+In the range $0<\delta\le5/3$ the second assertion of
+\prop{prop:limits} holds.
+\end{lemma}
+\begin{proof}
+We derive bounds on an invariant density, then estimate the
+quadratic form of the generator in that density. Here and below
+$t$ in $n_\pm(t)$ denotes the normalized observation. In expressions
+involving $t$ we set $s=\slo+t\Delta s$.
+
+\step{1}{The locations of the observations}
+Since $j$ is decreasing, $r_s^0-r_l^0\ge t\Delta s/B(z_s)$.
+Integrating the inverse derivative to $z_s$ gives
+$|d|\ge z_s(r_s^0-r_l^0)$. Consequently
+\begin{equation}\label{eq:crossdist}
+ \begin{gathered}
+ \frac{z_s}{B(z_s)}\le\frac{0.45}t,\qquad
+ \xi_s\le\tfrac12\operatorname{arsinh}(0.90/t),\\
+ 0\le-\frac{\dd\xi_s}{\dd t}
+   =\frac{\Delta s\,z_s}{B(z_s)^2(u(z_s)+r_s^0)}
+   \le\frac{0.45}{t^2}.
+ \end{gathered}
+\end{equation}
+In particular $z_s<0.66$, $j(s)<1.78$ for $t\ge0.387$.
+In this range
+\[
+ \xi_s-\xi_h\le0.45(1-t)/t,\qquad
+ j(s)/j(\shi)-1\le1.06(1-t)/t
+\]
+by $\dd j/\dd\xi_s=2z_s j$ and
+$2\cdot0.66\cdot1.78\cdot0.45<1.06$.
+
+\step{2}{A probability density}
+Write
+\[
+ \dd\mu_y(s)=\frac{q_s(y)-\overline q(y)}{Ta(y)}
+                    \dd\omega_1(s),\qquad
+ L_y=\mu_y(\{\slo\}),\qquad H_y=\mu_y(\{\shi\}).
+\]
+This is a signed measure of mass one with two positive atoms.
+Denote by $Q^+$ the integral of $K_{z_s}$ against its positive
+part. The two possible negative contributions to $\mu_y$,
+in the variable $t$, have magnitudes bounded respectively by
+\begin{equation}\label{eq:adverse}
+ n_-(t)\min\{L_y/w_l,1/m_w\},\qquad n_+(t)H_y/w_h .
+\end{equation}
+In fact $Ta\ge m_w\int j q_s^2\dd s=m_w(q_l-q_h)$.
+By \eqref{eq:kernelratios} and the bound on
+$j(s)/j(\shi)$ in Step 1,
+the corresponding subtractions from $Q^+$ are at most
+\[
+ \frac{2V_-}{w_l}L_y K_{z_l},\qquad
+ \frac{V_++1.06\cdot0.023/0.387}{w_h} H_y K_{z_h}.
+\]
+The second fraction is less than $0.4$, and the first is
+less than $0.34$. Thus, pointwise in the integration variable,
+\begin{equation}\label{eq:dompi}
+ Q\ge0.6 Q^+,\qquad
+ Q\ge(1-2V_-/w_l)L_y K_{z_l}+0.6 H_y K_{z_h}.
+\end{equation}
+
+Let $\pi$ be the invariant probability density of $Q$, so
+$\pi(x)=\int_0^1\pi(y)Q(y,x)\dd y$. It exists and is unique
+by the common lower bound on $Q$. Indeed the
+iteration on probability densities contracts $L^1$ differences
+by the factor remaining after subtracting the common density
+$c(1-x)$. Moreover $\pi(x)\asymp1-x$ and
+\begin{equation}\label{eq:pidrop}
+ \pi(y)\le(5/3)\pi(x)\qquad (x\le y)
+\end{equation}
+since $Q^+$ has nonincreasing rows. Write $L,H$ for the
+strictly positive means of $L_y,H_y$ against $\pi$, respectively.
+
+\step{3}{Control of the negative terms}
+For a smooth real $h$ set
+\[
+ \mathcal E=\int_0^1\pi(y)B(y)|h_y(y)|^2\dd y .
+\]
+It suffices to treat real variations. We claim that
+\begin{equation}\label{eq:avform}
+ \int_0^1\pi(y)\int |h_s-h(y)|^2\dd\mu_y(s)\dd y
+ \ge -0.97\mathcal E .
+\end{equation}
+For the first bound in \eqref{eq:adverse} split at $y=z_s$.
+When $y\le z_s$, Cauchy's inequality on $[y,z_s]$ gives
+\[
+ |h_s-h(y)|^2\le\mathcal E
+ \int_y^{z_s}\frac{\dd x}{B(x)\pi(x)}
+ \le\mathcal E\,\frac{\xi_s}{(1-2V_-/w_l)L},
+\]
+since $K_{z_l}\ge1$ up to $z_l$ and
+$\pi$ is invariant in \eqref{eq:dompi}.
+Integrating against $\pi(y)L_y n_-(t)/w_l$ costs at most
+$0.255\mathcal E/(w_l-2V_-)$ by \eqref{eq:crossdist}.
+When $y\ge z_s$, the same inequality on $[z_s,y]$ and
+\eqref{eq:pidrop} give
+\[
+ \int_{z_s}^1 \pi(y)|h_s-h(y)|^2\dd y
+ \le \tfrac53\mathcal E\int_{z_s}^1\frac{1-x}{B(x)}\dd x
+ \le\tfrac53\mathcal E\log 2 .
+\]
+This costs at most $(5V_-/(3m_w))\mathcal E\log 2$.
+
+For the second bound in \eqref{eq:adverse}, suppose $V_+>0$.
+Use
+\[
+ |h_s-h(y)|^2\le\frac{w_h}{V_+}|h_h-h(y)|^2+
+                  \frac{w_h}{m_w}|h_s-h_h|^2 .
+\]
+After integration the first term is covered by the positive
+atom at $\shi$. For $z_h\le x\le z_s$ and $t\ge0.387$,
+\[
+ \frac1{K_{z_h}(x)}\le\frac{1+z_s}{2}\frac{j(s)}{j(\shi)}
+ <1.48 .
+\]
+By \eqref{eq:dompi}, $\pi\ge0.6 H K_{z_h}$. Cauchy's
+inequality therefore bounds the second cost by
+\[
+ \frac{H}{m_w}\int_0^1 n_+(t)|h_s-h_h|^2\dd t
+ \le \mathcal E\frac{1.48\cdot0.45\cdot0.023}
+                   {0.6\,m_w\cdot0.387}.
+\]
+The sum of the three coefficients is less than $0.97$, proving
+\eqref{eq:avform}.
+
+\step{4}{Decay on the past half-line}
+Use the time-independent weight $\rho=\pi B/(2a)\asymp1$.
+For $f=h,h^2$ we have
+$\int_0^1\rho\mathcal B_{M_1} f\dd y=0$. Indeed
+\eqref{eq:Kgderivative} holds without centring for
+$g_f=-(B f)_{yy}/2$, by \eqref{eq:Kg} and
+\eqref{eq:resetdisplaced}. We have $|h|+|h_\xi|=O(B^{-1/4})$
+by the bound on $g$ and differentiation of \eqref{eq:Kg}.
+Hence $B f\to0$, $(B f)_y(0)=0$ and $g_f=O(B^{-3/2})$,
+so the integral formula and invariance apply by absolute
+convergence. In particular
+\[
+ \frac B{2a}\big(\mathcal B_{M_1}(h^2)-2h\mathcal B_{M_1}h\big)
+   =B|h_y|^2+\int|h_s-h(y)|^2\dd\mu_y(s).
+\]
+Let $m$ denote the $\rho$-mean of $h$. The scalar term in
+\eqref{eq:pastdis} drops out of the derivative, giving
+\[
+ \frac{\dd}{\dd\tau}\int_0^1\rho|h-m|^2\dd y
+   \le -0.03\mathcal E\le-c_1\int_0^1\rho|h-m|^2\dd y .
+\]
+Differentiation is justified by $|h_\tau|\le C B^{-1/4}$
+from \eqref{eq:Kgderivative}. For the last inequality we used
+\[
+ \int_0^1|h-h(0)|^2\dd y\le4\int_0^1(1-y)^2|h_y|^2\dd y ,
+\]
+obtained by integration by parts with $-(1-y)$.
+The variance is uniformly bounded on the past half-line, hence
+vanishes. Since $h(0)=0$, this proves the lemma.
+\end{proof}
+
+\subsection{The low observation and the distribution of shifts}
+\label{sub:allmasses}
+For the nonlinear equation the density of
+\lem{lem:dissipation} would depend on time. Instead we use the
+two constraints on the inverse profile at the lower observation.
+In the rest of this section and in Appendix~\ref{sec:shiftcheck},
+lengths are measured in units of $\Delta s$ and the dot denotes
+differentiation in $2\tau/(\Delta s)^2$. Put
+\begin{equation}\label{eq:massrange}
+ K=\frac{\slo}{\Delta s}=\frac{29\sqrt{10}}{40}-\frac12,\qquad
+ \delta=\frac{\slo-S}{\Delta s},\qquad
+ a=\frac{|d|}{\Delta s}=\frac{K-\delta}4,\qquad 0<\delta\le\frac53 .
+\end{equation}
+For the low inverse derivative and the shifts write
+\[
+ v=\frac{u+r_l^0}{\Delta s},\quad
+ D_s=\frac{r_s^0-r_l^0}{\Delta s},\quad D=D_h,\quad
+ \mathbf D=(D_s)_{\slo\le s\le\shi}.
+\]
+We set $z=z_l$. Four symbols now have different meanings.
+\[
+ \begin{array}{ll}
+ \text{Earlier notation} & \text{Notation for the nonlinear estimates}\\
+ r=r(u,s)\ \text{(shift)} & r=1-z\ \text{(exterior length in }y\text{)}\\
+ h\ \text{(variation of }M_1\text{)} &
+ h=\Delta s\,\overline P\ \text{(scaled pressure ratio)},\quad h_s=h(z_s)\\
+ a=\mathbb E q_s^2 & a=|d|/\Delta s\ \text{(scaled distance from }0\text{ to }d\text{)}\\
+ T=\mathcal T(M_1) &
+ T=\int_{\slo}^{\shi} w(s)D'_s\dd s\ \text{(scaled travel time)}
+ \end{array}
+\]
+In \eqref{eq:tailcoefficient}, $\mathcal T$ denotes the exterior
+coefficient. Put $X=\operatorname{arctanh}z$, $Y=1-y$ and
+$g_0(Y)=-2\log(1-Y/2)$. By \eqref{eq:potentialobs} and
+\eqref{eq:avlim}, $\dot r_s^0/\Delta s=h(0)-h_s$.
+Applying $-\p_{yy}(B\,\cdot\,)/2$ to \eqref{eq:avlim} and
+differentiating the first constraint below gives
+\begin{equation}\label{eq:lowevolution}
+ \begin{gathered}
+ \dot v=-\tfrac12(Bh)_{yy}-h_l,\qquad
+ \dot D_s=h_l-h_s,\qquad \dot z=B(z)h_y(z)/(2v(z)),\\
+ \int_0^z v\dd y=a,\qquad
+ 2\int_z^1\omega v\dd y=\delta .
+ \end{gathered}
+\end{equation}
+
+We need bounds that hold simultaneously at all times along any
+complete limit of \lem{lem:averagedlimit}. Define $C$ and
+$\rho\in(0,1)$ by
+\begin{equation}\label{eq:masscap}
+ C=\tfrac43(\delta+1+2a),\qquad a\rho^2=\delta(1-\rho).
+\end{equation}
+We claim the following bounds,
+\begin{equation}\label{eq:massceil}
+ B(v+D)\le C,\quad h\ge1/C,\quad 0<r\le\rho,\qquad
+ \delta\le Cg_0(r)-r^2 .
+\end{equation}
+In fact $a=\int_0^z v$ and $v$ is nondecreasing, so
+$\delta\ge r^2v(z)\ge ar^2/z$. To prove the first bound let
+$R_*=\delta+1+2a$ and write $b_s=r_s^0/\Delta s$ for the
+scaled shifts before subtraction at $\slo$. Thus $0<b_s\le R_*$
+by the observation constraint. We compare $v-b_l$ with
+$C'/(l^2-y^2)-R_*$ on $0\le y<l<1$, where $C'>4R_*/3$.
+While the comparison function dominates,
+$q_s=1/(v+D_s)$ is at least $[C'/(l^2-y^2)-R_*+b_s]^{-1}$, with
+equality at a contact point.
+Consequently at contact
+\[
+ -\tfrac12 q_s''\le
+ \frac{C'}{(C'-R_*+b_s)^2}
+ \le\frac{C'}{4(C'-R_*)b_s}<\frac1{b_s}\le q_s(0).
+\]
+Here $b_s=2\int_0^1\omega(v+D_s)$.
+By \eqref{eq:potdyn} and \eqref{eq:avlim} the time derivative
+of $v-b_l$ is the average of $-q_s''/2-q_s(0)$.
+A first contact as $C'$ is decreased is therefore impossible.
+For this argument one may take a time translate and pass to
+a limit attaining the supremum on $[0,l)$, by local compactness
+and the divergence of the comparison function at $l$.
+Even extension applies at zero. Letting $l\uparrow1$ and
+$C'\downarrow C$ gives the bound. Since $D\ge1$,
+$v\le C/B-1$, which also proves the last inequality in
+\eqref{eq:massceil} by integration.
+
+For trial pressures $p>0$, define $V=V(y,p,\mathbf D)$ on
+$-1<y<1$ by
+\begin{equation}\label{eq:Vtest}
+ q_s=(V+D_s)^{-1},\qquad
+ \mathbb E_{\mathbf D}q_s=p B(y),\qquad
+ a_p=\mathbb E_{\mathbf D} q_s^2,
+\end{equation}
+where the probability is $w(s)D_s'\dd s/T$.
+Write $V(y,p)$ when $\mathbf D$ is fixed. Then $V(y,h(y))=v(y)$.
+In the shift variable the probability
+density is bounded above and below on $[0,D_h]$. Consequently
+$V$ exists uniquely by strict decrease from infinity to zero
+of the averaged reciprocal.  We have
+\begin{equation}\label{eq:Vbounds}
+ \begin{gathered}
+ (pB)^{-1}-D_h\le V\le(pB)^{-1},\qquad
+ \log(1+D_h/V)\asymp pB,\\
+ -\p_p V=B/a_p\le1/(B p^2).
+ \end{gathered}
+\end{equation}
+When $Bp$ stays bounded, $V\asymp 1/(Bp)$ and
+$-\p_p V\asymp1/(Bp^2)$ by the logarithmic estimate.
+The response to a differentiable variation $J$ of $\mathbf D$
+with $J_l=0$ is given by
+\begin{equation}\label{eq:lowresponse}
+ V_{\mathbf D}[J]=-\int J_s\dd\mu_{p,y}(s),\qquad
+ \dd\mu_{p,y}=\frac{q_s-pB}{T a_p}\dd\omega_1(s) .
+\end{equation}
+Indeed differentiate \eqref{eq:Vtest} with $p,y$ fixed and
+integrate $w\,\p_s((q_s-pB)J_s)$ by parts. The total variation
+is bounded since $T a_p\ge m_w(q_l-q_h)$.
+
+For each $p>0$ let $Z^*(p)$ solve
+\[
+ 2\int_{Z^*(p)}^1 \omega(x)V(x,p)\dd x=\delta,\qquad
+ \mathfrak d(p)=\int_0^{Z^*(p)} V(x,p)\dd x .
+\]
+Here and below $\omega(x)=1-x$, including negative $x$.
+We extend $V$ evenly to allow $Z^*(p)$ to go below zero.
+The defining integral increases to infinity at $-1$ by
+\eqref{eq:Vbounds}. The value $Z^*(p)$ decreases strictly
+with $p$. We choose the comparison pressure $c=c(\mathbf D)$ by
+\begin{equation}\label{eq:levelc}
+ \mathfrak d(c)=a .
+\end{equation}
+This value exists uniquely. Indeed $\mathfrak d$ decreases
+strictly from infinity as long as $Z^*\ge0$ and $Z^*$ crosses
+zero by \eqref{eq:Vbounds}. With $Z^*=Z^*(p)>0$, the variation
+in any one of $p,\mathbf D$ satisfies
+\begin{equation}\label{eq:levelchange}
+ \delta_1\mathfrak d(p)=\int_0^1
+     \min\{1,\omega(x)/\omega(Z^*)\}\,\delta_1 V(x,p)\dd x
+\end{equation}
+by differentiation of the constraint.
+In particular the derivative with respect to $p$ at $c$ is
+strictly negative, so $c$ depends differentiably on the shifts.
+
+\subsection{An entropy for the moving observation}
+The exterior integral will use the tail mass as a spatial
+variable. This type of construction by characteristics is related
+to Lyapunov functions for scalar parabolic equations
+\cite[(2.5)--(2.11)]{fgr}. Here we also need the boundary
+term at $z$ and the change of the entire shift distribution.
+We cap the length of the trial interval by $\rho$ to control
+its contribution for pressures far from $c$.
+
+\begin{equation}\label{eq:trialmass}
+ \mathcal M(p,Y)=2\int_0^Y U V(1-U,p)\dd U,\qquad
+ \delta_Y=2\int_0^Y U v(1-U)\dd U,\qquad G=\delta-\delta_Y.
+\end{equation}
+For $z\le y<1$, let $W_{\rm raw}$ solve
+$\mathcal M(p,W_{\rm raw})=\mathcal M(p,Y)+G$ and put
+\begin{equation}\label{eq:capped}
+ W=\min\{\rho,W_{\rm raw}\},\qquad
+ W_*(p)=\min\{\rho,1-Z^*(p)\},\qquad \Pi(y,p)=Y/W .
+\end{equation}
+In the interior $y\le z$ put $\Pi=1$.
+In particular $Y\le W\le\rho$, $W=r$ at $z$ and $W\to W_*(p)$
+as $y\to1$. Since $V(\cdot,c)$ is increasing on $[0,1)$,
+$1-Z^*(c)\le\rho$ by the argument for $r$ in \eqref{eq:massceil}.
+Define
+\begin{equation}\label{eq:movingenergy}
+ e(y)=\int_c^{h(y)}\Pi(y,p)(V(y,p)-v(y))\dd p,\qquad
+ \mathcal H=\int_0^1 e(y)\dd y .
+\end{equation}
+Since $V$ decreases strictly in $p$, $e\ge0$, with equality
+exactly when $h=c$.
+At fixed $\delta$ the pressures $h$ stay in a compact subinterval
+of $(0,\infty)$ by \eqref{eq:both} and the bounds on the shifted
+profiles. The same is true for $c$ by \eqref{eq:Vbounds} and the
+two constraints. Uniformly on this pressure interval, $W$ stays
+away from zero near $y=1$ because $G\to\delta>0$.
+Thus $\Pi=O(Y)$ there and $e$ is bounded.
+
+\paragraph{Separating the two gradient norms.}
+Write $f=h-h_l$ and set
+\begin{equation}\label{eq:splitgradient}
+ N_i^2=\int_0^z(B f_y^2+f^2)\dd y,\qquad
+ N_o^2=\int_z^1\Pi(y,h(y))B h_y^2\dd y .
+\end{equation}
+Write $e_{\mathbf D}[J]$ for variation at fixed $G,v,c$,
+including the change of $W$ for $y>z$. There is no contribution
+from the upper limit $h$ since $V(y,h(y))=v(y)$.
+
+\begin{lemma}\label{lem:movingenergy}
+The entropy satisfies
+\begin{equation}\label{eq:movingsign}
+ 2\dot{\mathcal H}
+ =-N_i^2-N_o^2-\int_z^1\Pi(y,h(y))Y f h_y\dd y
+                  +2\int_0^1 e_{\mathbf D}[\dot{\mathbf D}]\dd y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first eliminate the derivative of $c$ and then compute the
+two contributions at the moving boundary.
+The primitive of $\Pi(y,p)(V(y,p)-v(y))$ from $z$
+to $y$ at fixed $p$ is
+\begin{equation}\label{eq:capprimitive}
+ \int_z^{1-W} V(x,p)\dd x+
+ \frac{\mathcal M(p,W)-G-\mathcal M(p,Y)}{2W}.
+\end{equation}
+For $W<\rho$ the fraction vanishes and differentiating
+$\mathcal M(p,W)=\mathcal M(p,Y)+G$ gives
+$-W_y V(1-W,p)=Y(V(y,p)-v(y))/W$. Where $W=\rho$ the
+formula follows by differentiation with $W$ fixed. The two
+expressions agree to first order at the change of formula
+since the derivative in $W$ of \eqref{eq:capprimitive} vanishes
+there. At $p=c$, adding the interior integral and taking $y\to1$
+gives zero, as required for the derivative of $c$ to cancel.
+In the interior put $f_c=h-c$ and
+$J(y)=\int_c^{h(y)} V(y,p)\dd p$, so $e=J-vf_c$.
+The term $2e_v\dot v$ there equals
+\[
+ f_c(Bf_c)_{yy}+2f_c f_c(z)
+ =\tfrac12(B f_c^2)_{yy}-B h_y^2-f^2+f_c(z)^2 .
+\]
+Since $h_y(0)=0$, the integral of the total derivative and
+the last term is $B(z)f_c(z)h_y(z)$. Including the moving
+endpoint gives $-N_i^2$ and the boundary term
+\[
+ B(z)f_c(z)h_y(z)+2\dot z\,e(z)=2\dot z\,J(z)
+\]
+by \eqref{eq:lowevolution}.
+
+In the exterior $v=G_y/(2Y)$. Where $W<\rho$,
+$W_G=1/(2W V(1-W,p))$ and the formula for $W_y$ above gives
+\[
+ \frac{\dd}{\dd y}\frac{\Pi(y,p)}{2Y}
+       =-\Pi_G(y,p)(V(y,p)-v(y)).
+\]
+Both sides vanish where $W$ is constant. These are almost
+everywhere identities by the Lipschitz chain rule. For each
+$y>z$, at most one pressure lies on the separating surface,
+since $W_{\rm raw}$ increases strictly with $p$ at fixed $G>0$.
+As a function of $G,G_y$ the integrand thus satisfies
+\[
+ e_{G_y}=-\int_c^{h(y)}\frac{\Pi(y,p)}{2Y}\dd p,\qquad
+ e_G-\p_y e_{G_y}=\frac{\Pi(y,h(y))}{2Y}\,h_y .
+\]
+In \eqref{eq:trialmass}, integration of \eqref{eq:lowevolution}
+gives
+\[
+ \dot G=-Y B h_y-Y^2(h-h_l),\qquad
+ \dot G(z)=-2\omega(z)v(z)\dot z .
+\]
+The first identity also follows by integrating from $z$
+using the second one. Integration by parts in
+$2\int_z^1(e_G\dot G+e_{G_y}\dot G_y)$ gives the exterior
+integrals in \eqref{eq:movingsign}. Including the moving
+endpoint, the boundary term is
+\[
+ -2 e_{G_y}(z)\dot G(z)-2\dot z\,e(z)=-2\dot z\,J(z).
+\]
+This proves cancellation. The term at $1$ vanishes since
+$e_{G_y}=O(1)$ and $\dot G=O(Y)$ there. All differentiations
+may first be carried out away from $1$. At fixed $\delta$ the
+bounds on $\xi$ derivatives give $B h_y=O(1)$ and
+$B\dot v=O(1)$. Also $\Pi_G,\Pi_{\mathbf D}[\dot{\mathbf D}]=O(Y)$ there by
+\eqref{eq:trialmass}, \eqref{eq:lowresponse} and the compact
+range of $1-W$. These estimates justify the limit and
+\eqref{eq:movingsign}.
+\end{proof}
+
+\subsection{The cost of changing the distribution of shifts}
+We estimate the two error terms in \eqref{eq:movingsign}
+separately. The first uses only the exterior norm.
+By Cauchy--Schwarz and $W\le\rho$,
+\begin{equation}\label{eq:capterror}
+ \begin{aligned}
+ |f(1-Y)|&\le N_o\sqrt{\frac{\rho}{2-r}
+                    \left(\frac1Y-\frac1r\right)},\\
+ \left|\int_z^1\Pi(y,h(y))Y f h_y\dd y\right|
+ &\le E_o N_o^2,\qquad E_o=\frac{\sqrt{\rho r/2}}{2-r}<1 .
+ \end{aligned}
+\end{equation}
+For the second inequality use $\Pi\le1$ and
+$\int_0^r Y(1/Y-1/r)\dd Y=r/2$.
+
+The shifts change through values of $f$ in the interior.
+Their contribution to $\dot{\mathcal H}$ also depends on $h$
+in the exterior, where point evaluation becomes expensive.
+We first integrate this contribution in space at fixed pressure.
+Define the linear functional
+\begin{equation}\label{eq:responsefunctional}
+ \mathcal R_{p,y} f
+   = V_{\mathbf D}(y,p)[\dot{\mathbf D}]
+   = \int f(z_s)\dd\mu_{p,y}(s)
+\end{equation}
+using \eqref{eq:lowresponse} and $\dot D_s=-f(z_s)$.
+For $y\ge z$ put
+\begin{equation}\label{eq:responseprimitive}
+ \mathcal L_{p,y}=
+ \int_0^y\min\{1,(1-x)/W\}\mathcal R_{p,x}\dd x ,
+\end{equation}
+where $W=W(y,p)$, with $W_*(p)$ at $y=1$.
+This is the derivative in $\mathbf D$ of the primitive from
+zero, by \eqref{eq:capprimitive}. In particular
+$\mathcal L_{p,z}=\int_0^z\mathcal R_{p,x}\dd x$.
+
+Let $p_0$ be the nearest point to $c$ in the closed interval
+$h([0,z])$, and choose $x_0\in[0,z]$ with $h(x_0)=p_0$.
+The following identity will separate the part measured by $N_i$
+alone from the part that also costs $N_o$.
+\begin{lemma}\label{lem:projection}
+For the entropy with \eqref{eq:capped},
+\begin{equation}\label{eq:fourterms}
+ \begin{aligned}
+ \int_0^1 e_{\mathbf D}[\dot{\mathbf D}]\dd y
+ ={}&\int_0^z\int_{p_0}^{h(y)}\mathcal R_{p,y} f\dd p\dd y\\
+ &+\int_{p_0}^{h_l}(\mathcal L_{p,1}-\mathcal L_{p,z})f\dd p\\
+ &+\int_c^{p_0}\mathcal L_{p,1} f\dd p\\
+ &+\int_z^1(\mathcal L_{h(y),1}-\mathcal L_{h(y),y})f\,h_y\dd y .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the exterior differentiate
+$\int_c^{h(y)}(\mathcal L_{p,y}-\mathcal L_{p,1})f\dd p$
+in $y$ with $f$ held fixed as the input of the functional.
+The term from the moving upper limit gives the last line of
+\eqref{eq:fourterms} on integration by parts.
+At fixed $\delta$ and for the compact range of trial pressures
+on a complete trajectory,
+$\mathcal L_{p,y}-\mathcal L_{p,1}=O(Y)$ in the dual norm of
+$N_i$. Indeed $\delta_Y=O(Y)$, $W-W_*(p)=O(Y)$ by
+\eqref{eq:trialmass}--\eqref{eq:capped}, and \eqref{eq:lowresponse}
+bounds the functional on the fixed interior interval.
+Thus the boundary term at $1$ vanishes even without a limit
+of $h$ there. The boundary term at $z$ is the second line with
+lower endpoint $c$. Adding $\int_0^z\int_c^{h(y)}\mathcal R_{p,y} f$
+and splitting both pressure integrals at $p_0$ gives the result.
+\end{proof}
+
+\paragraph{A quadratic form for the change of shifts.}
+We use the Hilbert space with norm $N_i$ and trace zero at $z$.
+In the coordinate $\xi=\operatorname{arctanh}y$ its norm
+squared is
+\[
+ \int_0^X (f_\xi^2+\sech^2\xi\, f^2)\dd\xi .
+\]
+We may extend $f$ by zero to $[0,X']$ for any $X'\ge X$,
+keeping its norm. In that case all dual products and norms
+below refer to the space with the integral up to $X'$ and
+trace zero at $X'$. We omit the atom multiplying $f(z)=0$
+in \eqref{eq:responsefunctional} before taking this extension.
+Let $e_y$ denote evaluation at $y$, and use the dual inner
+product and norm for functionals. In particular
+$\mathcal R_{p,y}$ acts by the last expression in
+\eqref{eq:responsefunctional} with this convention. For two
+real functionals $U,V$
+we use
+\begin{equation}\label{eq:rankupper}
+ 2(Uf)(Vf)\le
+  (\|U\|\|V\|+\langle U,V\rangle)N_i^2 .
+\end{equation}
+This follows by normalizing both functionals and bounding
+the square of their sum.
+
+We specify the scalar bounds that suffice for the proof.
+Let $J_0$ bound $\|\mathcal R_{p,y}\|$ for $0<p<\infty$,
+$0\le y<1$ and let $g_m$ bound $\|e_x\|$ for $0\le x\le z$.
+For the first line of \eqref{eq:fourterms} take $\mathcal A$
+to be an upper bound on
+\begin{equation}\label{eq:rankaverage}
+ \int_0^z\left(\|\overline{\mathcal R}_y\|\|e_y-e_{x_0}\|
+      +\langle\overline{\mathcal R}_y,e_y-e_{x_0}\rangle\right)\dd y,
+\end{equation}
+where the bar denotes the average over pressures between $p_0$
+and $h(y)$, with evaluation at a point for equal endpoints.
+Indeed $h(y)-p_0=f(y)-f(x_0)$.
+
+The second line of \eqref{eq:fourterms} has pressure increment
+$-f(x_0)$. At pressure $p$ the weight multiplying
+$\mathcal R_{p,1-Y}$ in $\mathcal L_{p,1}-\mathcal L_{p,z}$ is
+$\min(1,Y/W_*)-\mathbf1_{Y\ge r}$. Denote the integrals of its
+positive and negative parts by $m_+(p),m_-(p)$. Direct integration gives
+\begin{equation}\label{eq:weightdifference}
+ (m_+,m_-)=
+ \begin{cases}
+ (r-W_*/2,0), & W_*\le r,\\
+ (r^2/(2W_*),(W_*-r)^2/(2W_*)),&W_*\ge r .
+ \end{cases}
+\end{equation}
+Let $N_0$ bound $-\langle\mathcal R_{p,y},e_x\rangle$ from
+above for the same ranges as $J_0,g_m$, with $0\le N_0\le J_0g_m$.
+By \eqref{eq:rankupper} twice the second line is at most
+$\mathcal B N_i^2$ if
+\begin{equation}\label{eq:rankinterface}
+ (g_m J_0+N_0)m_+(p)+2g_m J_0 m_-(p)\le\mathcal B
+\end{equation}
+for $p$ between $p_0$ and $h_l$.
+
+For the third line we need
+\begin{equation}\label{eq:alphabound}
+ |p_0-c|\le\alpha N_o,\qquad
+ \mathcal J\ge\operatorname{avg}_{[c,p_0]}
+ \int_0^1\min(1,Y/W_*(p))\|\mathcal R_{p,y}\|\dd y .
+\end{equation}
+The average uses the interval with the two indicated endpoints
+in either order. When $p_0=c$ take $\alpha=0$. Otherwise $p_0$
+is a maximum or minimum of $h$ on $[0,z]$. In
+Appendix~\ref{sec:shiftcheck} we use this one-sided information
+to bound the cost of changing the pressure in the exterior.
+
+Finally the integral of the absolute difference of the weights
+in $\mathcal L_{p,1}$ and $\mathcal L_{p,y}$ is at most
+\[
+ \tfrac12\big(|W-W_*|+Y^2/W\big).
+\]
+Indeed on the full interval the weights with denominators
+$W,W_*$ are ordered. Removing $[0,Y]$ in the tail variable
+from the weight with denominator $W$ costs $Y^2/(2W)$.
+Thus by Cauchy--Schwarz the last line of \eqref{eq:fourterms}
+is bounded by $J_0\mathcal T N_i N_o$ in absolute value, where
+\begin{equation}\label{eq:tailcoefficient}
+ 4\mathcal T^2=
+ \int_0^r\frac{W\big(|W-W_*|+Y^2/W\big)^2}{(2-Y)Y^2}\dd Y,
+ \qquad p=h(1-Y).
+\end{equation}
+
+Each line on the right of \eqref{eq:fourterms} enters
+\eqref{eq:movingsign} with a factor of two. The respective
+upper bounds for these four contributions are
+\[
+ \mathcal A N_i^2,\qquad \mathcal B N_i^2,\qquad
+ 2\alpha\mathcal J N_i N_o,\qquad 2J_0\mathcal T N_i N_o .
+\]
+To prove \eqref{eq:schurmass}, Appendix~\ref{sec:shiftcheck} uses the
+cubic speed, the two mass constraints and \eqref{eq:massceil}.
+The verification combines interval arithmetic on a compact mass
+interval with uniform bounds down to the open end at $\delta=0$.
+
+\begin{proposition}\label{prop:massform}
+At each time on each complete limit in \eqref{eq:massrange}
+for the cubic, the bounds in
+\eqref{eq:rankaverage}--\eqref{eq:alphabound} can be chosen so that
+\begin{equation}\label{eq:schurmass}
+ \mathcal A+\mathcal B+
+       \frac{(\alpha\mathcal J+J_0\mathcal T)^2}{1-E_o}
+       \le\frac{31}{32}.
+\end{equation}
+\end{proposition}
+\begin{proof}[Completion of the proof of \prop{prop:limits}]
+For $0<\delta\le5/3$,
+\eqref{eq:movingsign},
+\eqref{eq:capterror} and \lem{lem:projection} give
+\begin{equation}\label{eq:massstrict}
+ 2\dot{\mathcal H}\le
+ -(1-\mathcal A-\mathcal B) N_i^2
+ +2(\alpha\mathcal J+J_0\mathcal T) N_i N_o-(1-E_o)N_o^2 .
+\end{equation}
+By \prop{prop:massform} the negative of this quadratic form
+has determinant at least $(1-E_o)/32$ and trace at most two.
+Here $E_o\le1/\sqrt2$ and we use nonnegative upper bounds.
+It follows that $\dot{\mathcal H}\le-c_1(N_i^2+N_o^2)$ for
+an absolute $c_1>0$.
+
+At fixed mass, $\mathcal H$ is bounded and nonnegative.
+On a sequence tending to $-\infty$ both norms tend to zero.
+By compactness and $\Pi\ge Y$, every local limit at such times
+has constant pressure, necessarily $c$ for its shifts by the
+two observation constraints.
+The shifted profiles obey the uniform bounds at this fixed
+$\delta$, so the two constraints and the comparison pressure
+pass to the limit by dominated convergence. The densities in
+\eqref{eq:movingenergy} are uniformly bounded up to $1$.
+Thus $\mathcal H\to0$ along the subsequence. Since $\mathcal H$
+is nonincreasing it is identically zero, and $h=c$ at every
+time. The centred right side of \eqref{eq:avlim} therefore
+vanishes. By the stationary comparison in
+Section~\ref{sub:avdissipation} all these limits agree.
+Lemma~\ref{lem:dissipation} supplies the linear assertion.
+Section~\ref{sec:comparison} treated $\delta\ge5/3$.
+\end{proof}

@@ -1,0 +1,575 @@
+\section{Bounds on the inverse slope and exclusion of middle oscillations}
+\label{sec:bounds}
+Two types of complete trajectories remain. On an alternating
+trajectory the field reverses the transport twice on each turn.
+Near $(0,s_0)$ the drift can be much smaller. We need a common
+spatial estimate in the two cases,
+\begin{equation}\label{eq:both}
+                        c/B\le v\le C/B .
+\end{equation}
+By a complete alternating trajectory we mean one as in
+\lem{lem:itinerary}, on its compact invariant closure.
+This includes the orbit of \prop{prop:exist}.
+In the middle case we work on compact invariant sets as in
+Section~\ref{sec:passages} with $S<s_0$
+and $|E|+|s-s_0|=o(1)$ uniformly along a sequence
+$\eps,\eta\to0$. The constants in \eqref{eq:both} will be uniform
+along the sequence. The upper bound follows from \eqref{eq:slab}.
+The lower bound requires separate arguments according to whether
+$p(t,z)$ observes the largest slope.
+
+\subsection{Time spent on the two branches}
+Extend $E_i$ by its endpoint values outside $[\slo,\shi]$,
+using $i=-,+$ on the passages starting at $j_-,j_+$, respectively.
+For any subinterval $J$ of a complete alternating trajectory,
+\begin{equation}\label{eq:badtime}
+ \int_J |E(t)-E_i(s(t))|\dd t
+ \le o(1)(1+|J|)+C\int_J P_0(t)\dd t .
+\end{equation}
+Indeed on a single passage $\int|\dot s|\le C$ by
+\eqref{eq:avgforward} and \eqref{eq:inverse}. Multiplying the
+field equation by $\dot E$ and integrating $s\dot E$ by parts
+gives $\eta\int\dot E^2\le C$. Thus $\int |R(E)-s|^2\le C\eta$.
+Up to the first visit to the fold, uniform continuity of the
+inverse on the outside branch gives an $o(1)$ integral error.
+On the left, from the fold to $a_-$ we have
+$s\in[\slo-o(1),\slo+O(\eps)]$ by \eqref{eq:compress} and
+$\dot s\le-c+P_0$. The length of any subinterval here is at
+most $o(1)+C\int P_0$ on that subinterval. On the right we
+use $\dot s\ge c$ until $a_+$. The remaining jumps take
+$O(\eta)$ time, and $J$ meets at most $C(1+|J|)$ passages.
+The two outside speeds enter through
+\begin{equation}\label{eq:wbranch}
+ w(s)=\frac1{|F(E_-(s))|}+\frac1{F(E_+(s))},\qquad
+ \slo\le s\le\shi .
+\end{equation}
+
+\subsection{Observation at the centre}\label{sub:centre}
+Here $d=0$ and $r=s$. We first estimate $u$ in a weighted
+integral and then compare near $y=0$. For the alternating
+itinerary let $\mu$ be the probability proportional to
+$w(s)\dd s$ on $[\slo,\shi]$. For the middle case let
+$\mu$ be unit mass at $s_0$. Write $s_*$ for the least point of
+the support. As in the stationary construction in
+\cite[Proposition~5.3]{bbh}, there is a unique $c_*>0$ and
+a unique increasing function $U$ satisfying
+\begin{equation}\label{eq:average}
+ \int\frac{\dd\mu(s)}{U(y)+s}=c_* B(y),\qquad
+ U(0)+s_*>0,\qquad \int_0^1\omega U\dd y=0 .
+\end{equation}
+In fact $D(q)=\int(q+s)^{-1}\dd\mu(s)$ decreases from infinity
+to zero on $q>-s_*$. Divergence at the endpoint follows from
+the atom or the positive density there. Put $U=D^{-1}(c_*B)$.
+Then $U-1/(c_*B)$ is smooth up to $1$ since
+$D(1/t)=t+O(t^2)$ is analytic near zero. The moment decreases
+continuously from infinity to $-s_*/2$ as $c_*$ increases,
+by domination starting at any positive $c_*$.
+
+On a passage, using the constant extensions of $E_i$
+for the small excursions past the endpoints, put
+\begin{equation}\label{eq:correct}
+ V=U+\eps H_i(s,y),\qquad
+ H_i(s,y)=\int_{\slo}^s
+ \frac{\cL_{\sigma}(U)(y)}{F(E_i(\sigma))}\dd\sigma .
+\end{equation}
+By \eqref{eq:average}, $\int\cL_s(U)\dd\mu=0$. Thus $H_-,H_+$
+agree at both endpoints. They have zero $\omega$ moment by
+integration by parts, and all spatial derivatives are bounded.
+On the middle set take $V=U$. In both cases $V+s\asymp1/B$
+and on any time interval $J$,
+\begin{equation}\label{eq:defect}
+ \int_J\|V_t-\eps\cL_s(V)\|_\infty\dd t+
+     \sum_{J}\|\Delta V\|_\infty
+ \le\eps\left[o(1)(1+|J|)+C\int_J P_0\dd t\right].
+\end{equation}
+Indeed, use \eqref{eq:badtime}, $\dot s=F(E)+P_0$ and
+$\|\cL_s(V)-\cL_s(U)\|_\infty=O(\eps)$ between arrivals.
+Each jump of $V$ is $\eps o(1)$ by the endpoint agreement.
+In the middle case $\cL_{s_0}(U)=0$.
+
+For $0<\alpha\le1$ write $N_\alpha(w)=\int_0^1\omega^\alpha |w|$.
+We claim that
+\begin{equation}\label{eq:close}
+                   \sup_t N_1(u(t)-U)=o(1).
+\end{equation}
+Put $w=u-V$, $D=1/[v(V+r)]$, $Q=Dw=1/(V+r)-p$.
+Between arrivals,
+\begin{equation}\label{eq:dw}
+ w_t=\eps[Q_{yy}+2Q(0)]+f_1,\qquad
+ f_1=\eps\cL_r(V)-V_t,\qquad \int_0^1\wgt w=0 .
+\end{equation}
+We have $D\ge c\wgt^2$ and $\wgt|w|\le C$.
+The convex absolute value inequality for $Q_{yy}$ gives
+\begin{equation}\label{eq:kato}
+ \begin{split}
+ \frac{\dd}{\dd t}N_\alpha(w)\le{}&
+ -c\eps\alpha(1-\alpha)N_\alpha(w)+\|f_1\|_\infty\\
+ &+\eps |Q(0)|\left[
+   -\alpha+2\int_0^1\wgt^\alpha\sgn(w(y))\sgn(w(0))\dd y\right].
+ \end{split}
+\end{equation}
+The derivative is understood after integration in time. Indeed
+$\sgn w=\sgn Q$ and $Q_y(0)=0$. One can regularize $|Q|$ in the
+spatial inequality and use the chain rule for $|w|$ in time, with
+$\sgn(0)=0$. To justify the endpoint, test first with
+$(\wgt^\alpha-(1-l)^\alpha)_+$ for $l<1$. The extra term is bounded
+in time integral by $\alpha(1-l)^{\alpha-1}\int_J |Q(t,l)|\dd t$.
+For a fixed finite interval $X_t=yF-\eps p_y$ and \eqref{eq:upper}
+give
+\[
+ \left|\p_y\int_J p(t,y)\dd t\right|
+ \le C_J(1+|\log(1-y)|).
+\]
+The time integral vanishes at $1$ by dominated convergence, since
+$p\le p(t,0)$ is bounded on the interval. Thus the extra term tends
+to zero, including for an initially large slope. Fatou's lemma suffices
+for the dissipative term.
+
+Fix $\rho>0$. Whenever $N_1(w)\ge\rho$, each sign carries at least
+$\rho/2$ in this norm. Since $\wgt|w|\le C$, the set of each sign
+has length at least $\rho/(2C)$. Its integral of $\wgt^\alpha$ is
+bounded below by a positive constant depending only on $\rho$ and $C$.
+Consequently for $\alpha<1$ sufficiently close to one the bracket in
+\eqref{eq:kato} is at most $-c_\rho$ when $Q(0)\ne0$.
+Also $0\le N_\alpha-N_1\le C(1/\alpha-1)$ on these functions, so
+we can ensure $N_\alpha\ge2\rho$ implies $N_1\ge\rho$.
+Since $p(t,0)\le C+|Q(0)|$, integration using \eqref{eq:defect}
+now gives, on any interval $[t_1,t_2]$ where $N_\alpha\ge2\rho$,
+\begin{equation}\label{eq:fall}
+ N_\alpha(w(t_2))-N_\alpha(w(t_1))
+ \le \eps\delta-C_\rho\eps(t_2-t_1)
+\end{equation}
+with $C_\rho>0$. We choose $\delta$ sufficiently small after fixing
+$\rho,\alpha$, then $\eps,\eta$ sufficiently small. The coefficient
+of $\int |Q(0)|$ on the right is absorbed by its negative term.
+The uniform bound on $N_\alpha$ excludes staying above $2\rho$
+throughout the past. After any upward crossing of $2\rho$,
+including a jump of size $\eps o(1)$, \eqref{eq:fall} precludes
+reaching $3\rho$. This proves \eqref{eq:close}.
+
+On compact subintervals of $(0,1)$, monotonicity of $v$ upgrades
+\eqref{eq:close} to uniform convergence of $u$ to $U$ there.
+Indeed a discrepancy of fixed size gives one of half that size on a
+one-sided interval of fixed length, by the common modulus of continuity
+of $U$. This observation alone would not control $v(t,0)$.
+Fix small $\rho>0$. There are arbitrarily early times with
+$u(t,0)\ge U(0)-\rho/2$. Otherwise, for small fixed $h>0$
+the difference $p(t,0)-p(t,h)$ would be at least $c\rho$
+throughout a past half-line by the interior estimate. Its upper
+long-time average is at most $Ch^2$ by \eqref{eq:longaverage}
+and \eqref{eq:avgforward}.
+On $[0,h]$ compare $u$ from below with
+$L(y)=U(0)-\rho+K y^2$. For all the relevant $r$, $L(0)+r$ is
+bounded below by a fixed positive constant. Choose $K$ large and then
+$h$ so small that $Kh^2<\rho/4$ and
+\[
+ -\p_{yy}(L+r)^{-1}=
+ \frac{2K}{(L+r)^2}-\frac{8K^2y^2}{(L+r)^3}
+ >\frac{2}{L(0)+r}.
+\]
+The comparison holds initially by monotonicity and at $h$ by interior
+closeness. At first contact $p(t,0)\le1/(L(0)+r)$ and
+$p_{yy}\le\p_{yy}(L+r)^{-1}$ at the contact point.
+Thus $u_t>0$, a contradiction. Even reflection again covers zero.
+We conclude that $v(t,0)\ge c>0$ uniformly.
+The estimate at the other endpoint will be common to both
+observation positions.
+
+\subsection{A displaced observation on an alternating trajectory}
+For $d\ne0$ we already have $p(t,z)\le1/|d|$. The central
+slope may be larger. We measure the inverse derivative relative
+to a shift corresponding to $\slo$ and use the time spent near
+that level to construct a lower barrier.
+
+At each time choose $r_l=r(u,\slo)$ as in the proof of \prop{prop:exist},
+and put
+\[
+ R_1=r-r_l,\quad v_l=v-R_1,\quad X_l=X-yR_1,\qquad
+ X_l(z_l)=|d|.
+\]
+For bounded $s$ in a fixed compact interval above $S$, the
+shifts $r(u,s)$ are bounded uniformly. Indeed $u\ge-C$ and
+$u\le C/B$ by the upper inverse estimate. For large negative
+trial shifts the positive part in $H$ tends to zero in integral
+uniformly by domination with the primitive of $C/B$. For large
+positive shifts the lower bound on $u$ suffices. Even if $v_l$
+is initially known only to be bounded below by $-C$, the function
+$X_l$ is convex with $X_l(0)=0$. Since
+\[
+ 2\int_0^1(X_l-|d|)_+\dd y=\slo-S>0
+\]
+there is a unique $z_l$, with $v_l(z_l)\ge |d|/z_l$.
+The bound $v_l\le C/B$ and integration by parts give
+$\slo-S\le C(1-z_l)$. The same estimates apply to the shift
+for any of the indicated levels. Thus the derivative of $H$
+in the shift is $B(z_l)$ at $\slo$, uniformly positive,
+and likewise at the other levels. Consequently
+\begin{equation}\label{eq:anchored}
+ -o(1)\le R_1\le C,\qquad
+ |s-\slo|\le |R_1|\le C|s-\slo| .
+\end{equation}
+Thus $R_1\ge c$ at the high arrival, and $v(z_l)\ge |d|/2$
+throughout. Write $P(t,y)=p(t,y)/B(y)$.
+Differentiating the integral of $(X_l-|d|)_+$ by
+\eqref{eq:inverse} gives the exact equations
+\begin{equation}\label{eq:velocityR}
+ \dot R_1=F+2\eps P(t,z_l),\qquad
+ (v_l)_t=-\eps\big(p_{yy}+2P(t,z_l)\big),\qquad P(t,z_l)\le C .
+\end{equation}
+The endpoint integration can be justified first up to $y<1$,
+then by $p(t,1)=0$ and the bound on the integral of $X$ as in
+\eqref{eq:longaverage}. Equivalently one can differentiate the
+formula for $H$ in \eqref{eq:observe} involving $r$ and only the
+compact interval $[0,z_l]$. Choose $h<1$ larger than all $z_l$.
+Then $v_l(t,h)\ge|d|$ by monotonicity.
+
+
+To average over a turn, let $R_0>0$ be fixed and small. For
+continuous $\psi$ on a neighbourhood of $[0,R_0]$,
+\begin{equation}\label{eq:lowhist}
+ \int_{R_1\le R_0}\psi(R_1(t))\dd t
+ = w(\slo)\int_0^{R_0}\psi(u)\dd u
+       +O\left(\int_0^{R_0}\sqrt u\,|\psi(u)|\dd u\right)+o(1).
+\end{equation}
+Here $o(1)$ is uniform on compact families of tests. Indeed on
+the arcs up to $a_-,a_+$ the derivative in \eqref{eq:velocityR}
+has fixed sign with magnitude bounded above and below.
+The jumps take $O(\eta)$ and the low ends of the arcs have
+$R_1=o(1)$. On each arc the integral error in replacing $E$ by
+$E_i(s)$ is $o(1)$, by the proof of \eqref{eq:badtime} with
+$p(t,z)$ bounded in the estimate from the fold to $a_i$.
+Changing variables to $R_1$ now gives \eqref{eq:lowhist} since
+$F(E_i(s))=F(E_i(\slo))+O(\sqrt{|R_1|})$ by \eqref{eq:anchored}.
+
+There is a fixed $c_0>0$ such that times with $v_l(t,0)\ge c_0$
+occur arbitrarily far in the past. Otherwise throughout a past
+half-line we would have $p(t,0)\ge(c_0+R_1(t))^{-1}$.
+By \eqref{eq:lowhist} its integral on each turn would then be
+at least $w(\slo)\log(1+R_0/c_0)-C-o(1)$, with $C$ independent
+of small $c_0$. Choose $c_0$ small and then the parameters small.
+The resulting lower bound contradicts the upper bound on the
+long-time average in \eqref{eq:avgforward}. That bound uses only
+the upper inverse estimate, $r\ge c$ and \eqref{eq:longaverage}.
+
+\paragraph{Averaging the lower barrier.}
+On $0\le y\le h$ take $g(y)=\lambda e^{K y^2}$, choosing
+$K$ large and then $\lambda>0$ small. At $v_l=g$ we have
+\[
+ -\p_{yy}\frac1{g+R_1}
+   =2K\frac{g}{(g+R_1)^2}
+      +4K^2y^2\frac{g(R_1-g)}{(g+R_1)^3}.
+\]
+For fixed $K,\lambda$ and small parameters the denominators are
+positive. The integral of the first fraction over a turn is
+bounded below by a fixed positive constant for all sufficiently
+small $\max g$, and that of the second fraction is
+$O(\sqrt g)+o(1)$. Indeed use \eqref{eq:lowhist} and
+\[
+ \int_0^\infty\frac{g}{(g+u)^2}\dd u=1,\qquad
+ \int_0^\infty\frac{g(u-g)}{(g+u)^3}\dd u=0.
+\]
+Both errors with weight $\sqrt u$ are $O(\sqrt g)$ by scaling,
+and both contributions beyond $R_0$ cost $O(g)$ by bounded
+turn length. Thus we may take $K$ large and then $\max g$
+so small that $\max g<\min(c_0,|d|)/2$ and
+\[
+ f_0(t,y)=-\p_{yy}\frac1{g+R_1(t)}-2P(t,z_l(t))
+\]
+has mean at least two over every turn. This choice is followed
+by the parameter smallness in \eqref{eq:lowhist}.
+
+The functions $f_0$ are now uniformly bounded with two spatial
+derivatives. Some fixed $T_1$ gives mean at least one on every
+interval of length $T_1$, since there are only two incomplete
+turns. Put
+\[
+ J(t,y)=\int_{t-T_1}^t\left(1-\frac{t-u}{T_1}\right)f_0(u,y)\dd u .
+\]
+Then $J_t\le f_0-1$ and $g+\eps J$ is a strict subsolution
+of the $v_l$ equation with $R_1,P(t,z_l)$ prescribed. Indeed
+the change in the production term inside the factor $\eps$
+is $O(\eps)$ by the spatial bounds and $\min g>0$. The
+comparison holds at $h$ and at each of the starting times
+with $v_l(t,0)\ge c_0$ by monotonicity of $v_l$. The first contact argument
+of Section~\ref{sub:centre}, with reflection at zero, gives
+$v_l\ge c_1>0$ for all times and positions.
+
+\paragraph{The endpoint for both observation positions.}
+For $d=0$ the same conclusion $v_l\ge c_1$ holds with
+$R_1=s-s_*$, $v_l=u+s_*$ and $z_l=0$ by
+Section~\ref{sub:centre}, since $U(0)+s_*>0$. In this case
+\eqref{eq:velocityR} follows directly from \eqref{eq:inverse},
+with $-o(1)\le R_1\le C$ also for the middle case.
+For $l<1$ close to one let $\gamma=c_1 B(l)/2$ and compare $v_l$
+on $[l,1)$ with $\gamma/(L-y^2)$, decreasing $L$ from
+$1+B(l)$ to $1$. For this comparison function the production is
+\[
+ \frac{2\gamma}{(\gamma+R_1(L-y^2))^2}
+ \left(1+\frac{4 R_1 y^2}{\gamma+R_1(L-y^2)}\right).
+\]
+It exceeds $2P(t,z_l)$ uniformly for $l$ sufficiently close to
+one and then $\eps,\eta$ sufficiently small. In fact $R_1$
+is bounded above and $R_1\ge-o(1)$, so the parentheses are
+at least $1/2$ and the first factor is bounded below by
+$c/B(l)$. At $l$ and at the starting $L$ the comparison holds
+by the lower bound on $v_l$. For $L>1$ the inverse slope diverges uniformly at
+the endpoint on the compact invariant closure at fixed parameters.
+Thus the first contact argument on this closure gives
+$v_l\ge c/B$. This proves \eqref{eq:both} since $R_1\ge-o(1)$.
+
+\subsection{Spatial estimates and contraction modulo constants}
+We record the regularity consequence of \eqref{eq:both} and
+a contraction argument used both near $s_0$ and after averaging.
+Put $\xi=\operatorname{arctanh}y$, so $\dd y=B\dd\xi$, and use
+$\tau=\eps t$. The function $U_1=B u$, extended evenly to the line,
+satisfies the exact equation
+\begin{equation}\label{eq:W}
+ (U_1)_\tau=\p_\xi\left(\frac{(U_1)_\xi+2y U_1}{(U_1+B r)^2}\right)
+             -2B p(0).
+\end{equation}
+By \eqref{eq:both}, $U_1$ is bounded and $U_1+B r$ is bounded above
+and away from zero. The time derivatives of $r$ in this equation need
+not be bounded uniformly.
+
+\begin{lemma}\label{lem:spatial}
+On the compact invariant sets satisfying \eqref{eq:both}
+with common constants, all
+fixed-order $\xi$ derivatives of $U_1$ and $(U_1)_\tau$ are
+bounded uniformly in $\eps,\eta$ and time.
+\end{lemma}
+\begin{proof}
+We use a one-dimensional modulus estimate. Suppose $w$ on
+each complete trajectory is smooth, uniformly bounded and satisfies
+\[
+ w_\tau=a w_{\xi\xi}+j,\qquad
+ a_0\le a\le a_1,\qquad |j|\le C(1+|w_\xi|^2).
+\]
+We compare $w(\xi)-w(\zeta)$ with
+$\Omega(|\xi-\zeta|)$, where $\Omega(l)=K^{-1}\log(1+L l)$.
+Choose $K$ large, then $L$ so large that $\Omega'\ge1$ whenever
+$\Omega\le 2\|w\|_\infty$. 
+At a positive maximum of the difference minus the modulus, the two
+first derivatives have magnitude $\Omega'$ and the second derivatives
+are respectively at most $\Omega''$ and at least $-\Omega''$.
+Taking the maximum over the compact invariant set yields
+\[
+ 0\le 2a_0\Omega''+2C(1+(\Omega')^2)<0,
+ \qquad \Omega''=-K(\Omega')^2 .
+\]
+On the line one subtracts
+$\sigma(\sqrt{1+\xi^2}+\sqrt{1+\zeta^2})$ before taking the maximum.
+This adds errors $O(\sigma)(1+\Omega')$ to the inequality, and
+$\sigma\downarrow0$ is permissible. Thus $|w_\xi|\le L/K$.
+
+Equation \eqref{eq:W} in nondivergence form satisfies these bounds.
+After $j_0$ spatial differentiations, provided all derivatives through
+order $j_0$ are bounded, the highest term for $w=\p_\xi^{j_0} U_1$ is
+$(U_1+Br)^{-2}w_{\xi\xi}$ and the remaining terms have the indicated
+bound in $w_\xi$. This uses only the spatial derivatives of the
+coefficients in \eqref{eq:W}. With the penalty, maxima require only continuity on compact
+spatial intervals, which follows from smoothing at fixed parameters. Induction proves the result. For the
+last assertion use \eqref{eq:W} again.
+\end{proof}
+A related estimate for a linear equation will be useful. For
+$h_\tau=a h_{\xi\xi}+b h_\xi+c h+f$ with $a\ge a_*>0$ and
+uniformly bounded coefficients with all fixed spatial derivatives,
+let $R_k=\exp(-4\sqrt{1+(\xi-k)^2})$. On the preceding unit
+interval $J$,
+\begin{equation}\label{eq:cell}
+ \|h(\sup J)\|_{H^m(k-1,k+1)}\le C_m
+ \sup_{J}\big(\|R_k h\|_2+\|R_k f\|_{H^m}\big).
+\end{equation}
+Indeed the equation for $v=R_k h$ has coefficients of the same
+class, uniformly in $k$. Integration by parts gives
+\[
+ \frac{\dd}{\dd\tau}\|v\|_{H^j}^2+c_0\|v_\xi\|_{H^j}^2
+ \le C_j(\|v\|_{H^j}^2+\|R_k f\|_{H^j}^2).
+\]
+Multiply by $(\tau-\inf J)^j$ and integrate successively for
+$j=0,\ldots,m$. Cutoffs, or smooth approximation in the weighted
+$L^2$ space, give the same estimate for solutions of at most
+exponential growth strictly below the weight. No time derivatives
+of the coefficients enter.
+
+We use the following elementary form of the weighted variation
+argument of Hairer and Mattingly \cite[Theorem~1.3]{harris}.
+Consider positive evolutions $U(t,l)$ on functions on $\R^j$
+that preserve constants. Suppose $V\ge1$ tends to infinity,
+$UV\le C V$ for intervals of length at most one, and on every
+unit interval
+\begin{equation}\label{eq:minor}
+             UV\le q V+C,\qquad q<1 .
+\end{equation}
+Suppose the transition measures from each compact set dominate a
+common nonzero measure of uniformly positive mass on unit intervals.
+For $|\mu|_V=\int V\dd|\mu|$ the conclusion is
+\begin{equation}\label{eq:harris}
+ |U(t,l)^*\mu|_V\le C' e^{-\gamma(t-l)}|\mu|_V,\qquad
+                  \mu(\R^j)=0 .
+\end{equation}
+Indeed $|U^*\mu|_1\le|\mu|_1$ and
+$|U^*\mu|_V\le q|\mu|_V+C|\mu|_1$ on one unit. Choose
+$K>2C/(1-q)+2$. If $|\mu|_V>K|\mu|_1$, the second norm
+decreases by a fixed fraction. Otherwise each sign has at least
+$|\mu|_1/4$ on $\{V\le4K\}$, giving a fixed fractional decrease
+in $|\mu|_1$ by the common measure. Thus $|\mu|_1+\lambda|\mu|_V$
+contracts strictly for sufficiently small $\lambda>0$ in both cases.
+
+In the applications the local part is a uniformly elliptic diffusion
+with bounded drift and potential and bounded first spatial derivatives
+of the leading coefficient. After rewriting in divergence form we have bounded measurable
+coefficients. The lower order coefficients satisfy the integrability
+conditions with both exponents infinite. On intervals $0<l\le2$
+the fundamental solution has Gaussian bounds,
+between $c l^{-j/2}e^{-C|x-z|^2/l}$ and
+$C l^{-j/2}e^{-c|x-z|^2/l}$ \cite[Theorems~7 and 10(ii)]{aronsonoriginal},
+\cite[(1)--(2), (H.1)--(H.3)]{aronson}.
+We add a positive integral operator bounded in the supremum norm
+divided by $V$. For our weights with $V(x)/V(z)\le C e^{C|x-z|}$
+the integral iteration converges on bounded intervals and dominates
+the local kernel. Thus the common measure exists. A generator
+inequality $L(t)V\le-cV+C$ with $L(t)1=0$ gives
+\eqref{eq:minor} by comparison, using
+$e^{-c(t-l)}V+(C/c)(1-e^{-c(t-l)})$.
+
+\subsection{Complete trajectories near the middle intersection}
+We now resolve the remaining possibility in
+Section~\ref{sec:passages}. The field follows a repelling branch.
+Its boundedness in the future controls the speed of the observation,
+while contraction from the past controls the spatial oscillation.
+
+\begin{lemma}\label{lem:middlefixed}
+For $S<s_0$ any sequence of the middle sets specified at the
+beginning of this section eventually consists only of the
+equilibrium near $(0,s_0)$.
+\end{lemma}
+
+\begin{proof}
+We first establish the drift bounds, then estimate the observation
+velocity and finally use \eqref{eq:harris}.
+
+\step{1}{Drift and spatial bounds}
+By \eqref{eq:sep}, $B(z)\ge c$ and $c\le p(t,z)\le C$, using
+Section~\ref{sub:centre} for the last inequality when $d=0$.
+Let $\zeta=E-E_m(s)$ and $\mathcal F(s)=7E_m(s)$ near $s_0$.
+Then for some $a(t)\ge c>0$,
+\begin{equation}\label{eq:repel}
+ \dot\zeta=\frac{a(t)}{\eta}\zeta-E_m'(s)\dot s,\qquad
+ \|\zeta\|_\infty\le C\eta\|\dot s\|_\infty .
+\end{equation}
+The estimate follows by integration from the future.
+Here and below suprema include all complete
+trajectories of the set. Writing
+$\mathcal F(s)=l(s)(s-s_0)$ with $l\ge c>0$ gives
+\[
+ \dot s=B(z)l(s)(s-s_0)+2\eps p(t,z)+O(|\zeta|).
+\]
+Integrating from the future once more yields
+$\|s-s_0\|_\infty\le C(\eps+\|\zeta\|_\infty)$, whence
+$\|\dot s\|_\infty\le C\eps$ by absorption.
+Now $2\eps p(t,z)+O(|\zeta|)\ge c\eps$. The same integral
+gives $s-s_0\le-c'\eps$ and hence
+$c_2\eps\le -F\le C_2\eps$.
+The lower bound $v\ge c_3/B$ follows directly by sliding
+$\gamma/(L-y^2)$ from large $L>1$ down to one.
+It is a strict subsolution for $2/\gamma>C_2$ by
+\eqref{eq:inverse}. At fixed parameters $v$ has a positive
+minimum on the set and tends uniformly to infinity at $1$.
+Thus \eqref{eq:both} and \lem{lem:spatial} hold on these sets.
+
+\step{2}{A relative velocity estimate}
+Use $\tau=\eps t$, $\xi=\operatorname{arctanh}y$ and
+$P(\tau,\xi)=p/B$ on the full line by even reflection.
+Let $\xi_z=\operatorname{arctanh}z$, $c_e=k(s_e)/2$ and put
+\[
+ q=\frac{s_\tau}{B(z)}=\frac{F}{\eps}+2P(\tau,\xi_z),
+ \qquad D=\sup_{\tau,\xi}\frac{|P(\tau,\xi)-c_e|}{\cosh\xi}.
+\]
+The supremum also ranges over the trajectories. From
+$\mathcal F(s_e)=-2\eps c_e$ and \eqref{eq:repel},
+\begin{equation}\label{eq:qvelocity}
+ q=l_e(s)\frac{s-s_e}{\eps}+2(P(\tau,\xi_z)-c_e)
+                            +O(\eta\|q\|_\infty),
+\end{equation}
+where $l_e$ is the divided difference of $\mathcal F$ at $s,s_e$,
+uniformly positive with bounded derivative.
+Integrating the equation for $s-s_e$ from the future with
+coefficient $B(z)l_e(s)/\eps$ gives
+\begin{equation}\label{eq:scontrol}
+ \|s-s_e\|_\infty/\eps+\|q\|_\infty\le C D
+\end{equation}
+after absorbing the term with $\eta$.
+
+By \eqref{eq:inverse} the equation for $P$ is
+\begin{equation}\label{eq:consen}
+ P_\tau=P^2\big[P_{\xi\xi}-2yP_\xi+
+            2B(P(\tau,\xi_z)-P)-B q\big].
+\end{equation}
+On fixed compact $\xi$ intervals $P-c_e$ has $C^2$ norm bounded
+by $C D$, and $|P_\tau|\le C D$ there. To justify the first estimate,
+regard $P^2$ as a given uniformly elliptic coefficient with bounded
+spatial derivatives. Multiply the equation for $P-c_e$ by
+$e^{-4\sqrt{1+\xi^2}}$. The new unknown is bounded in $L^2$ by
+$C D$. The source containing $P(\tau,\xi_z)-c_e$ and $q$ has
+$H^3$ norm at most $C D$ by \eqref{eq:scontrol} and the compact
+range of $\xi_z$. Applying the energy estimates of
+\eqref{eq:cell} on the preceding time unit gives an $H^3$ bound
+$C D$ at its end. This proves the local estimates by embedding
+and \eqref{eq:consen}. Also
+$X_\tau=y(q-2P(\tau,\xi_z))-p_y$ is $O(D)$ on compact intervals
+by cancellation of the terms from $c_e$. Differentiation of
+$X(t,z)=|d|$ therefore gives $|(\xi_z)_\tau|\le C D$.
+
+Put $H=2(P(\tau,\xi_z)-c_e)/l_e(s)$, so $|H_\tau|\le C D$.
+By \eqref{eq:qvelocity}, $s-s_e+\eps H$ has derivative equal to
+$B(z)l_e(s)/\eps$ times itself plus $O((\eps+\eta)D)$.
+Integration from the future and substitution into
+\eqref{eq:qvelocity} improve \eqref{eq:scontrol} to
+\begin{equation}\label{eq:qsmallfixed}
+ \|q\|_\infty\le C(\eps+\eta)D .
+\end{equation}
+
+\step{3}{Spatial oscillation}
+Consider the linear evolution obtained by fixing the coefficients
+$P^2,\xi_z$ in \eqref{eq:consen}, dropping $-B q$ and replacing
+$P$ inside the brackets by an unknown function. It is positive and
+preserves constants. Indeed its local part with potential $-2BP^2$
+is positive and the other term $2BP^2 h(\tau,\xi_z)$ gives a positive
+integral iteration on each bounded time interval. Evaluation at
+$\xi_z$ is bounded on the space with supremum norm divided by
+$V=\cosh\xi$, since $\xi_z$ stays in a fixed compact set.
+The generator applied to $V$ is
+\[
+ P^2\big[-V+2B V(\xi_z)\big]\le-c_4 V+C_4 .
+\]
+Thus \eqref{eq:harris} applies with $j=1$.
+Apply the resulting exponential bound to a difference of point
+masses at $\xi$ and $0$. Variation of constants in \eqref{eq:consen}
+from the infinite past gives
+\begin{equation}\label{eq:oscP}
+ |P(\tau,\xi)-P(\tau,0)|\le C\|q\|_\infty\cosh\xi .
+\end{equation}
+Indeed the homogeneous contribution vanishes by boundedness of $P$
+and the remaining source has supremum at most $C\|q\|_\infty$.
+
+For the logistic front with $P$ constant equal to $P(\tau,0)$,
+denote the observation by $s_L$. The identity
+$s-S=2\int_0^1(X(y)-|d|)_+\dd y$ and \eqref{eq:oscP} give
+\[
+ |s-s_L|\le
+ 2\int_0^1(1-y)\left|v-\frac1{B P(\tau,0)}\right|\dd y
+ \le C\|q\|_\infty ,
+\]
+since $\int_0^1(1-y)B^{-3/2}\dd y<\infty$.
+The observation as a function of $P(\tau,0)$ has derivative
+strictly negative and bounded away from zero on its compact
+range by \eqref{eq:steady} with $k=2P(\tau,0)$.
+Thus $|P(\tau,0)-c_e|\le C(\|q\|_\infty+\|s-s_e\|_\infty)$.
+Combining \eqref{eq:scontrol}, \eqref{eq:qsmallfixed} and
+\eqref{eq:oscP} yields $D\le C(\eps+\eta)D$. This implies
+$D=0$, and then $s=s_e$ and $E=E_e$ by \eqref{eq:repel}.
+\end{proof}
+It follows that for $S\ge\slo$ every solution converges to
+an equilibrium. When $S<\slo$, every limit set other than the
+equilibrium contains a complete alternating trajectory. It remains
+to identify that trajectory and prove attraction.

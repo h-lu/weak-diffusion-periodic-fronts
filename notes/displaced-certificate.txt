@@ -1,0 +1,10 @@
+All five geometric intervals and three comparison inequalities verified.
+Inverse derivative test holds for every negative d with S below the fold and b=0.
+Integrals of W-0.525 by antiderivatives
+[0,0.388] [0.00680031, 0.00680429] [0.387,1] [0.02283133, 0.02283531]
+Analytic majorant of the low endpoint moment [0.25431472, 0.25431473]
+Upper bounds by 512 convex trapezoids on each interval
+[0,0.388] 0.00680384 [0.387,1] 0.02284016
+Upper sum on the square-root grid 0.24706915
+Cubic reciprocal speed passes all three integral tests.
+Upper bound for the three energy costs [0.96558044, 0.96558045]

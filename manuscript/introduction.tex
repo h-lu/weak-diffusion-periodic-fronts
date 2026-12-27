@@ -1,0 +1,229 @@
+\begin{abstract}
+We study a viscous conservation law on the line coupled to a
+relaxation oscillator through the mass on a half-line. For the cubic
+feedback of Barr\'e, Berglund and Horii, we prove a threshold theorem
+at each fixed total excess, with independently small viscosity and
+time-scale ratio. A nonconstant periodic front exists precisely when
+the minimum admissible observation lies below the lower fold.
+It is unique up to time translation, closes in one circuit and attracts
+an open dense set of physical data with integrable tails. All other
+solutions converge to equilibria. For small perturbations with
+finite absolute moment of order $p\ge0$, we obtain the optimal
+uniform bound of order $(1+t)^{-p}$ on distance to the orbit.
+To exclude longer periods we compare entire sequences of returns.
+Near the threshold this requires a dissipation estimate with a moving
+observation point, proved in part by interval arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A front can broaden and sharpen periodically under a reversing
+transport velocity. When the velocity responds to the front itself,
+can diffusion select a unique oscillation? Barr\'e, Berglund and
+Horii \cite[v2, \S\S2--3]{bbh} posed this problem for a conservation law
+with a fast scalar variable. In their inviscid system a family of
+smooth symmetric fronts can return along characteristics with the
+same period. With positive diffusion the derivative of the front at
+the observation point enters the evolution of the observed mass.
+A change of shape can therefore change the next return time.
+
+We consider the following system on $\R$,
+\begin{equation}\label{eq:system}
+ \begin{aligned}
+ n_t&=F(E)[n(1-n)]_x+\eps n_{xx},&
+ s(t)&=4\int_{-\infty}^0 n(t,x)\dd x,\\
+ \eta\dot E&=\beta(R(E)-s),&
+ n(t,-\infty)&=0,\qquad n(t,+\infty)=1,
+ \end{aligned}
+\end{equation}
+with the coefficients
+\begin{equation}\label{eq:cubic}
+ F(E)=7E,\qquad \beta=\tfrac15,\qquad
+ R(E)=\tfrac{29}{10}+3(E+0.06)-10(E+0.06)^3 .
+\end{equation}
+We use the laws of \cite[v2, (3.3)--(3.7), Fig.~2]{bbh} on the
+whole line. Writing $E_b$ for the field there, we put
+$E=E_b-1.56$, $s=-4M$ and $F=-a$. In \cite[(2.12)--(2.13)]{bbh}
+the sign of $\dot E_b$ is that of $M-h(E_b)$. The nonnegative range
+printed for $h$ in Assumption~2.4 there would give $\dot E_b<0$
+whenever $M<0$. The critical graph for the cubic is
+$M=-R(E_b-1.56)/4$.
+
+The folds of $s=R(E)$ and the intersection with $F=0$ have levels
+\begin{equation}\label{eq:folds}
+ \begin{gathered}
+ \eL=-0.06-1/\sqrt{10},\qquad \eR=-0.06+1/\sqrt{10},\\
+ \slo=R(\eL)=2.9-2/\sqrt{10},\qquad
+ \shi=R(\eR)=2.9+2/\sqrt{10},\qquad s_0=R(0).
+ \end{gathered}
+\end{equation}
+Write $E_-(s),E_m(s),E_+(s)$ for the three roots in increasing
+order on $[\slo,\shi]$, including the double root at either end.
+Figure~\ref{fig:circuit} shows the order of passage along the two
+outside branches. A circuit runs from an upward crossing of $E=0$ to the
+next, with a single downward crossing in between.
+
+\input{figures/circuit}
+
+\subsection{Which mass levels support an oscillation?}
+Let $H_0=\mathbf1_{x>0}$. For $0\le n\le1$ with
+$n-H_0\in L^1(\R)$ the conserved excess gives a lower bound on $s$,
+\begin{equation}\label{eq:floor}
+ -d=\int_\R (n-H_0)\dd x=\frac s4-\int_0^\infty (1-n)\dd x,
+ \qquad s\ge S:=4(-d)_+ .
+\end{equation}
+Diffusion gives $0<n<1$ for $t>0$, hence $s>S$. If $S\ge\slo$,
+then $\dot E<0$ at $\eL$.
+
+If $n(b-x)=1-n(b+x)$, its excess over $\mathbf1_{x>b}$ vanishes
+by symmetry, so $b=d$ by \eqref{eq:floor}. We use $N(x)=(1+\tanh x)/2$ as a smooth
+reference for Sobolev regularity.
+
+\begin{definition}\label{def:data}
+Let $\cD_d$ consist of pairs $(n,E)$ with $E\in\R$ and $n$
+measurable, $0\le n\le1$, $n-H_0\in L^1(\R)$ of integral $-d$.
+Use $L^1\times\R$ for differences. In the subspace $\cX_d$
+where $n-N\in H^2(\R)$, add the $H^2$ norm of the density
+difference. A regular periodic solution is a classical solution
+continuous and periodic in $\cX_d$.
+\end{definition}
+The next result also excludes nonconstant periodic solutions
+confined to one side of $E=\eL$.
+
+\begin{theorem}\label{thm:classification}
+For each $d\in\R$ there exist $\eps_d,\eta_d>0$ such that for
+\begin{equation}\label{eq:box}
+        0<\eps<\eps_d,\qquad 0<\eta<\eta_d
+\end{equation}
+every datum in $\cD_d$ gives a unique global mild solution of
+\eqref{eq:system}--\eqref{eq:cubic}, classical in $\cX_d$ for
+positive time. The counts of equilibria and of nonconstant regular
+periodic orbits up to time translation are
+\[
+\begin{array}{c|ccc}
+ & S<\slo & \slo\le S<s_0 & S\ge s_0\\ \hline
+ \text{equilibria} &1&3&1\\
+ \text{periodic orbits} &1&0&0
+\end{array}
+\]
+Every solution converges to an equilibrium in $\cX_d$ or
+approaches the periodic orbit in the metric of $\cX_d$.
+When the orbit exists, its basin is open and dense in both
+$\cD_d$ and $\cX_d$. Its profiles
+are strictly increasing and satisfy $n(t,d-x)=1-n(t,d+x)$.
+Its least period consists of one circuit and has a finite,
+strictly positive limit as $(\eps,\eta)\to(0,0)$.
+\end{theorem}
+
+In particular the answer depends on which side of the observation
+point contains the centre. For every $d\ge0$ a circuit persists.
+For centres to the left the critical value is $d=-\slo/4$.
+At equality all solutions converge to equilibria.
+For each fixed mass, \eqref{eq:box} allows every relative
+size of the two positive parameters. The bounds give no uniform
+range for masses tending to the threshold. The limiting period is given
+in \eqref{eq:limitperiod}.
+
+\subsection{Stability in physical space}
+Let $\Phi(t)=(n_p(t),E_p(t))$ parametrize the periodic orbit $\cO$
+with least period $T$. For a difference $H=(h,e)$ set
+\begin{equation}\label{eq:norms}
+ \|H\|_W=\|h\|_{H^2}+|e|+\int_\R W(x)|h(x)|\dd x,\qquad
+ \|H\|_{[p]}=\|H\|_{(1+|x-d|)^p}\quad(p\ge0).
+\end{equation}
+Write $\dist_{[0]}$ for distance to the orbit minimized over time
+shifts for $p=0$, and $\dist_{\mathcal H}$ for the corresponding
+distance in $\mathcal H=H^2(\R)\times\R$.
+A perturbation far to the left can change the observation
+without changing the density near the front. Its distance from the
+front determines how long the change can persist.
+
+\begin{theorem}\label{thm:stability}
+Let $S<\slo$ and assume \eqref{eq:box}, decreasing the bounds if
+necessary. Fix the parameters. There are $C,\nu,\lambda,\delta_0>0$
+such that for $Y(0)=\Phi(\theta_0)+H\in\cX_d$ with
+$\|H\|_{[0]}\le\delta_0$, the solution $Y(t)=(n(t),E(t))$ satisfies
+\begin{equation}\label{eq:envelope}
+ \begin{aligned}
+ \dist_{[0]}(Y(t),\cO)&\le C L(t;H),\\
+ L(t;H)&=e^{-\lambda t}(\|h\|_{H^2}+|e|)
+  +\int_\R\min\{1,e^{\nu|x-d|-\lambda t}\}|h(x)|\dd x .
+ \end{aligned}
+\end{equation}
+If $\|H\|_{[1]}<\infty$, then for some $\theta_\infty\in\R$,
+$\|Y(t)-\Phi(t+\theta_\infty)\|_{[0]}\to0$. For $W=e^{\nu|x-d|}$
+and sufficiently small $\|H\|_W$ this convergence holds in
+$\|\cdot\|_W$ with bound $Ce^{-\lambda t}\|H\|_W$.
+
+For each $p\ge0$ there are $C_p,c_p>0$ such that
+$L(t;H)\le C_p(1+t)^{-p}\|H\|_{[p]}$ and, for every
+$0<\delta\le\delta_0$,
+\begin{equation}\label{eq:sharp}
+ \sup_{\substack{\|H\|_{[p]}\le\delta\\\Phi(0)+H\in\cX_d}}
+ \dist_{\mathcal H}(Y(t),\cO)\ \ge\ c_p\delta(1+t)^{-p}
+\end{equation}
+for all sufficiently large $t$ depending on $\delta,p$.
+For each fixed datum with $\|H\|_{[p]}<\infty$ we have $L(t;H)=o(t^{-p})$.
+For every positive $\sigma(t)\to0$ there are arbitrarily
+small perturbations in $\|\cdot\|_{[0]}$ for which
+$\dist_{\mathcal H}(Y(t),\cO)$ is not $O(\sigma(t))$.
+In $H^2\times\R$ alone the orbit is Lyapunov unstable even
+relative to $\cX_d$.
+\end{theorem}
+
+\subsection{Relation to earlier work}
+Barr\'e, Berglund and Horii
+\cite[v2, Theorem~2.7, (2.37)--(2.40), \S\S4--6]{bbh}
+study symmetric increasing profiles using an inverse equation,
+an averaged stationary problem and a local return. Under a slope
+cap and $0\le\eta<c/\log(\eps^{-1})$, they state isolation and
+exponential bounds for the density and field. The bounds use a
+common initial phase and each component's own initial error.
+Their discussion in \S2.3 asks about longer periods and about
+large slopes and nonmonotone data. Theorem~\ref{thm:classification}
+answers these questions for \eqref{eq:cubic}. Even at $d=0$, a
+bound on the initial $H^2$ distance alone does not control the
+observation. We give the precise obstruction in
+Section~\ref{sec:stability}.
+
+Strict scalar $L^1$ comparison is familiar from viscous shock theory
+\cite{fs,serre}. Bolley, Brenier and Loeper \cite[\S\S2, 4 and 6]{bolley}
+express Wasserstein distance in terms of generalized inverses of
+distribution functions and apply this identity to scalar conservation
+laws, including the viscous case.
+For time-periodic viscous shocks, Beck, Sandstede and Zumbrun
+\cite[Theorems~2--3]{bsz} prove nonlinear stability with space and
+time shifts under regularity and spectral hypotheses, for small
+$\|(1+x^2)^{3/4}h\|_{H^3}$. In \eqref{eq:system} the observation
+fixes the spatial origin. We prove the required contraction for
+the coupled return and use the inward mean drift to separate
+the part of a perturbation still in the tails from the part
+already near the oscillating front.
+
+\noindent\textbf{Organization.}
+In Sections~\ref{sec:compact}--\ref{sec:bounds} we show that
+every limit set either consists of an equilibrium or contains
+a trajectory alternating between the two outer branches.
+We construct a periodic solution and bound the inverse slopes
+independently of the period.
+Section~\ref{sec:limits} derives the evolution of the shape over
+many passages. For $\delta=(\slo-S)/(\shi-\slo)\ge5/3$ we prove
+by comparison in Section~\ref{sec:comparison} that every complete
+limiting shape is stationary. For $0<\delta\le5/3$ the observed
+density can be close to one. To control point evaluation there,
+we prove stationarity in Section~\ref{sec:entropy} by estimating the
+dissipation of an integral with a moving boundary. Appendix~\ref{sec:shiftcheck}
+proves the numerical inequalities used in this estimate.
+Section~\ref{sec:return} transfers the uniqueness and linear
+estimates to the actual returns. Sections~\ref{sec:stability}
+and~\ref{sec:basin} prove stability and identify the basins.
+
+\noindent\textbf{Conventions and notation.}
+Profiles are identified up to almost-everywhere equality.
+We write $A(t)=-F(E(t))$, $\Delta s=\shi-\slo$ and
+$\langle\cdot\rangle$ for time average over a period.
+Constants in small-parameter estimates may depend on the fixed
+$d$. Unless otherwise specified, $o(1)$ refers to
+$(\eps,\eta)\to(0,0)$ in the positive quadrant, and $f\asymp g$
+means $c g\le f\le Cg$ for positive constants $c,C$.

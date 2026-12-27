@@ -1,0 +1,254 @@
+\section{The basin of the periodic front}\label{sec:basin}
+We finish the proof of \thm{thm:classification}. For $S<\slo$,
+Sections~\ref{sec:passages}--\ref{sec:bounds} and
+\prop{prop:discomp} show that every limit set either consists
+of the equilibrium or contains $\cO$. In the latter case
+\thm{thm:stability} gives convergence in distance once the
+trajectory enters a sufficiently small neighbourhood. The periodic
+basin is open in both topologies by continuity into $\cX_d$ at
+positive time. For density we must rule out an open set of data
+converging to the equilibrium.
+
+\subsection{Unstable directions at the equilibrium}
+At the equilibrium $Y_e=(n_e,E_e)$ of \eqref{eq:stroots} the
+primitive of a zero-mass density variation can be reduced to a
+heat equation. This gives an explicit scalar response to the field.
+
+\begin{proposition}\label{prop:eqspace}
+The linear time-one map at $Y_e$ in $\cY_0$ has exactly two
+multipliers of modulus greater than one, both real and simple.
+All trajectories remaining sufficiently close to $Y_e$ at
+every nonnegative integer time start on a Lipschitz graph over
+a closed subspace of codimension two.
+\end{proposition}
+
+\begin{proof}
+We compute the scalar response, count the growing modes and
+construct the graph.
+
+\step{1}{The scalar response}
+Put $k=k(s_e)$, $c_e=k/2$, $\alpha_e=\beta R'(E_e)>0$.
+These quantities are bounded above and away from zero for the
+fixed mass. The linearized equations are
+\[
+ \begin{aligned}
+ h_t&=\eps L h+7e\phi,&
+ \phi&=[n_e(1-n_e)]_x,\qquad C h=4\int_{-\infty}^0 h,\\
+ L h&=h_{xx}-k[(1-2n_e)h]_x,&
+ \eta\dot e&=\alpha_e e-\beta C h .
+ \end{aligned}
+\]
+The scalar semigroup $e^{\tau L}$ is bounded on the density
+part of $\cY_0$ by $L^1$ contraction and smoothing after one unit.
+To evaluate it on $\phi$, for $h_\tau=L h$ put
+$Q=\cosh(c_e(x-d))\int_{-\infty}^x h$. Direct differentiation
+gives $Q_\tau=Q_{xx}-c_e^2 Q$. For $h(0)=\phi$ the initial
+$Q$ is $\frac14\sech(c_e(x-d))$. Conversely the heat evolution
+gives the required density by differentiating $Q/\cosh(c_e(x-d))$.
+With $G_\tau^{\rm h}$ the heat kernel of diffusivity one, put
+\[
+ b(\tau)=C e^{\tau L}\phi
+ =\frac{e^{-c_e^2\tau}}{\cosh(c_e d)}
+     \big[G_\tau^{\rm h}*\sech(c_e\,\cdot)\big](d) .
+\]
+Then $b(0)=\sech^2(c_e d)=:B_e$ and $b'(\tau)<0$, since
+$(\p_{xx}-c_e^2)\sech(c_e x)=-2c_e^2\sech^3(c_e x)$.
+All fixed derivatives of $b$ satisfy uniform exponential bounds.
+The transform $J(z)=\int_0^\infty e^{-z\tau} b(\tau)\dd\tau$
+does not vanish for $\Re z\ge0$. Indeed
+$zJ(z)=B_e+\int e^{-z\tau}b'(\tau)\dd\tau$ and the integral has
+modulus strictly smaller than $B_e$ for $z\ne0$ in this half-plane.
+At zero $J(0)>0$. By two integrations by parts
+$J(z)=B_e/z+O(|z|^{-2})$ at infinity in a slightly larger half-plane.
+Uniformly for $\Re\lambda>0$, compactness of the range of
+$c_e$ and continuity therefore give
+\begin{equation}\label{eq:trans}
+ J_\eps(\lambda)=\eps^{-1}J(\lambda/\eps)\ne0,\qquad
+ 1/J_\eps(\lambda)=\lambda/B_e+O(\eps).
+\end{equation}
+
+\step{2}{Counting the growing modes}
+In $\Re\lambda>0$,
+$C(\lambda-\eps L)^{-1}\phi=J_\eps(\lambda)$.
+Consequently the eigenvalue equation reduces to
+\begin{equation}\label{eq:eqdet}
+       (\alpha_e-\eta\lambda)/J_\eps(\lambda)-7\beta=0 .
+\end{equation}
+Every root gives a one-dimensional eigenspace since
+$h=7e(\lambda-\eps L)^{-1}\phi$. The inhomogeneous
+resolvent is obtained by the same substitution with an added
+right side, so a simple root gives a simple pole. After
+multiplication by $B_e$ the left side of \eqref{eq:eqdet} is
+\[
+  \lambda(\alpha_e-\eta\lambda)-7\beta B_e
+                       +O(\eps)|\alpha_e-\eta\lambda|
+\]
+in the sense of an analytic error bounded by the last term.
+The quadratic has simple positive roots
+$7\beta B_e/\alpha_e+O(\eta)$ and $\alpha_e/\eta+O(1)$.
+Choose disjoint circles of a fixed
+small radius about them in the right half-plane. On their boundaries
+the quadratic is bounded away from zero uniformly and the error
+is small, giving one root inside each by Rouché's theorem.
+There are no other zeros. In fact the quadratic divided by
+$\alpha_e-\eta\lambda$ is bounded away from zero off the two disks.
+To see this, factor the quadratic and divide the product of the
+distances to the roots by $|\lambda-\alpha_e/\eta|$. The latter
+is at most the distance to the larger root plus a fixed constant.
+At the pole the determinant itself is nonzero. The two roots are
+real by conjugation, simple also as operator eigenvalues since the
+resolvent has simple poles and each eigenspace is one-dimensional.
+The time-one map differs by a norm limit of finite-rank
+operators from the diagonal map with blocks $e^{\eps L}$ and
+zero. Indeed in the density use variation of constants with
+the continuous family $e^{(1-l)\eps L}\phi$, $0\le l\le1$, and
+bounded scalar inputs. The resolvent argument in the proof of
+\prop{prop:spectrum} applies outside every disk of radius
+greater than one. The finite-dimensional spectral subspace at
+any such eigenvalue is invariant under the continuous semigroup
+by commutation. On that subspace the semigroup is a matrix
+exponential whose exponents satisfy \eqref{eq:eqdet}. This
+proves the count and simplicity for the time-one map.
+
+\step{3}{The graph}
+Write the local time-one map on $\cY_0$ as
+$P u=L_1 u+N_1(u)$ with $N_1(0)=DN_1(0)=0$. Denote by $L_-$
+and $L_+$ the restrictions to the complementary and unstable spectral
+subspaces, with projections $\pi_-,\pi_+$. Choose numbers
+$r_-<r_+$ strictly between the complementary spectral radius and
+the smaller unstable multiplier, with $r_+>1$.
+For $n\ge0$ the spectral radius formula gives
+$\|L_-^n\|\le C r_-^n$, $\|L_+^{-n}\|\le C r_+^{-n}$.
+For any $r_-<r_0<r_+$ the equations
+\begin{equation}\label{eq:graph}
+ \begin{split}
+ u_n={}&L_-^n v+\sum_{l<n}L_-^{n-1-l}\pi_- N_1(u_l)
+          -\sum_{l\ge n}L_+^{n-1-l}\pi_+ N_1(u_l),
+ \qquad v=\pi_-u_0
+ \end{split}
+\end{equation}
+are contractive in the norm $\sup_{n\ge0}r_0^{-n}\|u_n\|$ if the
+nonlinear term has sufficiently small Lipschitz constant, by the
+two geometric sums. Take $r_0>1$ and multiply $N_1$ by
+a scalar cutoff of $\|u\|$ equal to one on a small ball and zero
+outside twice that ball. Its Lipschitz constant tends to zero with
+the radius. Every sequence remaining in the small ball satisfies
+\eqref{eq:graph} by iteration in the two directions. The unique
+solution for given $v$ depends Lipschitz continuously on $v$, so
+$u_0$ lies on the claimed graph.
+\end{proof}
+
+\subsection{Density of the periodic basin}
+The graph in \prop{prop:eqspace} constrains trajectories after
+entry. Pulling this constraint back to initial data needs care
+because parabolic solution operators need not have a bounded inverse.
+We use a dense-range property only at a dense class of smooth
+physical data.
+
+\begin{lemma}\label{lem:dense}
+Suppose a physical datum is strictly between zero and one and is
+smooth with exponential tails, including all spatial derivatives.
+At any fixed positive time of existence the differential of the flow
+on smooth compactly supported density variations of integral zero and
+arbitrary field variations has dense range in $\cY_0$.
+\end{lemma}
+
+\begin{proof}
+Fix the time $L>0$. The forward variational equation is
+\eqref{eq:physicalvar} with the solution in place of the periodic
+front. Write $V=A(1-2n)$, $\phi=[n(1-n)]_x$. The coefficients have
+bounded spatial derivatives, and $\phi$ with all fixed spatial
+derivatives is uniformly exponentially localized on this finite
+interval by \secant{sub:evolution} and the initial bounds.
+A functional annihilating the range extends to the unconstrained
+space and is represented by $p_0\in H^{-2}+L^\infty$ and a field
+coefficient $q_0$. This representation follows by extension from
+the diagonal of $H^2\times L^1$. In increasing reversed time $l$
+the adjoint evolution is
+\begin{equation}\label{eq:adj}
+ \begin{split}
+ p_l&=\eps p_{xx}+V p_x-
+  (4\beta q/\eta)\mathbf 1_{x\le0},\\
+ q_l&=7\langle p,\phi\rangle+\beta R'(E) q/\eta ,
+ \end{split}
+\end{equation}
+where the coefficients are evaluated at $L-l$. Here the brackets
+denote distributional pairing. Annihilation means $p(L)$ is constant
+and $q(L)=0$. A constant density functional paired with zero field is itself
+a solution because $\int\phi=0$. Subtract it, so the terminal pair
+vanishes.
+
+For completeness put $W=e^{-\sigma\sqrt{1+x^2}}$ with $\sigma>0$
+smaller than the localization exponent of $\phi$.
+The pair $U=(Wp,q)$ satisfies $U_l=-\mathcal A U+\mathcal B(l)U$
+in the scale $H^j\times\R$ with
+$\mathcal A=\operatorname{diag}(-\eps\p_{xx},0)$.
+The remaining terms map $H^j\times\R$ boundedly into
+$H^{j-1}\times\R$ for $-2\le j\le1$. This follows from bounded
+logarithmic derivatives of $W$, from $\phi/W$ in $H^2$ and from
+$W\mathbf 1_{x\le0}\in L^2$. Thus the heat integral defines the
+adjoint starting in $H^{-2}\times\R$ and gives $H^1\times\R$ on
+every interior time interval. One can gain half a derivative at a
+time by convolution with $C(l-s)^{-3/4}$, starting each step at a
+positive time. The adjoint identity follows by differentiating the
+pairing away from the initial reversed time and using continuity
+there in $H^{-2}\times\R$. The forward variations from the indicated
+tests divided by $W$ are continuous in $H^2$ by the same heat
+estimates, so this limiting pairing is valid.
+
+We use the logarithmic convexity method of Agmon and Nirenberg
+\cite{agmon}, giving the estimates for this coupled problem in the
+Hilbert norm of $L^2\times\R$. We have
+$\|\mathcal B U\|\le C(\|U\|+\|\mathcal A^{1/2}U\|)$.
+Away from zero in time, $U_l,\mathcal A U$ are square-integrable
+in time in that Hilbert space. This follows by testing the heat
+equation against $\mathcal A U$, first with spectral cutoffs and
+then passing to the limit using the $L^2$ source bound. Where
+$\|U\|\ne0$ set $D=\langle\mathcal A U,U\rangle/\|U\|^2$.
+Differentiating the quadratic forms, justified by the same cutoffs,
+gives almost everywhere
+\[
+ \begin{split}
+ D'&=\frac{-2\|(\mathcal A-D)U\|^2+
+      2\langle(\mathcal A-D)U,\mathcal B U\rangle}{\|U\|^2}
+          \le C(D+1),\\
+ (\log\|U\|^2)'&\ge-C(D+1).
+ \end{split}
+\]
+Thus a nonzero value at a positive time cannot be followed by a
+zero in finite time. Since $U(L)=0$, continuity gives $U(0)=0$
+after subtraction of the constant. The original functional vanishes
+on the zero-mass space. This proves density by Hahn--Banach.
+\end{proof}
+\begin{proof}[Completion of the proof of \thm{thm:classification}]
+Consider the sets of physical data
+\[
+ \mathcal F_N=\{Y(0)\mid\|Y(j)-Y_e\|_{[0]}\le\delta
+                   \text{ for every integer }j\ge N\},
+ \qquad N\ge1,
+\]
+where $\delta$ is smaller than the radius in \prop{prop:eqspace}.
+They are closed in either topology since the flow at each positive
+time is continuous into $\cX_d$, by
+Section~\ref{sub:evolution}.
+Every datum with equilibrium limit belongs to one of these sets.
+
+If one set contained a relative open subset, we could take there
+a smooth datum as in \lem{lem:dense}. Such data are dense in both
+topologies. Indeed first mix in a small fraction of the initial sigmoid
+$\tfrac12(1+\tanh(x-d))$, cut off the difference from that sigmoid
+far out, smooth on the compact
+part by convolution and restore the mass with a small fixed interior
+bump. The mixture gives a positive margin on that bump and on
+each compact interval before smoothing. Smooth compactly supported
+zero-mass variations of both signs are now allowed for small
+amplitudes. After $N$ time units the perturbed and unperturbed states
+are on the graph in \prop{prop:eqspace}. Thus for their difference
+$w$ we have $\|\pi_+w\|\le C\|\pi_-w\|$. Differentiating in any
+allowed direction gives the same inequality for the derivative.
+This contradicts \lem{lem:dense}, since the closed cone omits nonzero
+vectors of the unstable space. Each $\mathcal F_N$ therefore has
+empty interior. Both physical spaces are complete in their stated
+metrics, so the Baire category theorem proves density of the periodic
+basin.
+\end{proof}

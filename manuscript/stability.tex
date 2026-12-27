@@ -1,0 +1,471 @@
+\section{Nonlinear stability in physical variables}\label{sec:stability}
+We first prove contraction of a power of the return on an
+exponentially weighted space. We only invert the periodic front.
+Perturbations may be nonsymmetric and nonmonotone. We then
+follow the part of an integrable perturbation that remains
+far from the front.
+
+\subsection{The two ends of the periodic profile}
+Start the periodic orbit at the left arrival. Let $T$ again
+denote the actual period and set
+\begin{equation}\label{eq:edge}
+     A_p=-F(E_p),\qquad \chi=\av{A_p}/\eps=2\av{p(\cdot,0)},
+     \qquad \nu=\chi/2.
+\end{equation}
+The identity follows by averaging $\dot r$ in \eqref{eq:inverse}.
+By \eqref{eq:longaverage}, $\langle P\rangle=\nu$ at every
+$\xi$, and $\nu$ is bounded above and away from zero by
+\eqref{eq:both}. We need to relate decay in the density variable
+to physical distance at each phase.
+
+\begin{lemma}\label{lem:tailprofile}
+Uniformly in \eqref{eq:box} and in phase, for $\xi,x\ge0$ we have
+\[
+ X(t,\tanh\xi)=\xi/\nu+O(1),\qquad
+ 1-n_p(t,d+x)\asymp(n_p)_x(t,d+x)\asymp e^{-\chi x}.
+\]
+The left tail satisfies the reflected estimate. Every fixed
+positive-order spatial derivative of $n_p$, as well as $(n_p)_t$
+and its spatial derivatives, is $O(e^{-\chi|x-d|})$.
+\end{lemma}
+
+\begin{proof}
+Write $c=\nu$.
+Put $V=1/P=Bv$, $J=P-c$ and
+$\mathcal D J=J_{\xi\xi}-2yJ_\xi-2BJ$.
+By \eqref{eq:inverse},
+\[
+ V_t=B(F-\av F)-\eps\mathcal D J .
+\]
+Choose a periodic primitive $D$ of $F-\av F$ bounded uniformly,
+which is possible by the period bound. For $\xi\ge L_0$ with $L_0$
+fixed large, $U=V-BD$ is bounded above and away from zero.
+All fixed spatial derivatives of $P$ are uniformly bounded by
+\lem{lem:spatial}. Thus
+\[
+ \av{(1/U-c)\mathcal D J}=0,\qquad
+ |\av{J\mathcal D J}|\le C B .
+\]
+The first equality follows by integrating the derivative of
+$\log U-cU$, and the inequality uses $1/U-P=O(B)$.
+
+For $L>L_0$, use a weight $W=e^\xi$ up to $L$ and $W=e^{2L-\xi}$
+afterwards. Write $I_0=\int_{L_0}^\infty W\av{J^2}\dd\xi$ and
+$I_1=\int_{L_0}^\infty W\av{J_\xi^2}\dd\xi$.
+Integration by parts in the preceding inequality gives
+$I_1\le C(1+I_0)$ since $|W'|\le W$ and $\int W B$ is bounded
+uniformly in $L$. The boundary at $L_0$ costs a constant.
+Let $K$ be the periodic primitive of $J$ of zero time mean.
+Then $\av{K^2}\le C\av{J^2}$ and
+$\av{K_\xi^2}\le C\av{J_\xi^2}$ by the period bound.
+We also have
+\[
+ -\av{U J}\ge c_1\av{J^2}-C B^2,\qquad
+ \av{U J}=\eps\av{K\mathcal D J},
+\]
+using $(1/P-1/c)J=-J^2/(cP)$ for the inequality and integrating
+in time for the equality. Integrate against $W$ and integrate by
+parts once in the last term. We obtain
+$I_0\le C+C\eps(I_0+I_1)$. Absorption and $L\to\infty$ yield
+$\int_{L_0}^\infty e^\xi\av{J^2}\dd\xi\le C$.
+
+Both $J_\xi$ and $J_t=-P^2 V_t$ are uniformly bounded, and periods
+are bounded below. If $|J|=u>0$ at a point, its magnitude is at
+least $u/2$ on a space-time rectangle of side $c_2u$ there.
+Hence $|J|\le C e^{-\xi/4}$.
+Integrate $X_\xi=1/c+O(e^{-\xi/4})$ on the right. Then
+$1-\tanh\xi\asymp B\asymp e^{-2\xi}$, and $\p_x=P\p_\xi$.
+The derivative bounds follow from \lem{lem:spatial} and
+\eqref{eq:system}.
+\end{proof}
+
+\subsection{Contraction on a weighted section}
+Let $\cY_\mu$ be the space of pairs $(h,e)$ of finite norm
+\eqref{eq:norms} with $W(x)=e^{\mu|x-d|}$ and $\int h=0$.
+It allows signed differences. When testing a differential equation
+we use a smooth positive $W_\nu$ comparable to the weight and equal
+to it for $|x-d|\ge1$. All subsequent constants may depend on
+the fixed positive parameters.
+
+Let $\cP$ denote the derivative of the local first return to the
+arrival section $E=j_-$, on the subspace $e=0$. The word return
+refers to the crossing near one full period with the given orientation.
+Transversality and parabolic smoothing make this map well defined and
+smooth on a neighbourhood in $\cY_\nu$, $\nu=\chi/2$.
+More precisely, the heat integral argument of \secant{sub:evolution} applies
+with the weight by the Gaussian bound and \lem{lem:tailprofile}.
+For times bounded away from zero it gives spatial derivatives of all
+orders in weighted $L^1$ and unweighted $H^2$, first for the solution
+difference and then for its variations by the product rule.
+The equations give the time derivatives there. The scalar section
+equation can therefore be solved by the implicit function theorem.
+In differentiating the time-$T$ map we use
+\begin{equation}\label{eq:physicalvar}
+ \begin{split}
+ h_t&=\eps h_{xx}-(V_p h)_x+\delta F\,[n_p(1-n_p)]_x,\qquad
+ V_p=A_p(1-2n_p),\\
+ \eta\dot e&=\beta(R'(E_p)e-\delta s),\qquad
+ \delta s=4\int_{-\infty}^0 h,\qquad \delta F=7e .
+ \end{split}
+\end{equation}
+At $T$ subtract $\dot\Phi(0)e(T)/\dot E_p(0)$ to return to the
+section. This removes the temporal tangent. The spatial tangent has
+nonzero mass.
+
+We will use a scalar estimate also for nonperiodic coefficients.
+Let $A=-7E$ and let $c(t,x)$ be a bounded velocity such that
+\begin{equation}\label{eq:mean}
+ \int_l^t A(u)\dd u\ge(\eps\chi-\delta_1)(t-l)-C,\qquad
+ |c(t,x)+\sgn(x-d)A(t)|\le\delta_1\quad(|x-d|\ge R)
+\end{equation}
+with $A$ bounded and $\delta_1<\eps\chi/8$. For a smooth
+nonnegative absorption $k$ sufficiently large on $|x-d|\le R$
+and compactly supported, the propagator $U_k$ of
+$v_t=\eps v_{xx}-(c v)_x-k v$ is positive, contracts $L^1$
+and satisfies
+\begin{equation}\label{eq:absorption}
+ \int W_\nu|U_k(t,l)h|\le C e^{-\gamma(t-l)}\int W_\nu|h|
+\end{equation}
+for some $\gamma>0$. In fact
+$\eps W_\nu''+cW_\nu'-kW_\nu
+ \le(\eps\nu^2-\nu A+\nu\delta_1)W_\nu$,
+and the time integral of the coefficient on the right is bounded
+above by $C-\gamma(t-l)$. Apply the estimate first to nonnegative
+compactly supported data, using Gaussian bounds to justify
+integration by parts, then by approximation and positivity.
+
+\begin{proposition}\label{prop:spectrum}
+The spectral radius of $\cP$ in the density space of $\cY_\nu$
+on the section is strictly less than one.
+\end{proposition}
+\begin{proof}
+We reduce the spectrum outside a smaller disk to eigenvalues.
+The associated past variations would contradict
+\prop{prop:discomp}.
+
+\step{1}{A compact perturbation}
+Extend $\cP$ to the full density space by precomposing with the
+projection subtracting the integral times a smooth compactly
+supported function of integral one. With $c=V_p$,
+\eqref{eq:mean} holds by periodicity and \lem{lem:tailprofile}.
+Let $\mathcal S=U_k(T,0)$ with this velocity. By
+\eqref{eq:absorption}, $\|\mathcal S^j\|\le C e^{-\gamma jT}$,
+using \eqref{eq:smooth} over a final fixed positive time for
+the $H^2$ term.
+
+The extended map differs from $\mathcal S$ by a norm limit of
+finite-rank operators. The initial projection and the final
+section correction have finite rank. In between, use variation of
+constants with the absorbed propagator. The source proportional
+to $[n_p(1-n_p)]_x$ gives a continuous family of terminal vectors
+times bounded scalar functionals of the initial data and hence
+such a limit. The other source is $k h$ for the unabsorbed coupled
+solution. The contribution on a time interval of length $\delta$
+next to zero has norm $O(\delta)$ by bounded-time dependence.
+For times at least $\delta$ the possible $k h$ from the unit
+ball have bounded derivatives through order three on a fixed
+compact support by smoothing. They are uniformly approximable by
+linear finite-rank operators in the density norm, for example by
+Fourier truncation on a larger interval followed by a cutoff
+equal to one on the support. Propagating the finitely many
+profiles gives continuous families as before. This proves the
+assertion.
+To see the spectral consequence, write the extended operator as
+$\mathcal S+K$. Outside a disk of radius $q$ with
+$e^{-\gamma T}<q<1$ the resolvent of $\mathcal S$ is uniformly
+bounded. Approximate $K$ in norm by a finite-rank $K_0$ so closely
+that $\mathcal S_1=\mathcal S+K-K_0$ still has resolvent there.
+Invertibility at $\lambda$ now reduces to that of
+$I-K_0(\lambda-\mathcal S_1)^{-1}$ on $\operatorname{ran}K_0$.
+Its determinant tends to one at infinity, so the spectrum outside
+this disk consists of isolated eigenvalues of finite algebraic
+multiplicity. Each eigenvector has integral zero by the range of
+the extension.
+
+\step{2}{Exclusion of nondecaying multipliers}
+Suppose an eigenvalue has modulus at least one and take an
+eigenvector. The even part about $d$
+solves the homogeneous scalar equation since $V_p$ is odd,
+the field input profile is odd, and the time correction is odd.
+Its integral is zero. A nonzero even component is impossible by
+strict $L^1$ decrease over a period. This holds for complex data
+as well, since equality in the modulus inequality for a strictly
+positive kernel requires one common complex argument almost
+everywhere on the nonzero set. Thus the variation is odd.
+
+Repeat the eigenvector over past turns using inverse powers
+of the multiplier, and take a nonzero real or imaginary part.
+This gives a bounded past variation in the physical norm at fixed
+parameters.
+On each turn match times as in Section~\ref{sub:clock}. For
+fixed positive parameters these clocks are smooth under small
+perturbations on one turn by the strict speeds and transversality
+in \lem{lem:clocks}. The velocity in \eqref{eq:sphysical}
+is continuous in $\cY_\nu$ even for signed perturbations. With
+$\vartheta=\delta\hat t$ measured from the initial arrival of
+each turn, the matched variation $(h,e)$ is the solution of
+\eqref{eq:physicalvar} plus $\vartheta\dot\Phi$. It is continuous
+at all changes of clock and at returns by the section correction.
+
+The bounded past variation has bounded spatial derivatives of all
+fixed orders in weighted $L^1$ by smoothing from the preceding
+turn. The time correction has the same localization by
+\lem{lem:tailprofile}. In particular $h$ and its first two
+derivatives are bounded by $Ce^{-\nu|x-d|}$ pointwise, by integrating one additional
+derivative on either tail. At $x=d+X(t,y)$ set
+\begin{equation}\label{eq:displ}
+ Q(t,y)=-2h(t,x)/p(t,y),\qquad
+ \delta r=2\int_0^1 Q\dd y,\qquad
+ \delta u=Q_y-\delta r .
+\end{equation}
+By \lem{lem:tailprofile} and $p\asymp B$ we have
+$|Q|+|Q_\xi|\le C e^{|\xi|}$. Hence $\|\delta u\|_{3/4}$
+is bounded, and $\int\omega\delta u=0$ since $Q(t,0)=0$
+and $\omega Q\to0$ at the far end. For either sign of $d$,
+oddness gives $\delta s=2\int_z^1 Q$, as in \eqref{eq:obsvariation}.
+Substitution in \eqref{eq:physicalvar}, using \eqref{eq:inverse},
+gives
+\[
+ Q_t=\eps(p^2 Q_y)_y+7ye+\dot\vartheta X_t .
+\]
+Since $p^2 Q_y\to0$ at $1$, integration gives the matched
+variation of $\dot r$ in \eqref{eq:inverse}. Differentiation
+in $y$ and subtraction give \eqref{eq:forcing} with
+$\lambda=\dot\vartheta$. Thus we have the nonzero variation
+excluded by \prop{prop:discomp}. This proves the spectral assertion.
+\end{proof}
+
+\subsection{From weighted attraction to integrable tails}
+We first record the consequence of \prop{prop:spectrum} for the
+unforced flow $S(t)$ on the fixed mass level, allowing signed data
+in a neighbourhood of $\cO$. There are $C,\gamma_0>0$ such that,
+for $\|H\|_{\cY_\nu}$ small, one can choose a single phase
+$\theta_\infty$ with
+\begin{equation}\label{eq:weighted}
+ \|S(t)(\Phi(\theta_0)+H)-\Phi(t+\theta_\infty)\|_{\cY_\nu}
+             \le C e^{-\gamma_0 t}\|H\|_{\cY_\nu}.
+\end{equation}
+Indeed some power of the section derivative has norm below $1/2$.
+By continuity, the corresponding power of the return is a
+contraction on a small ball about its fixed point. Intermediate
+returns and the return time are locally Lipschitz. Starting on the
+section, the errors of the successive states and of the successive
+flight times from $T$ are therefore bounded by $Cq^j\|H\|_{\cY_\nu}$
+for $q<1$. The accumulated time error tends to a limit with the
+same remainder bound. Bounded-time dependence between arrivals then
+gives \eqref{eq:weighted}, with the negative of this limit as
+phase correction. From any initial phase take a crossing near a
+reference time between $T$ and $2T$. Its time and section errors
+are $O(\|H\|_{\cY_\nu})$ uniformly by transversality, smoothing
+and compactness. This proves \eqref{eq:weighted}.
+
+For integrable tails we use absorption only in an auxiliary
+equation. To apply \eqref{eq:weighted} we compensate its changing
+mass on a fixed compact interval.
+
+\begin{proof}[Upper bounds in \thm{thm:stability}]
+We first estimate the surviving exterior mass, then control the
+forced equation on the original mass level and the phase of its
+solution.
+
+\step{1}{The exterior equation}
+For $Y(0)=\Phi(\theta_0)+(h,e)$ solve, together with the given
+solution,
+\begin{equation}\label{eq:exterior}
+ v_t=\eps v_{xx}-(c v)_x-k v,\qquad
+ c=A(t)(1-2n+v),\qquad v(0)=h .
+\end{equation}
+Here $v$ denotes a density difference in physical space.
+The local construction in Section~\ref{sub:evolution} applies.
+As long as $Y$ is close to $\cO$ in $\cY_0$ for differences
+and $v$ is small in $H^2\cap L^1$, \eqref{eq:mean} holds.
+Indeed one can start at a nearby phase at the beginning of each
+successive interval of length $T$. Bounded-time dependence gives
+the first bound there with the chosen $\delta_1$ and one incomplete
+period costs a constant. The second follows from Sobolev embedding
+and uniform tails of the periodic family of profiles. Thus one
+fixed $k$ works throughout the neighbourhood.
+
+With the actual coefficients prescribed, combine positivity and
+$L^1$ contraction with \eqref{eq:absorption}. The total surviving
+mass at $t$ from a unit point source at $x$ is bounded by
+$\min(1,C e^{\nu|x-d|-\gamma t})$. Integrating against $|h|$ gives
+for $0<\lambda<\gamma$ in \eqref{eq:envelope},
+\begin{equation}\label{eq:vbound}
+           \|v(t)\|_1+\|v(t)\|_{H^2}\le C L(t;H).
+\end{equation}
+For the $H^2$ term use the mild estimate on $t\le2$ and
+\eqref{eq:smooth} from $t-1$ for $t\ge2$. The spatial derivatives
+of $c$ are then bounded on the last unit interval by smoothing
+the polynomial system for $n,v$. We used
+$L(t-a;H)\le e^{\lambda a}L(t;H)$ for $0\le a\le t$.
+
+\step{2}{Compensation at fixed mass}
+Fix a smooth nonnegative compactly supported $\zeta$ of integral
+one. Put $I(t)=\int_\R v$, $m=n-v$, $b=m+I\zeta$, $Z=(b,E)$.
+Then $\dot I=-\int k v$, $I(0)=0$ and $Z$ has the original
+mass. Since $n(1-n)-m(1-m)=v(1-2n+v)$, the equation for $Z$
+equals \eqref{eq:system} with the following additional terms in
+$b_t,\dot E$, respectively,
+\begin{equation}\label{eq:forced}
+ \begin{aligned}
+ f+\p_x g&=k v+\dot I\zeta-\eps I\zeta''
+          +\p_x\!\left(F(E)[m(1-m)-b(1-b)]\right),\\
+ f_E&=-\frac{4\beta}{\eta}\int_{-\infty}^0(v-I\zeta)\dd x .
+ \end{aligned}
+\end{equation}
+The functions $f,g$ are supported in a fixed compact interval.
+Their $H^2$ and weighted $L^1$ norms and $|f_E|$ are $O(L(t;H))$
+by \eqref{eq:vbound}. In particular $Z$ starts in the weighted
+space relative to $\Phi(\theta_0)$ with difference $(0,e)$.
+While it stays in a small weighted neighbourhood, on any fixed
+time interval of length at most $L_0$ the mild estimates give
+\begin{equation}\label{eq:forcedflow}
+ \sup_{0\le a\le L_0}\|Z(l+a)-S(a)Z(l)\|_{\cY_\nu}
+             \le C_{L_0} L(l;H) .
+\end{equation}
+Indeed $L$ is nonincreasing, and the heat derivative acting on
+$g$ costs an integrable factor $C(a-s)^{-1/2}$ as for the
+difference of the two fluxes. The estimate also holds on any
+available shorter interval. The local weighted construction
+agrees with the unweighted one by uniqueness.
+
+Let $D(t)$ be the distance of $Z(t)$ from $\cO$ in $\cY_\nu$.
+Fix $L_0$ large and then decrease $\lambda>0$ so
+$C e^{-\gamma_0 L_0}\le e^{-2\lambda L_0}$ in
+\eqref{eq:weighted}. Applying that estimate from a minimizing
+phase and using \eqref{eq:forcedflow} gives
+\[
+         D(l+L_0)\le e^{-2\lambda L_0}D(l)+C_{L_0}L(l;H).
+\]
+As $D(0)\le|e|$, summation using the time shift inequality for
+$L$ and bounded-time dependence on the last interval give
+\begin{equation}\label{eq:corebound}
+                    D(t)\le C L(t;H).
+\end{equation}
+Together with \eqref{eq:vbound} this proves \eqref{eq:envelope}.
+All neighbourhood assumptions improve strictly for small
+$\|H\|_{[0]}$ since $L(t;H)\le\|H\|_{[0]}$, so the estimates
+continue for all time. Decrease $\lambda$ further if necessary
+in \eqref{eq:weighted}.
+
+\step{3}{Convergence of phase}
+The map $\theta\mapsto\Phi(\theta)$ on the time circle is an
+injective immersion into $H^2\times\R$ for differences. Indeed
+a repeated point would give a shorter period, and a zero tangent
+would give an equilibrium. Compactness and a local linear functional
+nonzero on the tangent give a Lipschitz inverse on the image for
+circular distance. For each $j\ge0$ choose a minimizing phase
+$\theta_j$ for $Z(jL_0)$. By \eqref{eq:corebound},
+\eqref{eq:forcedflow} and finite-time dependence,
+\[
+ \sup_{0\le a\le L_0}
+ \|Z(jL_0+a)-\Phi(\theta_j+a)\|_{\cY_\nu}\le C L(jL_0;H).
+\]
+Thus $\theta_{j+1}-\theta_j-L_0$ can be lifted with absolute
+value at most $C L(jL_0;H)$. These bounds are summable for
+$\|H\|_{[1]}<\infty$, since the integral in $t$ of the minimum
+in \eqref{eq:envelope} is $(1+\nu|x-d|)/\lambda$.
+This proves convergence to a fixed translate for $Z$ and then
+for $Y$. Finally
+\[
+ \min(1,e^{\nu|x-d|-\lambda t})
+       \le C_p (1+t)^{-p}(1+|x-d|)^p .
+\]
+Dominated convergence gives the asserted little-oh estimate for
+each datum.
+\end{proof}
+
+\subsection{Lower bounds and loss of stability in the Sobolev norm}
+A distant positive perturbation can be balanced by a deficit
+near the front. As long as the outer mass has not returned, the
+deficit is detectable on a fixed compact interval, even after
+minimization over phase.
+
+\begin{proof}[Lower bounds in \thm{thm:stability}]
+Take a smooth probability density $\psi$ supported on $[-1,1]$
+and let $\psi_X(x)=\psi(x-d+X)$. Use the same $\zeta$ as in
+\eqref{eq:forced} and start from $\Phi(0)$ with zero field
+perturbation and
+\begin{equation}\label{eq:packet}
+             h=m(\psi_X-\zeta),\qquad m>0 .
+\end{equation}
+For large $X$ and small $m$ the data are physical by strict
+positivity on the support of $\zeta$ and decay of the left tail.
+Fix $K$ large enough to include the supports of $k,\zeta$ in
+$J_K=[d-K,d+K]$. In the actual evolution of \eqref{eq:exterior},
+$u=U_k(t,0)\psi_X$ has
+\[
+ \int e^{x-d}u(t,x)\dd x\le e^{1-X+C_0t},\qquad
+ C_0=\eps+\sup|c|+1 .
+\]
+This follows by testing with $e^{x-d}$. Consequently both
+$\int_{J_K}u$ and $1-\int u=\int_0^t\int k u$ are bounded by
+$C_K e^{-X+C_0 t}$. The $L^1$ norm of
+$U_k(t,0)\zeta$ is $O(e^{-\gamma t})$ by \eqref{eq:absorption}.
+Here and below the constants are uniform over the small
+neighbourhood fixed in the proof of \eqref{eq:vbound}.
+
+Choose $X=C_1(1+t)$ for the time $t$ under consideration, with
+$C_1>C_0$ fixed. Thus $I(t)=m(1+o(1))$ and
+$\int_{J_K}|v|=o(m)$ for fixed $K$ as $t\to\infty$.
+Let $\theta$ minimize the $\mathcal H$ distance of $Y(t)$ to
+the orbit and $\varphi$ minimize the weighted distance of $Z(t)$.
+By \eqref{eq:envelope} and \eqref{eq:corebound},
+$\|\Phi(\theta)-\Phi(\varphi)\|_{\mathcal H}\le C m$.
+Here $\|v(t)\|_{H^2}+|I(t)|\le C m$ by \eqref{eq:vbound}.
+The Lipschitz inverse on the orbit and smoothness in $\cY_\nu$
+then imply $\|Z(t)-\Phi(\theta)\|_{\cY_\nu}\le C m$.
+Since their masses agree,
+\begin{equation}\label{eq:compactdeficit}
+ \left|\int_{J_K}(n(t)-n_p(\theta))\dd x+I(t)\right|
+ \le\int_{J_K}|v|+C e^{-\nu K}m .
+\end{equation}
+Choose $K$ once so the last coefficient is below $1/4$, and
+then take $t$ large. By Cauchy--Schwarz the $\mathcal H$
+distance is at least $m/(2\sqrt{2K})$. Since
+$\|(h,0)\|_{[p]}\le C_p m(1+X)^p$, choosing
+$m=c_p'\delta(1+X)^{-p}$ proves \eqref{eq:sharp}.
+
+For any positive function $\sigma(t)\to0$ we can take a single
+datum with arbitrarily small $[0]$ norm for which the distance
+is not $O(\sigma(t))$. Sum \eqref{eq:packet} with
+$m_j=m_*2^{-j}$ and $X_j=C_1(1+t_j)$, $j\ge1$.
+Choose increasing $t_j\to\infty$ so the distant supports are
+disjoint, $\sigma(t_j)\le m_j^2$
+and the contributions of all earlier packets to $L(t_j;H)$
+are at most $m_j^2$. This is possible by their compact supports. The sum is
+physical and small in $\|\cdot\|_{[0]}$ for small $m_*$.
+With the actual velocity fixed, linearity of $U_k$ and the
+survival estimate used for \eqref{eq:vbound} give the same
+$O(m_j^2)$ bound in $L^1$ for their surviving parts.
+All packets with index at least $j$ obey the preceding
+exponential moment estimate uniformly at $t_j$. Hence
+\eqref{eq:compactdeficit} applies with $m=\sum_{l\ge j}m_l$,
+up to $O(m_j^2)$. This proves the assertion.
+
+Finally take time zero at a minimum of $E_p$ and keep its field
+value. For fixed small $a>0$ use the initial densities
+\[
+ n_L=(1-a/L)n_p(0)+(a/L) N((x-d)/L) .
+\]
+They are smooth, strictly increasing, complement symmetric about
+$d$ and have the same mass. The $H^2$ difference is
+$O(a L^{-1/2})$ and the $L^1$ difference is $O(a)$. But their
+observations tend to $s_p(0)+4a\int_{-\infty}^0 N$.
+Evolve $s$ as an additional scalar by \eqref{eq:sphysical}.
+The extended system is locally continuous in $H^2\times\R^2$
+for differences, by the heat integral construction and continuity
+of both traces. For each $L$ it agrees with the original solution.
+In the limit the initial field derivative is strictly negative,
+whereas $\dot E_p(0)=0$. At a fixed short positive time the
+limiting field is strictly below the minimum on the orbit.
+This gives Lyapunov instability in $\mathcal H$.
+\end{proof}
+
+At $d=0$ these last data meet the symmetry and monotonicity
+conditions of \cite[Assumption~2.3]{bbh}. They meet any fixed
+slope cap admitting $n_p(0)$ at the field minimum, for $L$ large,
+since $\|n_L'\|_\infty\le(1-a/L)\|(n_p)_x(0)\|_\infty+a/(2L^2)$.
+Thus even minimization over the final phase cannot give a uniform
+bound by the initial Sobolev and field errors on such a class.

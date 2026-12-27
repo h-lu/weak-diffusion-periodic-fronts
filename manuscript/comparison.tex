@@ -1,0 +1,458 @@
+\section{Comparison when the observation stays away from its minimum}
+\label{sec:comparison}
+Set $\delta=(\slo-S)/\Delta s$. In this section we prove
+\prop{prop:limits} for $\delta\ge5/3$. We compare each complete
+limit with a stationary one by studying distances between the
+positions of density levels. The comparison depends on how much
+the relative speeds of the two branches vary. We first record
+the scalar estimates needed here and for $0<\delta\le5/3$.
+
+\subsection{The speed on the cubic}\label{sub:avcubic}
+Write $t=(s-\slo)/\Delta s$, $\widehat w(t)=w(s)$,
+$w_l=\widehat w(0)$ and $w_h=\widehat w(1)$.
+Put $a_0=0.06\sqrt{10}$ and let $q(t)\in[1,2]$ solve
+$4t=q(t)^3-3q(t)+2$. Then
+\[
+ \widehat w(t)=\frac{\sqrt{10}}7
+ \left(\frac1{q(t)+a_0}+\frac1{q(1-t)-a_0}\right).
+\]
+This is strictly convex since $q$ is increasing and concave.
+Its minimum is at $t_*\in(0.387,0.388)$, and
+$m_w=\widehat w(t_*)>0.525$, $0.629<w_l<0.630$, $0.763<w_h<0.764$. For the minimum, substitution brackets each of the following
+values to within $10^{-6}$,
+\[
+ \begin{array}{c|rrrr}
+ t&0.387&0.388&0.613&0.612\\
+ q(t)&1.651136&1.651907&1.802969&1.802376
+ \end{array}
+\]
+The formula $q'=4/(3(q^2-1))$ gives opposite signs of
+$\widehat w'$ at the first two points. Bounding each denominator
+from above on the resulting interval gives the stated lower bound.
+Let $n_\pm=(\widehat w')_\pm$, $V_\pm=\int_0^1 n_\pm$ and
+$p_\pm=n_\pm/m_w$. Since $m_w=w_l-V_-=w_h-V_+$,
+\begin{equation}\label{eq:splitW}
+ \widehat w(t)/m_w=1+\int_t^1 p_-(v)\dd v+\int_0^t p_+(v)\dd v .
+\end{equation}
+We use
+\begin{equation}\label{eq:Wmom}
+ \int_0^1 p_-\dd t\le0.20,\qquad
+ \int_0^1 t p_-(t)\dd t\le0.014,\qquad
+ \int_0^1(1-t)p_+(t)\dd t\le0.046 .
+\end{equation}
+By integration by parts the last two integrals in \eqref{eq:Wmom}
+times $m_w$ equal the integrals of $\widehat w-m_w$ to the left and
+right of $t_*$. They are bounded respectively by
+\[
+ \int_0^{0.388}(\widehat w-0.525)\dd t<0.0069,\qquad
+ \int_{0.387}^1(\widehat w-0.525)\dd t<0.023 .
+\]
+Indeed on $[\alpha,\beta]$ the integral of $\widehat w$ equals
+\[
+ [J_{a_0}]_{q(\alpha)}^{q(\beta)}
+ +[J_{-a_0}]_{q(1-\beta)}^{q(1-\alpha)},\qquad
+ J_a(x)=\frac{3\sqrt{10}}{28}
+       \left(\frac{x^2}2-a x+(a^2-1)\log(x+a)\right).
+\]
+It suffices to use $3.1622776<\sqrt{10}<3.1622777$ and
+the first ten terms of $2\sum_{j\ge0} r^{2j+1}/(2j+1)$ for
+$\log v$, $r=(v-1)/(v+1)$, with absolute error at most
+$2|r|^{21}/(21(1-r^2))$. These bounds give all three integral
+tests.
+For later use, the unnormalized estimates with one extra
+logarithmic moment are
+\begin{equation}\label{eq:dissspeed}
+ \begin{gathered}
+ w_l\ge0.629,\quad w_h\ge0.763,\quad m_w\ge0.525,\quad
+ V_-\le0.105,\quad V_+\le0.239,\\
+ n_+(t)=0\quad(0<t<0.387),\qquad
+ \int_0^1 (1-t)n_+(t)\dd t\le0.023,\\
+ \int_0^1 \tfrac12\operatorname{arsinh}(0.90/t)n_-(t)\dd t
+ \le0.255 .
+ \end{gathered}
+\end{equation}
+For the last integral, on $0<t\le t_*<0.388$ its
+weight is bounded by $\frac12\log(2/t)$. In the formula for
+$\widehat w$ above use
+$q(t)-1\le 2\sqrt{t/3}$ and the tangent at zero of the convex
+second summand. We obtain
+\[
+ \widehat w(0)-\widehat w(t)
+ \le 0.38\frac{0.972\sqrt t}{1+0.972\sqrt t}-0.061t .
+\]
+Indeed $\sqrt{10}/(7(1+a_0))<0.38$,
+$2/(\sqrt 3(1+a_0))<0.972$ and the second summand has
+derivative $4\sqrt{10}/(63(2-a_0)^2)>0.061$ at zero,
+including the common factor. Integration by parts gives
+\begin{align*}
+ \int_0^1 \tfrac12\log(2/t)n_-(t)\dd t
+ &=\tfrac12 V_-\log(2/t_*)+
+   \tfrac12\int_0^{t_*}\frac{\widehat w(0)-\widehat w(t)}t\dd t\\
+ &\le\frac{0.105}2\log(2/0.387)+0.38\log(1+0.972\cdot0.623)\\
+ &\quad -0.061\cdot0.388/2<0.255 .
+\end{align*}
+Here we used $\sqrt{0.388}<0.623$ and integrated the positive
+majorant of $(\widehat w(0)-\widehat w(t))/t$ up to $0.388$.
+The logarithms can be bounded by the same series as for
+\eqref{eq:Wmom}, using twenty terms.
+
+\subsection{The evolution of inverse positions}
+To compare trajectories after subtracting the common shift,
+write
+\begin{equation}\label{eq:Kpos}
+ K(y)=\frac1y\int_0^y u(x)\dd x,\qquad
+ M_1(y)=\frac2{B(y)}\int_y^1 x K(x)\dd x .
+\end{equation}
+We use the smooth even extension at zero. Corresponding
+variations are denoted by $k,h$, so that
+$k=h-h_\xi/(2y)$.
+Since $X_y=u+r_s^0>0$ and $\p_s X(y)=yj(s)$ for the
+frozen inverse, $z_s$ and $j(s)$ are nonincreasing.
+Since $u=(yK)_y$, differentiation of $B M_1$ in \eqref{eq:avlim}
+gives
+\begin{equation}\label{eq:Kvel}
+ K_\tau=-\frac1y\p_y(B\overline P)-2\overline P(0)
+       =a\frac{u_y}y-2\overline P(0).
+\end{equation}
+To linearize, use $\delta r_s^0=-h_s$ and integrate by parts
+as in \eqref{eq:resetdisplaced}. This gives
+\[
+ \delta a=-2\left(\frac1T\int_{\slo}^{\shi} w j q_s^3\dd s\right)
+                       (k+y k_y)
+        +\frac1T\int(q_s^2-a) h_s\dd\omega_1 .
+\]
+The coefficient of $k+y k_y$ times $u_y$ equals $a_y$.
+Also $\int(q_s^2-a)\dd\omega_1=2\int w j q_s^3\dd s$.
+Thus the derivative of \eqref{eq:Kvel}, up to addition of a
+spatial constant, is
+\begin{equation}\label{eq:KG}
+ \begin{split}
+ k_\tau&=\mathcal G k,\qquad
+ h_s=2j(s)\int_{z_s}^1 x k(x)\dd x ,\\
+ \mathcal G k
+ &=\frac1{y^2}\p_y(y^2 a k_y)
+     +\frac{u_y}{y T}\int(q_s^2-a)(h_s-k)\dd\omega_1 .
+ \end{split}
+\end{equation}
+For \eqref{eq:pastdis} the same formula follows by applying
+$h\mapsto h-h_\xi/(2y)$ directly to \eqref{eq:resetdisplaced}.
+We will also use a finite comparison which avoids controlling
+the observation motion on the entire segment between two shapes.
+
+\subsection{Comparison with a stationary shape}
+We prove the two assertions of \prop{prop:limits} in the range
+$\delta\ge5/3$, which includes $S=0$. First suppose $d\ne0$.
+We use a star for the stationary limit obtained after
+\lem{lem:averagedlimit}. The next estimates concern this profile
+alone. Then we compare the two averages at each $y$ and derive
+a positive evolution modulo constants. We finish with the
+linear equation and the case $d=0$.
+
+\step{1}{Observation levels on the stationary profile}
+Denote the shifts of the starred profile by $r_s^*$, and put
+\[
+ D=r_h^*-r_l^*,\qquad v_*=u_*+r_l^*,\qquad
+ x(t)=(r_{\slo+t\Delta s}^*-r_l^*)/D .
+\]
+Here $t\in[0,1]$ is the normalized observation, and $x$ denotes
+a normalized shift. In particular $x(t)$ is increasing and concave,
+with $x(0)=0$, $x(1)=1$. Write $z(x)$ for the crossing at shift
+$r_l^*+Dx$ and $g(x)=B(z(x))$. We use this notation also for
+$x>1$. Put $Z=z(0)$, $c=\overline P_*$. The probability measure
+of shifts has density proportional to $\widehat w(t(x))$ in $\dd x$ on
+$[0,1]$, by \eqref{eq:averagedpotential}. Denote expectation
+against it by $\mathbb E_*$. Thus
+\begin{equation}\label{eq:starbounds}
+ \mathbb E_*(v_*+Dx)^{-1}=cB,\qquad
+ (cB)^{-1}-D\le v_*\le (cB)^{-1}.
+\end{equation}
+Using the upper bound on $v_*$ at the lower observation $Z$ gives
+$\slo-S\le(2/c)\log(2/(1+Z))$. Since $D\le\Delta s/B(Z)$,
+\begin{equation}\label{eq:starM}
+ cD\le\frac{1.2\log(2/(1+Z))}{1-Z^2}
+ \le M:=\frac{0.85}{(1+Z)^{3/2}} .
+\end{equation}
+We used $\log r\le(r-1)/\sqrt r$ for $r\ge1$.
+The crossings at the two ends satisfy
+$D z(1)=\int_{z(1)}^Z v_*\dd y$, hence
+$\operatorname{arctanh} Z-\operatorname{arctanh}z(1)\le cDZ$.
+Consequently
+\begin{equation}\label{eq:gcontrol}
+ \begin{gathered}
+ g(1)/g(0)\le H:=e^{2Z^2 M},\qquad
+ t\le x(t)\le H t,\\
+ 0\le\frac{g'(x)}{g(x)}
+ =\frac{2D z(x)^2}{g(x)(v_*(z(x))+Dx)}
+ \le\Lambda:=\frac{2Z^2 M}{1-M}\qquad(x\ge0).
+ \end{gathered}
+\end{equation}
+For the bound on $x(t)$ use $x'(t)=\Delta s/(Dg(x(t)))$
+and $\int_0^1 x'(t)\dd t=1$.
+
+\step{2}{The centred square of the pressure}
+By \eqref{eq:splitW}, \eqref{eq:Wmom} and $x'\le H$,
+$\int_0^1 \widehat w(t(x))\dd x\le m_w J$ with $J=1+0.06 H$.
+Thus the density defining $\mathbb E_*$ is at least $1/J$.
+Fix $y$ and set $\gamma=D/v_*(y)>0$. By \eqref{eq:starbounds},
+$\log(1+\gamma)\le J cD B(y)\le JM$.
+We rescale the function $(v_*(y)+Dx)^{-2}$ affinely to have
+values $1,0$ at the ends. Put
+\[
+ f(x)=\frac{(1+\gamma x)^{-2}-(1+\gamma)^{-2}}
+              {1-(1+\gamma)^{-2}},\qquad
+ A=\mathbb E_* f,\quad \phi=f-A .
+\]
+The sign of $\phi$ is that of $(v_*(y)+Dx)^{-2}-a_*(y)$
+on $x>-1/\gamma$. Since $\int_0^1 f\dd x=1/(2+\gamma)$,
+$P_\phi:=(1-A)/A\le J(1+e^{JM})-1$. We will use
+\begin{equation}\label{eq:Wconstants}
+ P_\phi<2.8,\qquad H P_\phi<3.2,\qquad e^\Lambda P_\phi<4.2,\qquad
+ \Lambda e^\Lambda<2.1 .
+\end{equation}
+Here are details of the elementary bounds. Both $H$ and $\Lambda$
+increase with $Z$. For the latter, $4(1+Z)(1-M)>3Z$ suffices.
+On the five intervals with endpoints $0,1/4,1/2,3/4,9/10,1$,
+use $M$ at the left end and $H,\Lambda$ at the right end.
+Upper bounds in that order are
+\[
+ \begin{array}{c|ccccc}
+ M &0.850&0.609&0.463&0.368&0.325\\
+ H &1.080&1.261&1.512&1.692&1.825\\
+ \Lambda &0.195&0.431&0.653&0.779&0.860
+ \end{array}
+\]
+which give \eqref{eq:Wconstants} by substitution. For
+$0\le r\le1$, the exponential through degree ten has error
+at most $2/11!$.
+
+\step{3}{Two extremal translations}
+Let $K$ come from any complete limit, $k=K-K_*$ and
+$h=M_1-M_{1,*}$. Take $y_b<1$ above all crossings on the
+segments between these two shapes, uniformly in diffusion
+time. Denote by $m_-,m_+$ the minimum and maximum of
+\begin{equation}\label{eq:rangeK}
+ \{k(y):0\le y\le y_b\}\ \cup\ \{h(y_b)\}.
+\end{equation}
+These bound $h(y)$ on $[0,y_b]$ by \eqref{eq:Kpos}. At each
+time let $r_s$ be the shifts for $K$ and define
+\[
+ x_\pm(t)=\frac{r_{\slo+t\Delta s}+m_\pm-r_l^*}{D}.
+\]
+Since the variation of $r_s$ along the segment is $-h(z_s)$,
+we have $x_-(t)\le x(t)\le x_+(t)$.
+
+For $m=m_\pm$ define the observation at normalized shift $q$ by
+\[
+ \Sigma_m(q)=S+2\int_0^1
+ \big[y(K(y)+r_l^*+Dq-m)-|d|\big]_+\dd y .
+\]
+Write $\Sigma_*$ for the version with $K_*$ and $m=0$.
+Thus $\Sigma_{m_\pm}(x_\pm(t))=\Sigma_*(x(t))=\slo+t\Delta s$.
+On $q\ge0$, $\Sigma_*'=Dg$. At $y=z(q)\le Z$ we have
+$k(y)\le m_+$, so the crossing for $\Sigma_{m_+}$ lies at
+or to the right of $z(q)$. Indeed the function of $y$ before
+subtracting $|d|$ is convex, starts at zero and tends to infinity.
+Hence $\Sigma_{m_+}'\le\Sigma_*'$. In the other order
+$\Sigma_{m_-}'\ge\Sigma_*'$. These comparisons apply throughout
+$q\ge0$, including shifts beyond the observed interval.
+
+First write $x_+(t)=x(t)+d_t$, $d_1=b_1\ge0$.
+Evaluating the nondecreasing $\Sigma_*-\Sigma_{m_+}$ at
+$x_+(t)$ and $1+b_1$ gives, with $x=x(t)$,
+\[
+ \int_x^{x+d_t}g(q)\dd q\le\int_1^{1+b_1}g(q)\dd q,\qquad
+ d_t\le b_1 e^{\Lambda(1-x)} .
+\]
+For the second inequality compare the first $b_1$ units of
+the two integrals by \eqref{eq:gcontrol}. The rest, if any,
+has integrand at least $g(x+b_1)$ by monotonicity.
+In particular
+\begin{equation}\label{eq:dplus}
+ d_t\le b_1 e^\Lambda,\qquad
+ (d_t-b_1)_+\le b_1\Lambda e^\Lambda(1-t).
+\end{equation}
+For the opposite comparison write $x_-(t)=x(t)-d_t$,
+$d_1=b_1\ge0$, and put $e_t=\min(d_t,x(t))$.
+If $b_1\le1$, monotonicity of $\Sigma_{m_-}-\Sigma_*$
+between $\max(0,x_-(t))$ and $1-b_1$ gives
+\[
+ \int_{x-e_t}^x g(q)\dd q\le\int_{1-b_1}^1 g(q)\dd q .
+\]
+When $x_-(t)<0$, use $\Sigma_{m_-}(0)\ge\Sigma_*(x)$.
+Thus
+\begin{equation}\label{eq:dminus}
+ e_t\le H\min(b_1,t),\qquad
+ (e_t-b_1)_+\le b_1\Lambda e^\Lambda(1-t).
+\end{equation}
+Indeed for $e_t>b_1$ subtract the integral over $[x-b_1,x]$
+and use $\sup_{[0,1]} g'\le\Lambda e^\Lambda g(0)$ and
+$1-x\le1-t$.
+
+\step{4}{The finite difference of averages}
+We claim that the average of $\phi$ with density proportional
+to $\widehat w(t)\dd x_+(t)$ at $x_+(t)$ is nonpositive, and the average
+at $x_-(t)$ with the corresponding density is nonnegative
+whenever $x_-(0)>-1/\gamma$. By \eqref{eq:splitW} and Fubini
+the unnormalized integral for $v=x_\pm$, divided by $m_w$, is
+\begin{equation}\label{eq:levelintegrals}
+ \int_{v(0)}^{v(1)}\phi
+ +\int_0^1 p_-(t)\int_{v(0)}^{v(t)}\phi\dd t
+ +\int_0^1 p_+(t)\int_{v(t)}^{v(1)}\phi\dd t .
+\end{equation}
+Here $\int_a^b\phi$ denotes integration in the shift variable.
+We compare \eqref{eq:levelintegrals} with its value zero at $v=x$.
+Write $x_0$ for the unique zero of $\phi$.
+
+Take $v=x_+$ first. We may suppose $v(0)<x_0$, since otherwise
+the sign is immediate. The change of the first integral is at
+most $-A b_1$. In each integral weighted by $p_-$ the increase
+is at most $(1-A)d_t$. In an integral weighted by $p_+$ the
+increase is at most $A(d_t-b_1)_+$. Indeed the change is
+$\int_1^{1+b_1}\phi-\int_x^{x+d_t}\phi$. Cancel equal lengths
+from the right ends by monotonicity, since $x+d_t\le1+b_1$.
+Any remaining part of the first integral is nonpositive. Any
+remaining part of the second lies in $[0,1]$ where $\phi\ge-A$.
+Thus by
+\eqref{eq:dplus} and \eqref{eq:Wconstants} the total adverse
+contribution is at most
+\[
+ A b_1(0.20\cdot4.2+0.046\cdot2.1)< A b_1
+\]
+when $b_1>0$, and vanishes for $b_1=0$.
+
+For $v=x_-$ we need only treat $v(1)>x_0$. The first
+integral increases by at least $I=\int_{1-b_1}^1(-\phi)$.
+The decrease in an integral weighted by $p_-$ is at most
+$(1-A)e_t$, as the interval gained below zero has positive
+integrand. The decrease in one weighted by $p_+$ is at most
+$A(e_t-b_1)_+$, by comparing the last $b_1$ units up to $x$
+with $[1-b_1,1]$ when $e_t\ge b_1$. If $e_t<b_1$, the removed
+interval up to $x$ costs at most the integral of $-\phi$ over
+$[1-e_t,1]$, which is at most $I$.
+Thus for $b_1>0$ the total adverse contribution divided by
+$A b_1$ is at most
+\[
+ 3.2\min(0.20,0.014/b_1)+2.1\cdot0.046
+\]
+by \eqref{eq:dminus}. On $[x_0,1]$ the function $-\phi$
+is concave with endpoint values $0,A$. Also
+$1-x_0\ge A>1/4$ since $f$ lies below its chord and $P_\phi<2.8$.
+Consequently $I/(A b_1)\ge 1-b_1/(2(1-x_0))$. This is at
+least $3/4$ if $b_1\le1/8$ and at least $1/2$ otherwise.
+Both bounds exceed the corresponding adverse contribution.
+For $b_1=0$ the result follows directly from \eqref{eq:dminus}.
+
+\step{5}{Contraction of the difference}
+Let $\mathbb E$ denote averaging for $K$ with the probability
+measure $w(s)r_s'\dd s/T$. For each $y$ choose $m(y)$ by
+\begin{equation}\label{eq:effective}
+ \mathbb E(u_*(y)+r_s+m(y))^{-2}=a_*(y),\qquad
+ u_*(y)+r_l+m(y)>0 .
+\end{equation}
+The left side decreases continuously from infinity to zero,
+since $w$ is bounded below in the shift variable. Step 4
+gives $m_-\le m(y)\le m_+$, since $m_+$ is always admissible
+and an inadmissible $m_-$ already gives the lower bound.
+In particular $m(y)$ is a probability average of $k$ on
+\eqref{eq:rangeK}, using the tail average for $h(y_b)$.
+The measures can be taken measurable in time. For instance
+choose the leftmost extremizers on $[0,y_b]$ when possible
+and use $h(y_b)$ otherwise, interpolating the two values linearly.
+Comparisons of maxima on closed subintervals with rational
+endpoints give measurability of these choices.
+
+Set $U_s=u+r_s$, $V_s=u_*+r_s+m(y)$, and put
+\[
+ C_2=\frac{(u_*)_y}{y}\,\mathbb E
+            \frac{U_s+V_s}{U_s^2 V_s^2}.
+\]
+Both $U_s,V_s$ are comparable to $1/B$. For $V_s$ this
+follows from \eqref{eq:effective} on compact sets by the
+uniform divergence at its lower endpoint, and at infinity
+from the bounded shifts. Subtraction in \eqref{eq:Kvel}
+gives, up to a spatial constant,
+\begin{equation}\label{eq:Ksecant}
+ k_\tau=a(k_{yy}+2k_y/y)-y C_2 k_y+C_2(m(y)-k).
+\end{equation}
+Here $(u_*)_y/y=2c/a_*$ by stationarity, so $0<C_2\le CB$.
+In radial coordinate $\xi$ the leading coefficient is $A_1$
+and the first derivative coefficient is
+\[
+ 2(y+B/y)A_1-y C_2/B=-2c/U+O(B)\qquad(\xi\to\infty),
+ \qquad U=B(u+r_l).
+\]
+Indeed $A_1=U^{-2}+O(B)$, $B V_s=c^{-1}+O(B)$ by
+\eqref{eq:starbounds}, and $C_2/B=2/U^2+2c/U+O(B)$.
+Thus a weight $\cosh^\gamma\xi$ with sufficiently small
+$\gamma>0$ satisfies the drift inequality \eqref{eq:minor}, since the jump rate is bounded and its
+positive contribution on the weight is bounded. The probability measures have uniformly
+bounded integrals of $\cosh^\gamma\xi$ for $\gamma<2$.
+The radial drift after removing $2A_1/\xi$ is bounded, as
+is the additional drift on writing the diffusion in divergence
+form. Use spherical averaging for the integral term in $\R^3$.
+The radial drift can be taken zero at the origin after subtracting
+$2A_1/\xi$ from the radial derivative coefficient. Thus
+\eqref{eq:harris} applies to the resulting positive evolution.
+Since $|k|\le C(1+|\xi|)$, applying it to a difference of two point masses and letting the
+initial time tend to $-\infty$ shows
+that $k$ is spatially constant, hence zero by $h(0)=0$. The scalar term omitted from
+\eqref{eq:Ksecant} contributes only constants, since the evolution
+preserves them.
+
+\step{6}{Linear variations at the stationary limit}
+Here $u_y\ge0$. At fixed $y$
+put $\phi_1(s)=q_s^2-a$. This is decreasing and has zero integral
+against $w j\dd s$. In particular $\phi_1(\slo)>0>\phi_1(\shi)$.
+The coefficient of $k(x)$ from $h_s$ in \eqref{eq:KG}
+is $2x u_y/(yT)$ times
+\begin{equation}\label{eq:suffix}
+ \int_{\{s:\,z_s\le x\}}\phi_1(s) j(s)\dd\omega_1(s).
+\end{equation}
+We check that this integral is nonnegative.
+After positive rescaling the integrand in \eqref{eq:suffix}
+uses the function $\phi(x(t))$ from Step 2 and $j(s)/j(\shi)=g(1)/g(x(t))$.
+The latter lies between one and $e^{\Lambda(1-t)}$ by
+\eqref{eq:gcontrol}. On any nonempty upper interval the high
+endpoint contributes $A(1+\int_0^1 p_+)$ in the normalization
+of \eqref{eq:splitW}. The low endpoint, if present, helps.
+The negative contributions are bounded above by
+\[
+ (1-A)e^\Lambda\int_0^1 p_-
+ +A\int_0^1 p_+
+ + A\Lambda e^\Lambda\int_0^1(1-t)p_+(t)\dd t .
+\]
+This is strictly smaller than the high endpoint contribution
+by \eqref{eq:Wmom} and \eqref{eq:Wconstants}.
+Consequently the integral part of $\mathcal G$ is of the form
+$\int (k(x)-k(y))\,J_y(\dd x)$ with $J_y\ge0$. Its mass
+is $-a_y/y$. Its density with respect to $\dd x$ is bounded
+by $CB(y)$, since $|q_s^2-a|\le C B^3$, $u_y/y=O(B^{-2})$
+and $j$ is bounded. In
+particular the integral of $\cosh^\gamma(\operatorname{arctanh} x)$
+against $J_y$ is bounded for each $0<\gamma<2$.
+In the radial coordinate $\xi\ge0$ the differential part is
+\begin{equation}\label{eq:Krad}
+ \mathcal G_0 k=(A_1 k_\xi)_\xi+2(B/y-y) A_1 k_\xi .
+\end{equation}
+It is the radial restriction in $\R^3$ of the divergence
+operator with coefficient $A_1$ and radial drift
+$2(B/y-y-1/\xi)A_1$. The drift is smooth at zero and bounded.
+We have uniform ellipticity and bounded spatial derivatives.
+The jump term in \eqref{eq:KG} can be extended by taking
+spherical averages. By the bound on $J_y$,
+\[
+ V(\xi)=1+\int_0^\xi\frac{\sinh x}{A_1(x)}\dd x\asymp\cosh\xi,
+ \qquad \mathcal G_0 V=\cosh\xi+2(B/y-y)\sinh\xi ,
+\]
+satisfies $\mathcal G V\le-cV+C$. Apply \eqref{eq:harris}
+again. In fact $|k|\le C B^{-1/4}$ by integration of
+\eqref{eq:gclass}. Thus $k$ is spatially constant and vanishes
+since $h(0)=0$. This proves the linear assertion.
+
+\paragraph{Observation at the centre.}
+When $d=0$, $r_s^0=s$, $z_s=0$ and $j=1$ at every shape.
+In \eqref{eq:effective} we can take $m(y)=0=h(0)$, a probability
+average of $k$ by \eqref{eq:Kpos}. Thus the proof from
+\eqref{eq:Ksecant} applies directly. In \eqref{eq:suffix} the
+integral over the full interval is $2T\mathbb E q_s^3>0$,
+so the linear proof applies as well.

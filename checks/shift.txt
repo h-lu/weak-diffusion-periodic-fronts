@@ -1,0 +1,5 @@
+34 scalar comparisons for the analytic end and response bounds
+Binary 381 30678 140295 429393 160195
+4327 dyadic endpoint checks against exact fractions and 512-bit balls
+Dyadic 392 33237 115584 381511 168428
+Both covers matched the table. All eight mass bands passed.

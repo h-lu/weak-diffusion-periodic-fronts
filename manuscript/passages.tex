@@ -1,0 +1,323 @@
+\section{Equilibria and passages through the folds}\label{sec:passages}
+Every periodic orbit is its own limit set, so
+\lem{lem:compact} permits a common analysis of periodic solutions
+and late visits of general solutions. The first distinction is
+whether the observation can pass below $\slo$. We also need to
+distinguish two stationary profiles whose observations can be
+exponentially close to that level.
+
+\subsection{Stationary profiles and comparison under compression}
+At equilibrium the flux is constant, hence zero by the end limits.
+Integration and the mass condition give all the possibilities,
+\begin{equation}\label{eq:steady}
+ \begin{gathered}
+ n(x)=(1+e^{-k(x-d)})^{-1},\qquad
+ k=A/\eps>0,\qquad E=-A/7,\\
+ s=R(E)=S+Q_\eps(A),\qquad
+ Q_\eps(A)=\frac{4\eps}{A}\log(1+e^{-A|d|/\eps}).
+ \end{gathered}
+\end{equation}
+The function $S+Q_\eps(\eps k)$ decreases smoothly with strictly
+negative derivative from infinity to $S$. Denote its inverse by
+$k(s)$. When $S<s_0$ the equation
+\begin{equation}\label{eq:stroots}
+         7E_m(s)+\eps k(s)=0
+\end{equation}
+has a unique root near $s_0$ by the implicit function theorem.
+Write $s_e,E_e$ for the corresponding scalars.
+
+Consider a compact invariant set of complete trajectories with \eqref{eq:rigid},
+for example a periodic orbit or a bounded trajectory's limit set
+as in \lem{lem:compact}. If $0<A_-\le A(t)\le A_+$ on this set,
+then
+\begin{equation}\label{eq:twosig}
+ S+Q_\eps(A_+)\le s(t)\le S+Q_\eps(A_-) .
+\end{equation}
+Indeed on the centred right half-line the deficit $q=1-n(t,d+x)$
+has $q(0)=1/2$ in space, $q_x\le0$ and
+$q_t=\eps q_{xx}+A(q-q^2)_x$. It is a subsolution for $A_-$
+and a supersolution for $A_+$. The positive part argument for
+\eqref{eq:compress} applies in each order. Neither $\int(q-q_{A_-})_+$ nor $\int(q_{A_+}-q)_+$
+can have a positive maximum over the invariant set. Such a
+maximum would be strictly smaller than the same integral
+one time unit earlier.
+Integration from $|d|$ to infinity gives \eqref{eq:twosig}.
+
+Assume $d\ne0$. On compact subintervals of $A>0$ we have
+\begin{equation}\label{eq:qsmall}
+ Q_\eps(A)\asymp\eps e^{-A|d|/\eps},\qquad
+ |Q_\eps'(A)|\le C e^{-A|d|/\eps}.
+\end{equation}
+Suppose the set lies near a fixed point $(E_*,S)$ with $R(E_*)=S$
+and $A_*=-F(E_*)>0$. Take $A_-,A_+$ to be the extreme drifts,
+with the neighbourhood small enough that $A_+-A_-$ is
+less than $A_-/2$. By \eqref{eq:twosig} and \eqref{eq:qsmall},
+\begin{equation}\label{eq:tinyosc}
+ \osc s\le C e^{-A_-|d|/\eps}\osc E.
+\end{equation}
+At the extrema of $E$ on complete trajectories $s=R(E)$.
+If $R'(E_*)\ne0$ this gives $\osc s\ge c\osc E$.
+If $E_*=\eL$ and $S=\slo$, assume the set lies entirely on
+one side of that fold. At both extrema $R(E)-\slo\ge Q_\eps(A_+)$,
+so $|R'(E)|\ge c\sqrt{Q_\eps(A_+)}$ throughout the interval
+between the extrema, by quadratic contact. Consequently
+$\osc s\ge c\sqrt{Q_\eps(A_+)}\osc E$. Since $2A_->A_+$ with
+a fixed margin, this lower bound also contradicts
+\eqref{eq:tinyosc} unless both scalars are constant.
+In that event the two sigmoid comparisons coincide and determine
+the whole stationary state. This argument applies to a union of
+stationary states as well, giving uniqueness on each specified side.
+
+\subsection{Excursions and arrival sections}
+We now derive bounds independent of the initial data. We work
+at fixed $d$ throughout. To obtain a conclusion for all
+sufficiently small positive parameters, it suffices to exclude
+a sequence of exceptions with $\eps,\eta\to0$. We claim that on $\Lambda$,
+uniformly over the choice of limit set,
+\begin{equation}\label{eq:slab}
+ |E|\le C,\qquad \slo-o(1)\le s\le\max(\shi,S)+o(1),
+ \qquad r\le C,\qquad v\le C/B .
+\end{equation}
+Indeed, at the maximum of $E$ we have $R(E)=s\ge S$, giving an
+upper bound. For fixed $\rho>0$, during an excursion above
+$\max(\shi,S)+\rho$, the field drops at speed at least
+$\beta\rho/\eta$ while $E\ge a_-$. Thus $s$ can increase by at
+most $O_\rho(\eta+\sqrt{\eps\eta})+O(\eps)$, first by
+\eqref{eq:heat}, then by \eqref{eq:compress}. If there is no
+beginning in the past then $E\le a_-$ throughout that past, by
+boundedness backwards. Comparison with the stationary deficit
+$q_{k_0}$ gives $s\le S+4\eps(\log 2)/k_0$. Indeed the integral
+of the positive part in the proof of \eqref{eq:compress} would
+otherwise have a positive limit backwards. Compactness of time
+translates would give a complete trajectory with this constant
+positive value, contrary to strict decrease. Now the minimum of
+$E$ is bounded below. Below $\slo-\rho$ we have $\dot s\ge-C$
+and the field rises at speed at least $\beta\rho/\eta$ while
+$E\le a_+$. Thereafter $\dot s>0$. A past half-line in this
+region would have $E\ge a_+$ and $\inf\dot s>0$ by compactness
+at fixed parameters. This proves the scalar bounds.
+The last two follow from \eqref{eq:observe} and \eqref{eq:upper}.
+
+Whenever $s-S\ge c>0$, \eqref{eq:observe} gives
+\begin{equation}\label{eq:sep}
+ r\ge c,\qquad c\le 2\int_z^1\omega v\dd y\le C(1-z),
+ \qquad p(t,z)\le z/|d|\quad(d\ne0),
+\end{equation}
+where the last bound follows from $|d|\le z v(t,z)$.
+In particular $B(z)\ge b_*>0$ if $S<\slo$.
+For an interval $J=[t_1,t_2]$ integrate \eqref{eq:inverse} to get
+\begin{equation}\label{eq:longaverage}
+ \int_J \big(p(t,y)-B(y)p(t,0)\big)\dd t
+ =\frac1\eps
+ \left[\frac{y^2}2r(t)-\int_0^y X(t,l)\dd l\right]_{t_1}^{t_2}.
+\end{equation}
+If $r\ge c$ on $J$, choose $y_0<1$ so close to one that
+$2\int_{y_0}^1\omega v\le c/2$. Then $v(t,y_0)\ge c/2$ by
+monotonicity. At this $y_0$, \eqref{eq:longaverage} yields
+\begin{equation}\label{eq:avgforward}
+      P_0(t):=2\eps p(t,0),\qquad
+      \int_J P_0(t)\dd t\le C(1+\eps |J|).
+\end{equation}
+These estimates also apply on forward intervals with the same
+bounds on $r,v$.
+
+Choose $E_-(\shi)<j_-<\eL$ and $\eR<j_+<E_+(\slo)$.
+An arrival at $j_-$ is the first downward crossing from the
+opposite fold, and at $j_+$ the first upward crossing from the
+left fold. A passage runs from one such arrival to the next.
+
+\begin{lemma}\label{lem:itinerary}
+Suppose $S<\slo$. Either $|E|+|s-s_0|=o(1)$ uniformly on
+$\Lambda$, or $\Lambda$ contains a complete trajectory making
+alternating passages in both time directions. On the latter
+trajectory the observations at $j_-,j_+$ are respectively
+$\shi+o(1),\slo+o(1)$, and passage lengths are bounded above and
+away from zero. The same properties hold on its invariant closure.
+\end{lemma}
+\begin{proof}
+On $E\le a_-$ we have $\dot s\le-c+P_0$. Hence
+\eqref{eq:avgforward} bounds the length of any such interval.
+On $E\ge a_+$ we have $\dot s\ge c$. A visit to $E\le\eL$
+must therefore lead to an upward exit through $\eL$, with
+$s\le\slo$ there. Until the first subsequent visit to $a_-$,
+\eqref{eq:compress} gives $s\le\slo+O(\eps)$.
+On $[a_-,j_+]$ the minimum of $R-\slo$ is positive, so the
+field reaches $j_+$ within $O(\eta)$ by \eqref{eq:heat}.
+From $E\ge\eR$ the exit has $s\ge\shi$, and this persists
+until $a_+$ is reached. Since $R<\shi$ on $[j_-,a_+]$,
+the field reaches $j_-$ within $O(\eta)$ by $\dot s\ge-C$.
+The crossings are transverse. By \eqref{eq:slab} their
+observations differ by $\Delta s+o(1)$, giving the lower time
+bound by \eqref{eq:heat} and $\dot s\ge-C$. Taking time translates
+at successive arrivals and extracting limits of any finite number
+of adjacent passages proves the assertion in both directions.
+The same argument applies on the closure.
+
+If the entire set stays between the folds, follow a trajectory
+through its minimum $m$ of $E$, where $s=R(m)$. If $m\le-a$ for
+fixed small $a>0$, it reaches $m+a/2$ in bounded time since
+$\dot s\le-c_a+P_0$ up to that point. The observation is then
+at most $R(m)+O_a(\eps)$ by \eqref{eq:compress}. On
+$[m+a/2,\eR]$ the difference $R(E)-R(m)$ has a uniform positive
+lower bound. This gives a fast crossing of $\eR$, a contradiction.
+At a maximum $M\ge a$ use $\dot s\ge c_a$ up to $M-a/2$ and
+$R(E)<R(M)$ on $[\eL,M-a/2]$ to obtain a crossing of $\eL$.
+Thus $E=o(1)$. If $s$ were separated from $s_0$ by a fixed
+amount, $\dot s\ge-C$ would give a fixed interval of separation
+forward for large $s$ or backward for small $s$, contrary to the
+field equation.
+\end{proof}
+
+\subsection{Mass levels at and above the lower fold}
+When $S\ge\slo$, the derivative $\dot E$ at $\eL$ is strictly
+negative for $t>0$. The original trajectory eventually stays on
+one side, so $\Lambda$ lies strictly on that side by completeness.
+On the left, \eqref{eq:twosig} gives $s=S+o(1)$ uniformly.
+At both extrema $R(E)=s$, hence the entire set is near the left
+root at $S$. By \eqref{eq:tinyosc} it is a single equilibrium.
+
+On the right of $\eL$ the minimum of $E$ must be negative.
+Indeed there $\eta\ddot E=-\beta\dot s$, and $\dot s>0$ if
+$E\ge0$. Thus $S\ge s_0$ is impossible. For
+$\slo\le S<s_0$ a visit to $E\ge\eR$ would still yield a
+downward crossing of $\eL$ as in \lem{lem:itinerary}.
+Here $\dot s$ has a positive minimum on the part with
+$E\ge a_+$ by compactness at fixed parameters.
+On a set strictly between the folds, $s-R(E)=o(1)$ uniformly.
+In fact a gap of fixed magnitude would retain its sign and at
+least half that magnitude up to a fold in time $O(\eta)$, by
+monotonicity of $R$, \eqref{eq:heat} and $\dot s\ge-C$.
+
+At any observation value on $\Lambda$ there are points of both
+weak signs of $\dot s$. For an interior value take limits of
+upward and downward crossings of the original trajectory at
+arbitrarily late times, using \eqref{eq:sphysical}. At either
+extreme use completeness. At levels a fixed distance above $s_0$
+we would have $F>0$. At levels below $s_0$ separated from both
+$s_0$ and $S$, we have $F\le-c$ and \eqref{eq:sep} gives
+$\dot s<0$ since $d\ne0$. By connectedness, along any sequence
+of parameters tending to zero one can thus extract a subsequence
+on which the middle set approaches either the root at $S$ or
+$(0,s_0)$. At the root at $S$, \eqref{eq:tinyosc} again gives
+stationarity. We treat the neighbourhood of $(0,s_0)$ in
+Section~\ref{sec:bounds}.
+
+This also proves the equilibrium count in
+\thm{thm:classification}. Indeed for $S\ge\slo$ there is a
+root of $s-S-Q_\eps(-7E_-(s))=0$ between $S$ and $S+\rho$
+for every sufficiently small fixed $\rho>0$ and then small
+$\eps$. Here $E_-$ continues on $[\slo,\infty)$. The same
+holds on the middle branch if $S<s_0$. Both one-sided roots
+exist at $S=\slo$, and \eqref{eq:tinyosc} gives uniqueness
+on each side. The root of \eqref{eq:stroots} near $s_0$
+exists exactly in the range $S<s_0$. When $S<\slo$ the latter
+is the only possibility by \lem{lem:itinerary}.
+
+\subsection{Existence by a return on a convex set}\label{sub:exist}
+To obtain an actual circuit, we first allow nonsmooth initial
+profiles on a section. This avoids a lower bound on the inverse
+slope in the fixed point construction. In particular the estimate
+\eqref{eq:avgforward} suffices even when the centre is observed.
+
+\begin{proposition}\label{prop:exist}
+For $S<\slo$ and sufficiently small $\eps,\eta>0$, a regular
+periodic solution exists with one circuit per least period.
+\end{proposition}
+\begin{proof}
+We construct a compact convex set of data at the left arrival,
+then verify that one circuit gives a continuous self-map.
+
+\step{1}{Data at the section}
+Use $E=j_-$ and $s\in[\shi-\rho,\shi+\rho]$ with fixed small
+$\rho>0$ such that $\slo-2\rho>S$. For
+$u\in L^1((0,1),\wgt\dd y)$ with zero $\wgt$ moment put
+\[
+ X_{u,r}(y)=\int_0^y u(v)\dd v+ry,\qquad
+ H(u,r)=S+2\int_0^1(X_{u,r}(y)-|d|)_+\dd y.
+\]
+There is a unique real $r=r(u,s)$ with $H(u,r)=s$.
+Indeed $H$ is continuous, tends to $S$ at $-\infty$, tends
+to infinity at $+\infty$ and increases strictly once above $S$.
+These facts follow from the $L^1(\dd y)$ bound on the primitive
+by $\int\wgt|u|$ and from positivity of $y$ on $(0,1)$.
+In particular $r$ is continuous by bracketing. It is concave
+in $(u,s)$ since its hypograph is $H(u,r)\le s$ and $H$ is
+jointly convex.
+
+Let $\mathcal K$ consist of the specified $(u,s)$ with
+\[
+ u\ \text{nondecreasing},\qquad
+ u+r(u,s)\ge0,\qquad u\le C/B
+ \quad\text{almost everywhere}.
+\]
+This set is convex by concavity of $r$ and contains the data
+with $u=0$. For $v=u+r\ge0$, $X_{u,r}\ge0$ and
+$2\int_0^1 X_{u,r}=r$. Thus
+\[
+ s-S\le r\le s-S+2|d|.
+\]
+Consequently $u$ is uniformly bounded below. Monotone subsequence
+selection on compact intervals and domination by $C/B+C'$ in the
+weighted integral give compactness, using continuity of $r$ to
+pass to the constraints. Take $C$ large enough for the forward
+comparison in \eqref{eq:upper} on a slightly larger
+strip than $\slo-2\rho\le s\le\shi+2\rho$.
+The nondecreasing $X_{u,r}$ determines the initial centred $m$
+on $x>0$ as the length of $\{y\in(0,1): X_{u,r}(y)\le x\}$.
+Extend by oddness and use $n(d+x)=(1+m(x))/2$. This gives a
+physical density of mass $-d$ relative to the step, with
+observation $s$ by integration in the opposite order. It is
+continuous as a function of $(u,s)$ in the $L^1$ metric. In fact
+the distance between two such densities equals
+$\int_0^1|X_1-X_2|\dd y$ by measuring the area between the graphs.
+
+\step{2}{Bounds up to return}
+For positive time the solution has \eqref{eq:rigid}, and
+$v(t,y)\le r(t)+C/B(y)$ as long as the observation stays in
+the indicated strip. To justify this also for the limiting data,
+extend the initial $v$ to the left of zero by its right limit
+there. Average $v(y-l)$ with a smooth nonnegative kernel of integral
+one supported in $1/(2j)<l<1/j$ and add $1/(jB(y))$.
+The resulting $v_j$ are positive, smooth, even on reflection,
+nondecreasing and bounded by $v+1/(jB)$ almost everywhere.
+The corresponding $r_j=2\int\wgt v_j$ tend to $r$ by dominated
+convergence. These smooth inverse profiles give smooth physical
+data with exponential tails, concave on the right, and initial
+bound $v_j\le r_j+(C+o(1))/B$. The forward comparison applies
+with that constant, taking a slightly enlarged strip for the
+approximation. The physical solutions converge by the finite-time
+$L^1$ estimates of Section~\ref{sub:evolution}, with spatial
+derivatives on every compact positive-time subinterval.
+Monotonicity and concavity pass to the limit, and strict positivity
+of the derivative follows from the positive kernel over any
+preceding positive interval. Thus the inverse bounds pass locally
+on $[0,1)$ as well.
+For these initial data the solution stays in the strip. Indeed, the excursion argument
+for \eqref{eq:slab} applies starting at the levels
+$\shi+\rho,\slo-\rho$. The field is bounded there by its equation
+and the initial value. Hence \eqref{eq:sep} and \eqref{eq:avgforward}
+hold up to every arrival, the latter by passage to the initial
+time from positive times. The proof of \lem{lem:itinerary} now
+gives a passage from $j_-$ to $j_+$ and back, both of bounded
+duration. At the two arrivals $s$ is respectively
+$\slo+o(1)$ and $\shi+o(1)$. For example, the upper bound on
+the first arrival follows from the exit through $\eL$ and
+\eqref{eq:compress}. For the lower bound use the forward
+excursion estimate below $\slo-\rho'$ for every fixed
+$\rho'>0$. The upper excursion estimate with $\rho'$ applies
+after this first arrival. In particular both passages take a
+positive minimum time.
+
+\step{3}{The fixed point}
+The new observation lies in the initial interval and
+\eqref{eq:upper} gives the same shape constraint. Hence the
+return maps $\mathcal K$ to itself. It is continuous since the
+first hits of the opposite sections are transverse with the
+specified orientations. Smoothing gives local convergence of the
+inverse derivatives on $[0,1)$ and the common bound on
+$\omega|u|$ gives convergence in the shape norm. By the Schauder
+fixed point theorem there is a fixed point, regular by smoothing.
+Each crossing of $E=0$ occurs during a fast passage from $a_-$
+to $j_+$ or $a_+$ to $j_-$. The field is strictly monotone
+during either passage. Thus the period is least.
+\end{proof}

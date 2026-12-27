@@ -1,0 +1,521 @@
+\section{Uniqueness for the full sequence of returns}\label{sec:return}
+We return to the original positive parameters.
+Two solutions can reach the same field value at different times,
+especially near a jump. We match their passages using the
+observation during landing and the field through the fold.
+The shape difference at these matched times solves a forced
+linear parabolic equation. Its decay for zero forcing will
+ensure compactness even after division by the size of the
+difference.
+
+\subsection{A positive evolution with a trace term}
+For $0<\alpha<1$ define
+\[
+ \|w\|_\alpha=N_\alpha(w)+
+       \sup_{0\le y<1}\wgt^\alpha |B w|.
+\]
+In particular this norm bounds the uniform norm on $[0,1/2]$.
+Consider the linear equation
+\begin{equation}\label{eq:reset}
+ w_\tau=(D w)_{yy}+2(Dw)(0)+j,\qquad (D w)_y(0)=0 .
+\end{equation}
+Assume $D=B^2 a(\tau,\xi)$ with $a$ even, uniformly positive and
+bounded, with bounded first two spatial derivatives. Piecewise
+continuous time dependence suffices. The constants in the following
+estimate use just these bounds and $\alpha$.
+
+\begin{lemma}\label{lem:mix}
+On the space $\int_0^1\wgt w=0$ the evolution of \eqref{eq:reset}
+satisfies, for sources of zero $\wgt$ moment,
+\begin{equation}\label{eq:mix}
+ \|w(\tau)\|_\alpha\le C e^{-\gamma(\tau-\sigma)}
+       \|w(\sigma)\|_\alpha+
+ C\int_\sigma^\tau e^{-\gamma(\tau-l)}\|j(l)\|_\alpha\dd l
+\end{equation}
+with some $\gamma>0$. The evolution is taken on the whole $\xi$ axis
+by even reflection.
+\end{lemma}
+
+\begin{proof}
+We first prove local bounds, then combine a weighted estimate
+at infinity with cancellation on compact intervals.
+
+\step{1}{Local bounds and conservation}
+For $h=B w$ the homogeneous equation becomes
+\begin{equation}\label{eq:hlin}
+ h_\tau=\p_\xi\big[a h_\xi+(a_\xi-2ya)h\big]
+              +2B a(\tau,0) h(\tau,0).
+\end{equation}
+Let $\Gamma(\tau,\xi,\sigma,\zeta)$ be the kernel of the divergence
+part on the line and put $l=\tau-\sigma$. The Gaussian bounds used after
+\eqref{eq:harris} apply with $j=1$, since $a$ is uniformly
+elliptic and the divergence term has bounded drift.
+On the half-line we add the reflected kernel.
+The integral formula with the last term in \eqref{eq:hlin} gives a
+scalar Volterra equation at zero. Its kernel is bounded on these time
+intervals, since the Gaussian integral against $B$ is bounded.
+Iteration defines a positive evolution dominating the local kernel.
+Using
+$\wgt(\tanh\xi)^{-1}\le C e^{2|\xi|}$ gives
+\begin{equation}\label{eq:trace}
+ |h(\sigma+l,0)|\le C l^{-1/2}N_1(w(\sigma)),\qquad 0<l\le2 .
+\end{equation}
+Indeed the local kernel gives this bound and convolution with the
+bounded Volterra kernel preserves it. Since the ratios of the weights
+at two points are bounded by exponentials of their distance, the same
+formula gives
+\begin{equation}\label{eq:smoothing}
+ \begin{aligned}
+ \|w(\sigma+l)\|_\alpha&\le C\|w(\sigma)\|_\alpha &&(0\le l\le2),\\
+ \|w(\sigma+1)\|_\alpha&\le C N_\alpha(w(\sigma)).
+ \end{aligned}
+\end{equation}
+Here $N_\alpha(w)=\int_0^\infty\wgt^\alpha|h|\dd\xi$.
+
+The moment $\int\wgt w$ is conserved. For smooth data this follows
+by testing the local term with $\wgt$, which gives $-(Dw)(0)$,
+and using $2\int\wgt=1$. With general weighted data one can cut off
+at $\xi=L$ with a smooth cutoff of width one. After integration by
+parts the error is bounded by a constant times the integral of
+$\wgt |h|$ over the cutoff strip. The claimed identity follows by
+dominated convergence in time from the local bounds. Thus positivity
+gives $N_1(w(\tau))\le N_1(w(\sigma))$ for signed data.
+
+\step{2}{A weight for escape from the ends}
+The same cutoff argument with $\wgt^\alpha$ gives, for nonnegative
+solutions,
+\[
+ \frac{\dd}{\dd\tau}N_\alpha\le -kN_\alpha+C h(\tau,0),
+ \qquad k=\alpha(1-\alpha)\inf a>0 .
+\]
+The negative term uses $B\ge\wgt$. Apply this to the evolution
+of the absolute value of the initial data and use \eqref{eq:trace}.
+For evolution $S$ over any unit interval,
+\begin{equation}\label{eq:drift}
+ N_\alpha(Sw)\le q N_\alpha(w)+C_1 N_1(w),\qquad q=e^{-k}<1 .
+\end{equation}
+
+\step{3}{Uniform cancellation}
+Choose $K>2C_1/(1-q)+2$. If $N_\alpha(w)\le K N_1(w)$ and
+$\int\wgt w=0$, a fixed compact interval in $\xi$ contains at least
+$N_1(w)/4$ of each sign in the $\wgt$ measure. This follows from
+$\wgt^{1-\alpha}\to0$ at infinity. The Gaussian lower bound on this
+interval and on $0\le\xi\le1$ at terminal time gives
+$N_1(Sw)\le(1-\theta)N_1(w)$ with $\theta>0$ independent of the
+starting time. In this case \eqref{eq:drift} yields strict contraction
+in $N_1+\lambda N_\alpha$ for $0<\lambda C_1<\theta/2$.
+If $N_\alpha>K N_1$, \eqref{eq:drift} already decreases $N_\alpha$
+by a fixed fraction and $N_1$ cannot increase. Both fractions are
+uniform in the combined norm. Iteration and \eqref{eq:smoothing}
+give the homogeneous bound in \eqref{eq:mix}. Variation of constants
+gives the assertion with $j$.
+\end{proof}
+
+For an infinitesimal variation at fixed $d$, differentiate
+$s-S=2\int_z^1(X-|d|)\dd y$ and $X(z)=|d|$ in \eqref{eq:observe}.
+The lower limit contributes zero to $\delta s$.
+Using $\int_0^1\omega\,\delta u=0$, we obtain
+\begin{equation}\label{eq:obsvariation}
+ \delta s=B(z)\delta r-2\int_0^z(z-y)\delta u(y)\dd y,\qquad
+ \delta z=-p(z)\int_0^z(\delta u+\delta r)\dd y .
+\end{equation}
+From now on $\delta$ may also denote a finite difference
+(second value minus first). On alternating trajectories both
+types of variation satisfy
+\begin{equation}\label{eq:obsbounds}
+ |\delta r|+|\delta z|+|\delta(p(z))|
+    \le C(|\delta s|+\|\delta u\|_{3/4}) .
+\end{equation}
+Indeed, for finite differences integrate \eqref{eq:obsvariation}
+along $v_\sigma=v_1+\sigma(v_2-v_1)$, $0\le\sigma\le1$.
+By \eqref{eq:both} the crossings satisfy $0\le z_\sigma\le z_*<1$
+uniformly. Since $r$ is linear in $v$, the coefficient
+of $\delta r$ in $\delta s$ is $\int_0^1 B(z_\sigma)\dd\sigma$,
+bounded away from zero. On $[0,z_*]$ the integrals involving
+$\delta u$ are bounded by $C\|\delta u\|_{3/4}$.
+The bound on $\delta(p(z))$ now follows from \lem{lem:spatial}.
+
+\subsection{Arrival sections and clocks}\label{sub:clock}
+The local scales of passage through a quadratic fold are classical
+\cite[Theorem~2.1 and \S2.8]{ks}. Here the comparison must control
+the ratio of elapsed times for two different shape histories.
+Use $i=-1,+1$ for the two branches, starting at $E=j_i$.
+On one passage write
+\begin{equation}\label{eq:charts}
+ \begin{gathered}
+ x=-iE,\qquad Z=i s,\qquad \mathcal R(x)=iR(-ix),\\
+ \eta\dot x=\beta(Z-\mathcal R(x)),\qquad
+ \dot Z=V=i[B(z)F+2\eps p(z)] .
+ \end{gathered}
+\end{equation}
+The field coordinate $x$ at arrival is $x_j=-ij_i$, to the left
+of the local maximum of $\mathcal R$ at $x_f=-ie_i$, where
+$e_-=\eL$ and $e_+=\eR$.
+Choose a fixed $x_a\in(x_j,x_f)$. On landing, from $x_j$ to the
+first subsequent $x_a$, $V$ is positive and bounded away from zero
+by \eqref{eq:both}. Write $Z_i^{\rm in}$ for the value of $Z$ at
+arrival and $Z_i^{\rm out}$ for its value at this first hit of $x_a$.
+The landing clock is
+\begin{equation}\label{eq:landing}
+ 0\le\theta\le1,\qquad
+ Z=Z_i^{\rm in}+L\theta,\qquad L=Z_i^{\rm out}-Z_i^{\rm in},
+ \qquad \frac{\dd t}{\dd\theta}=\frac L V .
+\end{equation}
+After landing, use $x$ increasing from $x_a$ to $x_b=-ij_{-i}$, with
+$\dd t/\dd x=\eta/(\beta(Z-\mathcal R(x)))$.
+At the next entry $j_{-i}$ we reverse the sign convention for $Z$.
+We need both clocks because $x$ first decreases on landing,
+whereas $Z$ can decrease during the jump
+(Figure~\ref{fig:clocks}). We prove below that each clock has
+positive speed on its own part of the passage.
+
+\input{figures/clocks}
+
+\begin{lemma}\label{lem:clocks}
+For the complete alternating trajectories under consideration, each passage
+has duration bounded above and away from zero. Match two such passages
+by \eqref{eq:landing} and then by $x$. Set
+\[
+ q=|\delta Z_i^{\rm in}|,\qquad
+ W_*=\sup_{\rm passage}\|u_1(t)-u_2(\hat t(t))\|_{3/4} .
+\]
+For sufficiently small parameters the estimates are
+\begin{align}
+ |\delta Z_i^{\rm out}|&\le C\eta(q+W_*),\label{eq:exitclock}\\
+ \sup_{\rm passage}(|\delta r|+|1-\dd\hat t/\dd t|)
+    &\le C(q+W_*),\label{eq:relative}\\
+ q_{\rm next}&\le C\eta^{2/3}(q+W_*) .\label{eq:disentry}
+\end{align}
+The constants are independent of the ratio of the parameters. The
+estimates also hold for the linear variations of the clocks and paths.
+\end{lemma}
+
+\begin{proof}
+We treat landing first. The second part of the proof controls the
+relative error of a small denominator at the fold.
+
+\step{1}{Landing}
+The field stays in a fixed compact interval to the left of $x_f$
+with $\mathcal R'\ge c>0$ until $x_a$. Indeed $Z$ increases,
+the entry level is separated below $\mathcal R(x_j)$ and the vector
+field points to the right at a fixed lower endpoint. For
+$H=Z-\mathcal R(x)$ one has
+$\dot H=V-\mathcal R'\beta H/\eta$.
+Since $V\ge c>0$, after any fixed positive time in this region
+$c\eta\le H\le C\eta$. Thus $x$ reaches $x_a$ in bounded time.
+It reverses direction exactly once, since $H$ starts negative
+and $\dot H=V>0$ at each zero. Before $x$ reaches $x_a$,
+$Z$ must increase by at least $\mathcal R(x_a)-Z_i^{\rm in}>0$.
+Hence $L$ is bounded
+above and away from zero and $c\eta\le H(x_a)\le C\eta$.
+These estimates also give
+\begin{equation}\label{eq:layer}
+ |H(\theta)|\le C(e^{-c\theta/\eta}+\eta).
+\end{equation}
+
+In the normalized clock $\eta x_\theta=B_1 H$ with
+$B_1=L\beta/V$ bounded above and away from zero. To avoid subscripts
+on $B_1$ write $b_1,b_2$ for its two values. Then
+\begin{equation}\label{eq:landcomp}
+ \eta(\delta x)_\theta=-b_1 a_1\delta x+
+ b_1[(1-\theta)\delta Z_i^{\rm in}+\theta\delta Z_i^{\rm out}]
+ +(b_2-b_1)H_2 ,
+\end{equation}
+where $a_1$ is the divided difference of $\mathcal R$ and is bounded
+above and below by positive constants. With $q'=|\delta Z_i^{\rm out}|$,
+\[
+ |b_1-b_2|\le C(|\delta x|+q+q'+W_*)
+\]
+by \eqref{eq:obsbounds}. Since the term $C|H_2||\delta x|$ can be
+included in the scalar growth bound, the comparison kernel is at most
+$C e^{-c(\theta-\theta')/\eta}$ by \eqref{eq:layer}. With
+$\delta x(0)=0$ this gives
+$\sup|\delta x|\le C(q+q'+W_*)$.
+
+At $\theta=1$, $\delta x=0$ as well. Integrate \eqref{eq:landcomp}
+using just $-b_1 a_1$ as homogeneous coefficient. The coefficient
+of $\delta Z_i^{\rm out}$ is at least a fixed positive constant by
+integration over $[1-\eta,1]$. The coefficient of
+$\delta Z_i^{\rm in}$ is $O(\eta)$, and the last term has size
+$O(\eta)(q+q'+W_*)$ by \eqref{eq:layer}. Absorption yields
+\eqref{eq:exitclock}. The formula $L/V$ and \eqref{eq:obsbounds}
+now give \eqref{eq:relative} on landing.
+
+\step{2}{The fold and the jump}
+Until a fixed short distance beyond the fold we have $V\ge c>0$,
+so $H$ stays positive and
+\begin{equation}\label{eq:Hfold}
+ H_x=\frac{\eta v_1}{H}-\mathcal R'(x),\qquad
+ v_1=V/\beta\asymp1 .
+\end{equation}
+For some fixed small $l_0>0$ one has
+\begin{equation}\label{eq:foldscales}
+ H\asymp
+ \begin{cases}
+ \eta/(x_f-x+\eta^{1/3}) & x_a\le x\le x_f,\\
+ \eta^{2/3}+(x-x_f)^2 & x_f\le x\le x_f+l_0.
+ \end{cases}
+\end{equation}
+On the first interval compare with
+$K\eta/(x_f-x+\eta^{1/3})$. Its derivative is
+$K\eta/(x_f-x+\eta^{1/3})^2$ and the right side of \eqref{eq:Hfold}
+at that value is $v_1(x_f-x+\eta^{1/3})/K-\mathcal R'(x)$.
+Since $\mathcal R'(x)\asymp x_f-x$, small and large $K$ give lower
+and upper solutions, separating $x_f-x\le\eta^{1/3}$ and its complement
+for the upper bound. Beyond the fold integrate first the lower bound
+$H_x\ge c(x-x_f)$, then the upper bound
+$H_x\le C(\eta^{1/3}+x-x_f)$. On $[x_f+l_0,x_b]$ the gap
+$\mathcal R(x_f)-\mathcal R(x)$ has a positive minimum. At $x_f+l_0$,
+$Z=\mathcal R(x_f)+O(\eta^{2/3})$ by integrating $\eta v_1/H$
+from the fold. Continuation therefore gives $H\ge c_{l_0}>0$ and
+$Z=\mathcal R(x_f)+O(\eta^{2/3})$ on the last interval, including
+the region where $V$ changes sign. These bounds prove the asserted
+clock properties and the upper bound on time.
+
+For the comparison write $v_{1,j}$ for $V/\beta$ on path $j$.
+Up to $x_f+l_0$,
+\[
+ (\delta H)_x=-\frac{\eta v_{1,1}}{H_1 H_2}\delta H+
+          \frac{\eta}{H_2}(v_{1,2}-v_{1,1}),\qquad
+ |v_{1,1}-v_{1,2}|\le C(|\delta H|+W_*).
+\]
+On decreasing $l_0$, the first term absorbs the part proportional to
+$|\delta H|$ in the second term. For any $x$ in this range,
+$\sup_{x_a\le y\le x}H_1(y)\le C H_1(x)$ by \eqref{eq:foldscales}.
+Variation of constants thus gives
+\begin{equation}\label{eq:relh}
+ |\delta H(x)|\le|\delta Z_i^{\rm out}|+
+                C H_1(x)W_* .
+\end{equation}
+Indeed, the inhomogeneity is bounded by a constant times
+$W_*\sup_{y\le x}H_1(y)$ times the damping coefficient.
+On the remaining fixed interval the difference inequality has
+coefficients $O_{l_0}(\eta)$ since the gap is positive. Using
+$H_j\ge c\eta$, \eqref{eq:exitclock} and \eqref{eq:relh} in the ratio
+of the two clocks proves \eqref{eq:relative}.
+To obtain \eqref{eq:disentry}, \eqref{eq:relh} gives the
+required order at $x_f$. From there to $x_f+l_0$ keep the
+nonpositive homogeneous coefficient in the inequality for
+$|\delta H|$. The remaining source $C\eta W_*/H_2$ integrates
+to at most $C\eta^{2/3}W_*$ by \eqref{eq:foldscales}. The last
+interval costs $O(\eta)(q+W_*)$.
+
+The same differential inequalities hold upon differentiation, using
+\eqref{eq:obsvariation}. Each event is transverse for fixed positive
+parameters, by the bounds just obtained. Thus the endpoint constraints
+used in \eqref{eq:landcomp} also hold for variations.
+\end{proof}
+
+\subsection{Compactness of normalized differences}
+Compare the second trajectory at $\hat t(t)$ with the first
+at $t$ and put $\lambda=\dd\hat t/\dd t-1$. For the linear equation
+let $\lambda$ be the variation of clock speed at the identity.
+At each arrival the field variation is zero.
+By \eqref{eq:shape}, $w=\delta u$ satisfies \eqref{eq:reset}
+in $\tau=\eps t$ with
+\begin{equation}\label{eq:forcing}
+ D=\frac1{v_1v_2},\qquad
+ j=\delta r\,(D_{yy}+2D(0))+\lambda\cL_{r_2}(u_2).
+\end{equation}
+In a variation the two base profiles agree. The sources have
+zero $\omega$ moment by integration by parts and \eqref{eq:shape}.
+At this stage all comparisons are within the symmetric class.
+A matched variation solves the linearizations of \eqref{eq:inverse}
+and \eqref{eq:charts} in the specified clocks and satisfies
+\eqref{eq:obsvariation}. It is continuous across clock changes, with
+zero $\omega$ moment for $\delta u$. We require smoothness locally
+in space and the integral evolution of \eqref{eq:reset} on each
+finite interval. The latter is automatic in the growth class below
+by the kernel formula and uniqueness by exponential barriers.
+
+\begin{proposition}\label{prop:discomp}
+For all sufficiently small $\eps,\eta>0$ at fixed $d$, any two
+complete alternating trajectories agree up to time translation.
+Along a periodic solution of one circuit there is no nonzero
+matched variation on an infinite sequence of past passages ending
+at an arrival with bounded $\|\delta u\|_{3/4}$ and bounded arrival
+variations of $s$.
+\end{proposition}
+
+\begin{proof}
+Suppose either assertion fails along a sequence tending to the
+origin in parameter space. We give estimates for both cases
+together. After normalization we will extract a nonzero solution
+of \eqref{eq:pastdis}.
+
+\step{1}{Estimates on each turn}
+In the finite difference case match the passages in order after
+choosing two left arrivals. In the linear case take the infinite
+past ending at the specified arrival.
+Denote by $D_*$ the supremum of $\|\delta u\|_{3/4}$ on all
+matched passages, through a terminal arrival in the linear case.
+This is finite at each fixed parameter pair. Iteration of \eqref{eq:disentry} from the
+past gives $\sup q\le C\eta^{2/3}D_*$. Thus $D_*>0$ for any
+counterexample and
+\begin{equation}\label{eq:disnorm}
+ |\delta r|+|\lambda|+|\delta s|+|\delta E|\le C D_* .
+\end{equation}
+In the finite case the two shapes approach the same stationary
+limit by \lem{lem:averagedlimit} and \prop{prop:limits},
+uniformly over all turns. Indeed any choice of translated times
+has the same limit, and the bound $B|u|\le C$ gives uniform
+smallness of the tail of the norm in $\|\cdot\|_{3/4}$.
+Consequently $D_*\to0$ in that case.
+
+On closed regular portions of the arcs, away from their initial
+layers and terminal folds,
+\begin{equation}\label{eq:dsweak}
+ |\delta s|+|\delta E|=o(D_*).
+\end{equation}
+On landing this follows from the bound on $q$,
+\eqref{eq:exitclock} and the convolution in \eqref{eq:landcomp}
+using \eqref{eq:layer}. More explicitly the contribution of
+the last term is bounded by $CD_*(e^{-c\theta/\eta}+\eta)$,
+decreasing $c$ if necessary. In the field clock $\delta E=0$
+and \eqref{eq:relh} gives $O(\eta)D_*$ on such portions.
+As the omitted observation neighbourhoods at the ends shrink,
+the upper limit of the omitted time per turn tends to zero by
+the velocity bounds, \eqref{eq:layer} and \eqref{eq:foldscales}.
+
+\step{2}{Compactness after normalization}
+Put $g=\delta u/D_*$ and $h=\delta M_1/D_*$. In time
+$\tau=\eps t$ the equation for $g$ is \eqref{eq:reset}
+with the coefficient of \eqref{eq:forcing} and its source divided by
+$D_*$. By \eqref{eq:disnorm} and \lem{lem:spatial}, $B$ times
+this normalized source has bounded $\xi$ derivatives of all
+fixed orders, uniformly also through a change of clocks with
+one-sided values. In particular its $\|\cdot\|_{1/4}$ norm
+is bounded. Integrating from the past by \lem{lem:mix} gives
+\begin{equation}\label{eq:disstrong}
+ \sup\|g\|_{1/4}\le C .
+\end{equation}
+To see this when the stronger norm was not assumed finite, first
+let the homogeneous term tend to zero in $\|\cdot\|_{3/4}$.
+The remaining integral converges in $\|\cdot\|_{1/4}$ by the
+same estimate there, hence represents the same solution.
+The source has zero moment by the shape equations. The evolution
+in these two norms agrees on their intersection by the kernel
+formula.
+
+Apply the local energy estimate in \eqref{eq:cell} on preceding
+unit intervals to $Bg$ in \eqref{eq:hlin}. Its weighted
+$L^2$ norm with the local exponential cutoff in that proof is
+bounded by \eqref{eq:disstrong} on each fixed compact set of
+centres. The trace is bounded and so are the spatial derivatives
+of the weighted source. This gives uniform bounds on all local
+spatial derivatives and hence, by the equation, on their time
+derivatives on open passages. The solutions are continuous across
+clock changes. Thus locally convergent subsequences in all fixed
+spatial orders also converge in $\|\cdot\|_{3/4}$, since in
+that norm the tail on $y>l$ is bounded by $C(1-l)^{1/2}$ using
+\eqref{eq:disstrong}. Choose a time with $\|g\|_{3/4}\ge1/2$
+and translate it to $\tau=0$. Extract on the entire past. We
+obtain a nonzero limit at zero. The potential
+\[
+ h(y)=\frac2{B(y)}\int_y^1\int_0^v g(l)\dd l\dd v
+\]
+converges locally with all fixed spatial derivatives as well.
+It has $h(0)=0$ by the moment and
+$|h|\le C B^{-1/4}$ by \eqref{eq:disstrong}. Its limit cannot
+vanish identically by \eqref{eq:potdyn}.
+
+\step{3}{Variation of the time distribution}
+We show that the limiting $h$ satisfies \eqref{eq:pastdis}.
+Only the variation of the clock needs a weak limit. In the
+notation of \eqref{eq:potentialobs}, on each turn freeze the
+first shape and $h$ at entry. For turns meeting the chosen
+terminal time we may discard the final incomplete interval.
+Write $D_M$ for differentiation in $M_1$ at fixed $s$. On
+the regular portions in \eqref{eq:dsweak} the following
+estimates hold for the instantaneous values, locally in space,
+\begin{equation}\label{eq:freezed}
+ \begin{gathered}
+ \frac{\delta r}{D_*}=-h_s+o(1),\qquad
+ \frac{\delta P}{D_*}=D_M P_s h+o(1),\\
+ \frac{\delta\dot s}{D_*}
+    = F(E_i(s))D_M B(z_s)h+o(1).
+ \end{gathered}
+\end{equation}
+In the last expression $\delta\dot s$ means the difference
+or variation of the physical velocities before multiplying
+by the clock factor. For the first two estimates use
+\eqref{eq:potentialobs}, \eqref{eq:dsweak} and local compactness.
+For the last one use $\dot s=B(z)F+2\eps p(z)$ and the same
+estimates. The errors in freezing the normalized shapes over one
+turn tend to zero by Step 2 and the $O(\eps)$ duration in
+diffusion time. Smooth differentiation of the crossing on a fixed
+compact interval justifies the finite expansions because
+$D_*\to0$ there.
+
+Let $V_0(s)=B(z_s)F(E_i(s))$ on a closed regular portion.
+It is separated from zero there. In first physical time we have
+\[
+ \frac{\dd}{\dd t}\frac{\delta s}{D_*}
+  =\frac{\delta\dot s}{D_*}+\frac{\lambda}{D_*}(V_0(s)+o(1)).
+\]
+This identity follows by the chain rule, using the second
+physical velocity for the multiplier in a finite difference.
+Test it against a smooth function of $s$ divided by $V_0(s)$.
+By \eqref{eq:dsweak} the integrated derivative contributes
+$o(1)$, including the endpoint terms. The test and its first
+derivative in $s$ may range over bounded sets on this portion
+since $|\dot s|\le C$. Thus in integrals on one turn against
+such tests we can replace
+\begin{equation}\label{eq:clockdensity}
+ \lambda/D_*\quad\text{by}\quad
+ -\frac{D_M B(z_s)h}{B(z_s)}
+            =\frac{D_M(r_s^0)'h}{(r_s^0)'}
+\end{equation}
+up to $o(1)$. The omitted times give a vanishing error upon
+taking the limits in Step 1, by \eqref{eq:disnorm} and uniform
+local bounds. This proves the substitution also for the tests
+$P_s(y)-P_s(0)$.
+
+Finally write $\mathcal C f=f-f(0)$ in space. Equation
+\eqref{eq:potdyn} for the normalized difference reads
+\[
+ h_\tau=2\mathcal C\left(\frac{\delta P}{D_*}
+                     +\frac{\lambda}{D_*}P_2\right),
+\]
+where $P_2$ is the second pressure ratio or the base one for a
+variation. By \eqref{eq:freezed}--\eqref{eq:clockdensity} and
+the argument of \lem{lem:averagedlimit}, its integrated limit per
+unit diffusion time is
+\[
+ \frac{2}{\mathcal T(M_1)}\mathcal C D_M
+       \left(\int_{\slo}^{\shi} w(s)(r_s^0)' P_s\dd s\right)h .
+\]
+The missing derivative of the denominator in
+\eqref{eq:averagedpotential} would multiply
+$\mathcal C\overline P=0$ since the limiting shape is stationary.
+Thus this is exactly $\mathcal C\mathcal B_{M_1}h$. Integration
+on compact time intervals gives \eqref{eq:pastdis}.
+By \eqref{eq:disstrong}, $|g|\le C B^{-5/4}$, and
+\eqref{eq:Kg} holds by Fubini's theorem. This contradicts
+\prop{prop:limits}.
+\end{proof}
+
+In particular comparison with the orbit of \prop{prop:exist}
+identifies every complete alternating trajectory with it after
+translation in time. This excludes returns of any higher order.
+Every periodic solution is its own limit set. A nonconstant one
+therefore coincides with this orbit by \lem{lem:itinerary} and
+\lem{lem:middlefixed}.
+
+\paragraph{The limiting period.}
+Write $M_1^d$ for the common stationary limit of
+\prop{prop:limits}, and $z_s^d$ for its crossing in
+\eqref{eq:potentialobs}. For the least period of the periodic
+solution we have
+\begin{equation}\label{eq:limitperiod}
+ \lim_{\eps,\eta\to0} T_{\eps,\eta}
+       =\mathcal T(M_1^d)
+       =\int_{\slo}^{\shi}\frac{w(s)}{1-(z_s^d)^2}\dd s .
+\end{equation}
+Indeed the entry shapes converge locally with their spatial
+derivatives by \lem{lem:averagedlimit} and uniqueness of the
+limit. The crossing is continuous in this topology, uniformly
+separated from $1$ at fixed mass. The one-turn estimate in
+the proof of \lem{lem:averagedlimit} therefore gives
+\eqref{eq:limitperiod}. For $d=0$ the integral is simply
+$\int_{\slo}^{\shi}w(s)\dd s$.

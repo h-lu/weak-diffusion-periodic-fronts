@@ -1,0 +1,193 @@
+\section{The evolution over many passages}\label{sec:limits}
+Assume henceforth $S<\slo$. The duration of one circuit in
+diffusion time $\tau=\eps t$ is of order $\eps$. A periodic
+solution with a growing number of circuits could therefore
+have a nonstationary limit on this time scale. We derive the
+equation for such limits and its linearization. The time spent
+at each observation depends on the shape when $d\ne0$.
+
+\subsection{A primitive of the inverse profile}
+For a complete alternating trajectory put $P=p/B$ and use
+$\xi=\operatorname{arctanh}y$ as in Section~\ref{sec:bounds}.
+Define
+\begin{equation}\label{eq:potential}
+ W(t,y)=\frac2{B(y)}\int_y^1 X(t,u)\dd u,\qquad
+ M_1=W-r,\qquad \mathcal L_0=\p_{\xi\xi}-2y\p_\xi .
+\end{equation}
+We use $y$ or $\xi$ as the argument, indicating evaluations at a
+density level by $y$. From $(BW)_y=-2X$ we have in time $\tau=\eps t$
+\begin{equation}\label{eq:potdyn}
+ M_1(0)=0,\qquad u=M_1-\frac{\mathcal L_0 M_1}{2B},\qquad
+ (M_1)_\tau=2\big(P(t,y)-P(t,0)\big).
+\end{equation}
+Here $M_1(0)$ is a spatial value. In fact $W_t=F+2\eps P$
+by \eqref{eq:inverse}. The identity follows also by subtracting
+the integral from zero to $y$ from $r/2$, so no derivative at the
+infinite end is required. We have $|M_1|\le C(1+|\xi|)$ by
+\eqref{eq:both}. All fixed spatial derivatives on compact intervals
+are bounded and the time derivative in \eqref{eq:potdyn} has
+bounded spatial derivatives, by \lem{lem:spatial}.
+
+For a frozen $M_1$ let $r_s^0=r(u,s)$ and $z_s$ be the crossing
+of $X(y)=\int_0^y(u+r_s^0)$ with $|d|$.
+Use a prime on $r_s^0$ for differentiation in $s$.
+Introduce the frozen values
+\begin{equation}\label{eq:potentialobs}
+ \begin{split}
+ s-S&=\max_{0\le y<1}\{B(y)(M_1(y)+r_s^0)-2(1-y)|d|\},\\
+ (r_s^0)'&=1/B(z_s),\qquad
+ P_s(y)=\frac1{B(y)(u(y)+r_s^0)} .
+ \end{split}
+\end{equation}
+The maximum represents $2\int_{z_s}^1(X-|d|)$ and is attained
+uniquely at $z_s$. For $d=0$ we have $z_s=0$ and $r_s^0=s$.
+For every $s\in[\slo,\shi]$, $u+r_s^0\asymp1/B$ by the
+lower bound on $v_l$ in Section~\ref{sec:bounds} and the
+monotonicity of $r_s^0$. Also $\xi_s=\operatorname{arctanh}z_s$
+stays in a compact set. These estimates persist for limits and
+linear interpolations of two potentials. Indeed $u$ depends
+linearly on $M_1$, $r_s^0$ is concave in $u$ by the construction
+of \prop{prop:exist}, and its upper bound follows from
+$u\ge-C$ and the observation constraint. The moment passes
+to limits by domination. All these bounds hold on a fixed small
+extension of the observation interval.
+
+Figure~\ref{fig:observation} illustrates the motion of $z_s$.
+For example, let $\sigma=\slo/(2\log 10)$, $d=-\sigma\log 3$,
+$X_{\rm l}(y)=\sigma\operatorname{arctanh}y$. Then
+\eqref{eq:observe} gives $z_{\rm l}=4/5$ and observation
+$4|d|+2\sigma\log(10/9)=\slo$. The profile
+$X_s(y)=X_{\rm l}(y)+|d|y$ has the same $u$ and $z_s=1/2$.
+Its observation lies in $(\slo,\shi)$ since the increase is
+at most $|d|<\Delta s$. On a slow arc one must therefore
+allow the observation speed $B(z_s)F(E_i(s))$ to vary even
+at fixed shape.
+
+\input{figures/observation}
+
+Write $j(s)=(r_s^0)'$ and put
+\begin{equation}\label{eq:averagedpotential}
+ \begin{split}
+ \mathcal T(M_1)&=\int_{\slo}^{\shi} w(s)(r_s^0)'\dd s,\qquad
+ \overline P(M_1,y)
+       =\frac1{\mathcal T(M_1)}\int_{\slo}^{\shi}w(s)(r_s^0)' P_s(y)\dd s .
+ \end{split}
+\end{equation}
+The factor $(r_s^0)'$ accounts for displacement of the observation
+point. In the next statement $\overline P(M_1,0)$ is subtracted
+as a spatial constant.
+
+\begin{lemma}\label{lem:averagedlimit}
+For any sequence $\eps,\eta\to0$ on the complete alternating
+trajectories, each sequence of time translates in $\tau$ has
+a subsequence with $M_1$ converging locally uniformly in time
+and space with every fixed spatial derivative to a complete
+solution of
+\begin{equation}\label{eq:avlim}
+ \p_\tau M_1=2\big(\overline P(M_1,\cdot)-\overline P(M_1,0)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Compactness follows from \eqref{eq:potdyn}. On each turn, which
+lasts $O(\eps)$ in $\tau$, replacing $M_1$ by its entry value
+costs $O(\eps)$ on fixed spatial compact sets with all fixed
+spatial derivatives. This also holds in the determination of
+$r_s^0,z_s$ by \eqref{eq:potentialobs}. Indeed the crossing stays
+in a compact interval with $X_y\ge c$, and the derivative of the
+maximum in the shift stays positive. Therefore at observation $s$
+the actual $P$ differs by $O(\eps)$ locally from $P_s$ for this
+frozen shape.
+Up to $a_i$, $\dot s$ has a fixed sign and is bounded in
+magnitude above and away from zero by \eqref{eq:both} and
+\eqref{eq:sep}. By \eqref{eq:badtime} it differs from
+$B(z_s)F(E_i(s))$ by $o(1)$ in time integral of absolute value.
+The remaining jump lasts $O(\eta)$.
+Changing variables on these arcs gives the physical
+turn length $\mathcal T(M_1)+o(1)$ and the integral of $P$ over it equal
+to $\mathcal T(M_1)\overline P(M_1,\cdot)+o(1)$ locally in space. All
+errors are uniform over turns. Integrate \eqref{eq:potdyn} in
+$\tau$ on a bounded interval, using these estimates on each
+whole turn. The two possible incomplete turns cost $O(\eps)$.
+Since the frozen averages depend continuously on the shape in
+the local topology just used, the sums converge to the integral
+of the right side of \eqref{eq:avlim}.
+\end{proof}
+At least one stationary limit exists. Take the solutions of
+\prop{prop:exist}. Their periods in $\tau$ tend to zero and
+$(M_1)_\tau$ is bounded. In any stationary limit
+$\overline P(y)=c$ is a positive spatial constant.
+
+\subsection{Linearization at fixed observation}
+In \eqref{eq:averagedpotential} both the integrand and the
+probability measure vary. Denote the endpoint levels $\slo,\shi$
+by subscripts $l,h$ and set
+\begin{equation}\label{eq:averagenotation}
+ \begin{gathered}
+ T=\mathcal T(M_1),\qquad
+ \mathbb E f=\frac1T\int_{\slo}^{\shi} w j f\dd s,\qquad
+ q_s=B P_s,\qquad A_1=\mathbb E P_s^2,\qquad a=\mathbb E q_s^2,\\
+ \dd\omega_1=w(\slo)\delta_{\slo}-w(\shi)\delta_{\shi}
+                          +w'(s)\dd s .
+ \end{gathered}
+\end{equation}
+Here and in the next two sections $T$ refers to the frozen travel
+time. The function $w$ is absolutely continuous, with at most
+inverse square root singularities in its derivative at the folds.
+
+First vary $u$ by a smooth $g$ with zero $\omega$ moment
+and bounded $Bg$. Write $h$ for the variation of $M_1$ and
+$h_s=h(z_s)$. Then
+\begin{equation}\label{eq:Kg}
+ h(z)=\int_0^1 K_z(x)g(x)\dd x,\qquad
+ K_z(x)=\frac{2\min(1-z,1-x)}{B(z)} .
+\end{equation}
+Each $K_z$ has integral one and $h(0)=0$ by the moment.
+Differentiating at the maximum in \eqref{eq:potentialobs} gives
+$\delta r_s^0=-h_s$. Consequently
+\[
+ \delta P_s=\tfrac12 P_s^2\mathcal L_0 h
+                   -B P_s^2(h-h_s),\qquad
+ \p_s P_s=-B P_s^2(r_s^0)'.
+\]
+In $\delta\overline P$ the two terms besides the local differential
+term therefore have sum
+\[
+ \frac1{T}\int_{\slo}^{\shi}
+   w(s)\p_s\big[(P_s-\overline P)(h-h_s)\big]\dd s .
+\]
+Integrating by parts we obtain, for $\mathcal B_{M_1}=2D\overline P(M_1)$,
+\begin{equation}\label{eq:resetdisplaced}
+ \begin{split}
+ \mathcal B_{M_1}h={}&A_1\mathcal L_0h+
+  \frac2{T}\bigg[
+    w(\slo)(P_l-\overline P)(h_l-h)\\
+ &\quad +w(\shi)(\overline P-P_h)(h_h-h)
+    +\int_{\slo}^{\shi} w'(s)(P_s-\overline P)(h_s-h)\dd s
+    \bigg].
+ \end{split}
+\end{equation}
+Formula \eqref{eq:resetdisplaced} also defines the linear
+expression for smooth $h$ obtained from \eqref{eq:Kg} whenever
+$\omega g$ is integrable. Only the evaluations on a compact
+subinterval enter the nonlocal terms. We use this extension for
+variations with faster growth at $1$. The normalized linear
+equation is
+\begin{equation}\label{eq:pastdis}
+ h_\tau=\mathcal B_{M_1}h-(\mathcal B_{M_1}h)(0),\qquad h(\tau,0)=0 .
+\end{equation}
+We need the following two assertions about limiting solutions.
+\begin{proposition}\label{prop:limits}
+For fixed $d$ with $S<\slo$, all limits in
+\lem{lem:averagedlimit} coincide and are stationary. At this
+stationary shape the only smooth even solution of
+\eqref{eq:pastdis} on $-\infty<\tau\le0$ of the form
+\eqref{eq:Kg}, with
+\begin{equation}\label{eq:gclass}
+        \int_0^1\omega g\dd y=0,\qquad |g(\tau,y)|\le C B(y)^{-5/4},
+\end{equation}
+is zero.
+\end{proposition}
+The first assertion will control differences without rescaling.
+The second excludes differences small enough to disappear in
+that limit. Sections~\ref{sec:comparison} and~\ref{sec:entropy}
+prove the proposition on complementary mass ranges.
