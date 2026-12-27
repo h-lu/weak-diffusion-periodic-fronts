@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,lmodern,xcolor,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{slowarc}{RGB}{0,111,164}
+\definecolor{layer}{RGB}{184,76,12}
+\newcommand{\slo}{s_{\rm l}}
+\newcommand{\shi}{s_{\rm h}}
+\newcommand{\eL}{e_{\rm L}}
+\newcommand{\eR}{e_{\rm R}}
+\pagestyle{empty}
+\begin{document}
+\[
+\begin{aligned}
+\partial_t n &=F(E)\,\partial_x[n(1-n)]+\varepsilon\,\partial_{xx}n,\\
+\eta\,\dot E &=15(R(E)-s),\\
+s(t)&=4\int_{-\infty}^{0}n(t,x)\,dx,\\
+F(E)&=7E,\qquad R(E)=2.9+3(E+0.06)-10(E+0.06)^3.
+\end{aligned}
+\]
+\newpage
+\[
+\begin{gathered}
+0\le n\le1,\qquad n(t,-\infty)=0,\quad n(t,+\infty)=1,\\
+H_0(x)=\mathbf{1}_{\{x>0\}},\qquad
+\int_{\mathbb{R}}(n-H_0)\,dx=-d,\\
+S=4\max(-d,0),\qquad s(t)>S\quad(t>0),\\
+s_{\rm l}=2.9-\frac{2}{\sqrt{10}},\qquad s_0=R(0).
+\end{gathered}
+\]
+\newpage
+\[
+\begin{gathered}
+\lVert(h,e)\rVert_{[p]}=\lVert h\rVert_{H^2}+|e|+
+\int_{\mathbb{R}}(1+|x-d|)^p|h(x)|\,dx,\\
+\operatorname{dist}_{[0]}\!\bigl(Y(t),\mathcal{O}\bigr)
+\le C_p(1+t)^{-p}\lVert(h,e)\rVert_{[p]},\\
+\sup_{\lVert(h,e)\rVert_{[p]}\le\delta}
+\operatorname{dist}_{H}\!\bigl(Y(t),\mathcal{O}\bigr)
+\ge c_p\delta(1+t)^{-p}.
+\end{gathered}
+\]
+\newpage
+\begin{center}
+\input{docs/readme-circuit.tex}
+\end{center}
+\end{document}

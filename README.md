@@ -2,100 +2,89 @@
 
 **Haibo Lu** · Shanghai Institute of Technology · 27 December 2026
 
-[Read the 56-page paper](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction notes](REPRODUCE.md) · [License](LICENSE.md)
+[Full paper (56 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction](REPRODUCE.md) · [License](LICENSE.md)
 
-## The mathematical problem
+## Origin of the problem and why it matters
 
-Without diffusion, a conservation law coupled to a relaxation oscillator can possess an infinite-dimensional family of periodic fronts. Does arbitrarily weak diffusion select one orbit? Does the selection persist for general, nonsymmetric initial profiles, or can longer periods and other persistent dynamics survive?
+In experiments on dusty plasmas, a particle-depleted region can oscillate periodically. Transport moves the particles, diffusion smooths the density front, and a global field responds to the distribution of particles. These ingredients motivate a nonlocal PDE–ODE system in which a spatial density profile interacts with a fast relaxation oscillator. The model is an idealization, not a quantitative plasma simulation.
 
-The paper answers these questions for the whole-line cubic-feedback model of Barré, Berglund and Horii ([arXiv:2607.24994v2, Theorem 2.7](https://arxiv.org/html/2607.24994v2#S2.SS3)). Their local periodic-orbit result motivates a global classification and a sharp stability analysis in the physical function spaces.
+The precise starting point is Julien Barré, Nils Berglund and Hiroshi Horii, [*Diffusion stabilises time-periodic solutions in conservation laws coupled to a relaxation oscillator*](https://arxiv.org/abs/2607.24994), version 2 of 19 September 2026. Their [Introduction and §2.2](https://arxiv.org/html/2607.24994v2#S2) explain a striking degeneracy: in the inviscid limit, infinitely many distinct spatial profiles execute relaxation oscillations. Small diffusion can remove this freedom. Their Theorem 2.7 establishes an isolated stable periodic front with symmetry and slope restrictions, and a logarithmic relation between the small parameters. The [discussion immediately after Theorem 2.7](https://arxiv.org/html/2607.24994v2#S2.SS3) leaves global uniqueness, longer periods and nonsymmetric or nonmonotone data unresolved.
 
-## Model
+**This paper asks whether the concrete cubic feedback model has a complete global selection law.** Does small diffusion select exactly one oscillation from *all* physically admissible profiles, or can the conserved mass prevent oscillation? What topology and decay rate are actually correct on the entire real line?
 
-The density $n(t,x)$ and scalar field $E(t)$ satisfy
+These questions matter beyond the local existence of a limit cycle. A spatially distributed system has infinitely many shape degrees of freedom and distant tails that can influence its scalar feedback. A local return map cannot, by itself, decide whether another orbit makes several circuits or whether an initially tiny Sobolev perturbation changes the observation substantially.
 
-$$
-\partial_t n = F(E)\partial_x[n(1-n)] + \varepsilon\partial_{xx}n,
-\qquad
-s(t)=4\int_{-\infty}^{0}n(t,x)\,dx.
-$$
+## The PDE–ODE model and feedback mechanism
 
-$$
-\eta\dot E=\beta(R(E)-s),\quad
-F(E)=7E,\quad\beta=15,
-$$
+The density is n(t,x), the scalar field is E(t), and s(t) measures the density to the left of the observation point x = 0. The viscosity ε and the time-scale ratio η are positive and small. The field reverses the direction of transport, so the front alternately sharpens and broadens. For this paper the feedback law is the cubic used by Barré–Berglund–Horii in their §3 and Figure 2, after the change of variables in equations (1.1)–(1.2) of the manuscript.
 
-$$
-R(E)=2.9+3(E+0.06)-10(E+0.06)^3.
-$$
+<img src="docs/model.svg" alt="Coupled model: n_t = F(E) derivative_x[n(1-n)] + epsilon n_xx; eta E_dot = 15(R(E)-s); s = 4 integral from minus infinity to 0 of n; F(E)=7E; R(E)=2.9+3(E+0.06)-10(E+0.06)^3." width="590">
 
-The far-field states are 0 and 1. For the Heaviside reference $H_0=\mathbf{1}_{x>0}$, fix the conserved excess
+The conserved excess −d fixes the mass class. The observation has a strict lower bound S at positive times; sₗ is the lower fold of the cubic and s₀ is its value at zero field.
 
-$$
-\int_{\mathbb R}(n-H_0)\,dx=-d.
-$$
+<img src="docs/mass-threshold.svg" alt="Physical bounds 0 ≤ n ≤ 1; far-field values 0 and 1. Integral of n minus Heaviside equals −d; S=4 max(−d,0), s(t)>S; s_l=2.9−2/sqrt(10), s_0=R(0)." width="455">
 
-Conservation and physical bounds imply that the observation is strictly larger than $S=4\max(-d,0)$ at positive time. Let
+<p align="center"><img src="docs/singular-circuit.svg" alt="The cubic slow-fast singular circuit, two attracting outer branches connected by fast jumps at the upper and lower fold." width="680"></p>
 
-$$
-s_l=2.9-\frac{2}{\sqrt{10}},\qquad s_0=R(0).
-$$
+*Figure 1 of the paper: the slow motion follows the two outer branches and fast jumps connect them. If the admissible observation cannot descend below the lower fold, a complete circuit is obstructed.*
 
 ## Main results
 
-### Theorem 1.2 — exact mass threshold and global orbit classification
+### Theorem 1.2 — exact threshold and global dynamics
 
-For each fixed excess $-d$, there are positive bounds $\varepsilon_d,\eta_d$ such that every pair $0<\varepsilon<\varepsilon_d$ and $0<\eta<\eta_d$ is admissible, independently of their relative size.
+For every fixed mass class −d, sufficiently small **independent** positive values of ε and η give the following classification. In particular, no relation of the form η = O(1/log(1/ε)) is required.
 
-| Mass regime | Equilibria | Nonconstant periodic orbits (up to phase) |
-|:--|:--:|:--:|
-| $S<s_l$ | 1 | 1 |
-| $s_l\le S<s_0$ | 3 | 0 |
-| $S\ge s_0$ | 1 | 0 |
+| Admissible observation range | Number of equilibria | Nonconstant periodic orbits (up to phase) |
+|:---|:---:|:---:|
+| S < sₗ (below the lower fold) | 1 | **1** |
+| sₗ ≤ S < s₀ | 3 | 0 |
+| S ≥ s₀ | 1 | 0 |
 
-Every physical initial datum with integrable tails generates a global solution and approaches an equilibrium or the unique periodic orbit. When the orbit exists, its basin is open and dense, its profiles are strictly increasing and symmetric about the mass-determined center, and its least period consists of exactly one circuit. In particular, the proof excludes multiple-circuit periodic solutions rather than merely establishing local isolation.
+All physical initial data with integrable tails generate global solutions. Each solution approaches an equilibrium or the periodic orbit. When it exists, the periodic orbit is unique up to time translation, has an open dense basin, and is strictly increasing and symmetric about the mass-determined center. Its least period consists of one circuit and has a finite positive limit as both small parameters tend to zero. Thus the theorem rules out longer periodic cycles, not just extra fixed points of a local return map.
 
-[Theorem and circuit diagram (p. 2)](paper.pdf#page=2).
+The exact threshold for a mass center to the left of the observation point is d = −sₗ/4. At equality there is no nonconstant periodic orbit.
 
-### Theorem 1.3 — sharp stability and decay
+[Read the precise theorem on page 2](paper.pdf#page=2).
 
-Let the periodic orbit be $\mathcal O$ and write the initial perturbation as $(h,e)$. The physical perturbation norm combines $H^2$, the field difference and a weighted integral:
+### Theorem 1.3 — sharp decay and the correct stability topology
 
-$$
-\|(h,e)\|_{[p]}=\|h\|_{H^2}+|e|+
-\int_{\mathbb R}(1+|x-d|)^p|h(x)|\,dx.
-$$
+A perturbation of the periodic front consists of a density difference h and field difference e. The physical norm includes a spatial moment of h in addition to the usual Sobolev norm and scalar field difference. For each fixed admissible pair of small parameters, the theorem gives a sharp uniform decay estimate on small mass-preserving physical perturbation balls.
 
-For each fixed admissible pair of parameters, the optimal uniform decay over small balls with an absolute moment of order $p\ge0$ is
+<img src="docs/sharp-decay.svg" alt="Weighted norm combines H² and field difference with p-th absolute moment. Upper bound on orbital distance C_p(1+t)^(-p) times the weighted norm; matching supremum lower bound c_p delta(1+t)^(-p) in H² times scalar field norm." width="510">
 
-$$
-\operatorname{dist}(Y(t),\mathcal O)=O((1+t)^{-p}).
-$$
+For every moment order p ≥ 0, the upper and lower bounds match in their power of time; the lower bound is valid even in the weaker Sobolev-and-field metric. A fixed perturbation decays little-oh at its moment order. A finite first moment ensures convergence with a limiting temporal phase, while an exponentially localized perturbation converges exponentially.
 
-The matching lower bound holds even when distance is measured in the weaker $H^2\times\mathbb R$ norm. Each fixed perturbation has little-oh decay at its moment order, a finite first moment gives a limiting phase, and exponentially localized perturbations decay exponentially. By contrast, the orbit is Lyapunov unstable in $H^2\times\mathbb R$ alone: distant tail mass can alter the feedback observation while remaining small in this norm.
+The key qualitative result is that **the periodic front is Lyapunov unstable in H² × ℝ alone**. A sufficiently broad far-field perturbation can have small H² norm but significant mass, thereby changing the nonlocal feedback. The integral tail control is therefore a mathematical necessity, not merely a technical preference for proving exponential stability.
 
-[Theorem and tail estimate (p. 3)](paper.pdf#page=3).
+[Read the matching estimates and quantified lower bound on page 3](paper.pdf#page=3).
 
-## Proof structure
+## How the proof works
 
-1. Scalar comparison and equal-excess tightness reduce general physical limit sets to symmetric monotone fronts.
-2. Fold passage and a compact arrival-set argument establish existence.
-3. Dissipation estimates for complete sequences of returns, including a moving observation point near the mass threshold, eliminate longer periods. Proposition 7.4 uses directed interval bounds.
-4. Weighted return contraction and an independent tail-absorption estimate give the sharp physical-space stability laws and classify basins.
+| Stage | Mathematical obstacle addressed | Manuscript |
+|:---|:---|:---|
+| Global reduction | Nonsymmetric, nonmonotone data may produce complicated shape evolution | §§2–3: scalar comparison, conservation and tightness |
+| Orbit construction | A complete relaxation cycle must cross both folds | §4: return and compact arrival-set argument |
+| Global uniqueness | Arbitrary sequences of returns can contain multiple circuits | §§5–8: complete limiting shapes, dissipation and moving observation |
+| Stability and basins | Unobserved tails need not be small in mass | §§9–10: weighted contraction, tail absorption and equilibrium manifolds |
 
-The source model is kept fixed. Small-parameter bounds depend on the conserved mass; the result is not a uniform near-threshold law for varying mass or a classification of arbitrary feedback functions.
+Proposition 7.4 uses rigorous directed interval arithmetic to control a moving observation boundary near the mass threshold. Appendix A specifies the inequalities and computations. The resulting argument concerns the whole-line PDE itself, not a finite-dimensional truncation.
+
+## What is established, and scope
+
+The paper resolves the global periodic-orbit-selection and sharp stability questions for the specified cubic feedback law, at each fixed conserved mass. The parameter bounds depend on the mass class. The result does not assert a uniform near-threshold law while mass varies, and changing the feedback law can change the dynamical picture.
 
 ## Files and reproduction
 
-- `paper.pdf`: final reviewed manuscript, with the original three vector figures.
-- `paper.tex`, `manuscript/`, `figures/`: complete mathematical LaTeX source.
-- `scripts/`, `notes/`, `evidence/`, `checks/`: interval-arithmetic code and selected mathematical certificate records.
-- [Reproduction guide](REPRODUCE.md): building the manuscript and replaying the arithmetic checks.
+- [paper.pdf](paper.pdf): final reviewed manuscript.
+- [paper.tex](paper.tex), [manuscript/](manuscript/), [figures/](figures/): complete mathematical text and figure sources.
+- [scripts/](scripts/), [notes/](notes/), [evidence/](evidence/), [checks/](checks/): interval-arithmetic programs and certificate records.
+- [REPRODUCE.md](REPRODUCE.md): build and arithmetic replay instructions.
+- [docs/](docs/): vector-rendered equations and Figure 1 from the manuscript, with source.
 
-The final manuscript has passed independent mathematical and reproducibility review. The detailed finite-cover evidence is distinct from a formal Lean proof; computational coverage and reuse are described in the reproduction guide.
+The manuscript and computational evidence have completed independent mathematical and reproducibility review. The exact finite-cover checks and reused evidence are documented in the reproduction guide.
 
 ## Citation
 
 Haibo Lu, *Mass thresholds and periodic fronts in a viscous conservation law with relaxation feedback*, preprint, 2026.
 
-The manuscript includes its AI-use disclosure. Paper and original figures are available under CC BY 4.0; see [license terms](LICENSE.md).
+The manuscript includes its AI-use disclosure. Manuscript and original figures are licensed under [CC BY 4.0](LICENSE.md).

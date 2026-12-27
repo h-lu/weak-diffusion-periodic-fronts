@@ -1,7 +1,13 @@
 e894f7e204c329a5d100f26e1b3e11e7f3216e766934799f66976f5aeccf21be  ./LICENSE.md
-02cbc236f038c4d3d56677a3b3e0ea9bc3f5ed2ba71aa5db9adf5a3c4a6a7ca6  ./README.md
+ea030f90f48a30facc539c0a80996c7f315f54061612ef4a068ea82666079678  ./README.md
 3010e2ce0466ebbb3886c5a46a101ea0e6ad193fc93784e81142e7643886fe50  ./REPRODUCE.md
 bdd39ce00d8bc320e64cf9a37cb7f985f827eb7b8421bac43b551ade797f2824  ./checks/shift.txt
+b0c367d5548254302b45864b2648047c2d9aff44d9c782f0ead57d5271e70df8  ./docs/mass-threshold.svg
+86648606a640d5889fb9262196bafd0ff682596a833d3d3b62a9a705006c8bb9  ./docs/model.svg
+e3955f8edf3ad8c43d10cd5cc87ab1fea62f51ec7b0cab040c90ab4a3e73e448  ./docs/readme-circuit.tex
+0902b48f4b417ad9c15ebd20df8d61c87cccae04ce972338a67795219e00b6c7  ./docs/readme-equations.tex
+bc73dbbeec63e4b5a69d9a09202d74b15a22fd6da5ad4b4b7b2c4f023d9ec57d  ./docs/sharp-decay.svg
+e1800aab6f9ce70a9c6efcd90324f0de63859c31990864d1a0aad601c0dea85e  ./docs/singular-circuit.svg
 6771fc4f1d99b59527d0477cf7d1ee59af26ea7ddac868a28421fa74e77e1a16  ./evidence/area-rows.txt
 67c6fe369ab50c759b24e9b25d9818c1e66d1f5ab913067aa56f5569f60723e3  ./evidence/area.txt
 0b1e76074059f7d30149ec987bae8d3d5deae0ba23af5b64666d276ba95d3ab1  ./evidence/base.sha256
