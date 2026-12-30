@@ -2,7 +2,9 @@
 
 **Haibo Lu** · Shanghai Institute of Technology · 27 December 2026
 
-[Full paper (56 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction](REPRODUCE.md) · [License](LICENSE.md)
+[Full paper (56 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction](REPRODUCE.md) · [License](PAPER-LICENSE.md)
+
+[![Lean formal verification](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml)
 
 ## Origin of the problem and why it matters
 
@@ -87,4 +89,8 @@ The manuscript and computational evidence have completed independent mathematica
 
 Haibo Lu, *Mass thresholds and periodic fronts in a viscous conservation law with relaxation feedback*, preprint, 2026.
 
-The manuscript includes its AI-use disclosure. Manuscript and original figures are licensed under [CC BY 4.0](LICENSE.md).
+The manuscript includes its AI-use disclosure. Manuscript and original figures are licensed under [CC BY 4.0](PAPER-LICENSE.md).
+
+## Lean formalization
+
+Both original principal theorems (1.2, exact global classification and period limit; 1.3, stability and sharpness) have closed [Lean proofs](formalization/README.md). The frozen theorem types and proof dependencies were independently checked after a clean source rebuild. Con-Ron accepted 70,597 declarations for each exact target export in verified mode. The [official verification workflow](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml) provides separate protected-verifier status; no registry acceptance is implied. Original Lean code is [Apache-2.0](LICENSE), and the [license scope](LICENSE-SCOPE.md) preserves the unchanged paper and third-party terms.

@@ -1,0 +1,110 @@
+version: v0.4
+project:
+  name: Mass thresholds and periodic fronts in a viscous conservation law with relaxation
+    feedback
+  description: Exact Lean formalization of the fixed-mass classification and stability
+    theorems for the whole-line viscous conservation law coupled to relaxation feedback.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Mass thresholds and periodic fronts in a viscous conservation law with relaxation
+    feedback
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/weak-diffusion-periodic-fronts/blob/6eedca5fff30274a0066f9e018191dc3aec933ee/paper.pdf
+  location: Definition 1.1 and Theorems 1.2–1.3, pp. 1–3. Sections 2–10 and Appendix
+    A, especially (8.25) on p. 37.
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: 56-page article. SHA-256 c8034c17291d00341c2d00bb6209a8dfe2b3f29abadd64fe9be6c12718eefeaa.
+    The computational records have separate terms.
+- title: Diffusion stabilises time-periodic solutions in conservation laws coupled
+    to a relaxation oscillator
+  authors:
+  - Julien Barré
+  - Nils Berglund
+  - Hiroshi Horii
+  type: paper
+  id: https://arxiv.org/html/2607.24994v2
+  location: Version 2, §§2–6, especially Theorem 2.7, (2.37)–(2.40), (3.3)–(3.7) and
+    Figure 2.
+  relationship: background
+  note: Earlier model and hypotheses. Only Lu's frozen theorem statements are targeted.
+- title: Contractive metrics for scalar conservation laws
+  authors:
+  - François Bolley
+  - Yann Brenier
+  - Grégoire Loeper
+  type: paper
+  id: https://doi.org/10.1142/S0219891605000397
+  location: Definition 2.1, Proposition 2.2, §4.1 and Theorem 6.1
+  relationship: background
+classification:
+  arxiv:
+  - math.AP
+  - math.DS
+  msc2020:
+  - 35B10
+  - 35B35
+  - 35K59
+status:
+  scope: Both principal results are closed proofs. The exact comparison-side Challenges
+    contain the intentional placeholders only; both proof closures use the three standard
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: PeriodicFronts.theorem_1_2
+    file: Solutions/Classification.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparators/Classification.json
+  - declaration: PeriodicFronts.theorem_1_3
+    file: Solutions/Stability.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparators/Stability.json
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization and independent local replay.
+fidelity:
+  divergences: A.e. classes use Lp and a unique weak derivative graph. Heat integrals
+    have explicit finiteness conditions. The circuit is transverse. The period limit
+    includes the stationary-shape identification from §§5–8. The standalone stability
+    statement supplies its own flow and orbit. Both frozen statement types are unchanged.
+review:
+  status: Independent local verification completed
+  notes: Exact statements compared after a clean source rebuild; both complete target
+    exports independently accepted by Con-Ron using authenticated checker revision.
+    The protected official verifier is a separate workflow; registry registration
+    is separate.
+alignment:
+  namespace: PeriodicFronts
+  statements:
+  - source: Theorem 1.2, p. 2, and equation (8.25), p. 37
+    lean: PeriodicFronts.theorem_1_2
+    module: Challenges.Classification
+    status: proved
+    note: audit/coverage.tsv M01–M11 and C01–C13
+  - source: Theorem 1.3, p. 3, with the metrics on p. 2
+    lean: PeriodicFronts.theorem_1_3
+    module: Challenges.Stability
+    status: proved
+    note: audit/coverage.tsv M01–M11 and S01–S13

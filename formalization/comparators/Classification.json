@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenges.Classification",
+  "solution_module": "Solutions.Classification",
+  "theorem_names": [
+    "PeriodicFronts.theorem_1_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
