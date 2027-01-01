@@ -1,10 +1,14 @@
 # Mass thresholds and periodic fronts in a viscous conservation law with relaxation feedback
 
+[![Lean formal verification](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/runs/52758384838)
+
+**Formalization scope:** Theorems 1.2 and 1.3: official pass; Lean and Con-Ron accepted, with non-blocking NanoDa stack-overflow advisories (not three-kernel acceptance). [official run](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/runs/52758384838).
+
 **Haibo Lu** · Shanghai Institute of Technology · 27 December 2026
 
 [Full paper (56 pages)](paper.pdf) · [LaTeX source](paper.tex) · [Reproduction](REPRODUCE.md) · [License](PAPER-LICENSE.md)
 
-[![Lean formal verification](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/weak-diffusion-periodic-fronts/actions/workflows/lean.yml)
+
 
 ## Origin of the problem and why it matters
 
